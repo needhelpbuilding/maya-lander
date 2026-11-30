@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import "@/styles/maya-theme.css";
 import "./globals.css";
+import { brandFontVariables } from "@/theme/fonts";
 import { CANONICAL_ORIGIN } from "@/config/site";
 import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "@/lib/seo";
 
@@ -20,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={brandFontVariables}>
       <head>
         <link rel="icon" href="/Purple Caduceus Laurel Monogram.png" type="image/png" />
         <link rel="apple-touch-icon" href="/Purple Caduceus Laurel Monogram.png" />

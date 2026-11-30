@@ -1,25 +1,28 @@
-/* Professional Modern Healthcare Typography: Plus Jakarta Sans & Inter */
+/* Brand fonts are self-hosted via next/font (src/theme/fonts.ts). Plus Jakarta
+   Sans & Inter are still loaded for legacy components that name them directly. */
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 
-/* Flat Royal Blue & Light Orange Design Tokens */
+/* Legacy token names, now aliased to the Maya Hospital brand kit.
+   The brand kit itself lives in src/styles/maya-theme.css (--maya-* tokens);
+   change colours and fonts there, not here. */
 :root {
-  --primary-color: #245BFF !important;       /* Royal Blue Brand */
-  --secondary-color: #FF8A00 !important;     /* Light Orange Accent */
-  --accent-purple: #FF8A00 !important;
-  --accent-light: #FFEDD5 !important;
-  --tertiary-color: #1A45C8 !important;      /* Deeper Royal Blue */
-  --darkblue: #0E36B4 !important;
-  --black: #0F172A !important;
-  --white: #ffffff !important;
-  --grey: #64748B !important;
-  --fadeblue: #FFF7ED !important;            /* Warm Light Orange Cream */
+  --primary-color: var(--maya-color-primary) !important;
+  --secondary-color: var(--maya-color-accent) !important;
+  --accent-purple: var(--maya-color-accent) !important;
+  --accent-light: var(--maya-color-surface-200) !important;
+  --tertiary-color: var(--maya-color-accent-strong) !important;
+  --darkblue: var(--maya-color-navy-900) !important;
+  --black: var(--maya-color-navy-900) !important;
+  --white: var(--maya-color-white) !important;
+  --grey: var(--maya-color-slate-600) !important;
+  --fadeblue: var(--maya-color-surface-100) !important;
   --red: #c94a29 !important;                 /* Accent alert color */
-  --body-color: #1E293B !important;          /* Deep slate */
-  --brand-font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
-  --luxury-serif: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
-  --serif-font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
-  --heading-font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
-  --body-font: 'Inter', system-ui, -apple-system, sans-serif !important;
+  --body-color: var(--maya-color-navy-900) !important;
+  --brand-font: var(--maya-font-brand) !important;
+  --luxury-serif: var(--maya-font-brand) !important;
+  --serif-font: var(--maya-font-brand) !important;
+  --heading-font: var(--maya-font-sans) !important;
+  --body-font: var(--maya-font-sans) !important;
 }
 
 body {

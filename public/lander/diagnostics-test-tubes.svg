@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="54.648" height="76.728" viewBox="0 0 54.648 76.728" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="test-tubes">
+<path id="Vector" d="M4.14024 37.26H49.4042V42.78H4.14024V37.26Z" fill="#E7F3FF" stroke-width="1.656" stroke-linecap="round" stroke-linejoin="round" stroke="#12314E"/>
+<g id="tube-one">
+<path id="Vector_2" d="M9.6614 5.24407H22.9094V56.0281C22.9094 60.4441 20.7014 62.6521 16.2854 62.6521C11.8694 62.6521 9.6614 60.4441 9.6614 56.0281V5.24407Z" fill="white" stroke-width="1.656" stroke-linecap="round" stroke-linejoin="round" stroke="#12314E"/>
+<path id="Vector_3" d="M11.8686 36.1561H20.7006V56.0281C20.7006 58.9721 19.2286 60.4441 16.2846 60.4441C13.3406 60.4441 11.8686 58.9721 11.8686 56.0281V36.1561Z" fill="#0070D7"/>
+<path id="Vector_4" d="M8.55641 0.828H24.0124V8.556H8.55641V0.828Z" fill="#0070D7" stroke-width="1.656" stroke-linecap="round" stroke-linejoin="round" stroke="#12314E"/>
+<path id="Vector_5" d="M18.493 18.4921H22.909M18.493 25.1161H22.909" stroke-width="1.104" stroke-linecap="round" stroke-linejoin="round" stroke="#12314E"/>
+</g>
+<g id="tube-two">
+<path id="Vector_6" d="M31.74 12.972H44.988V56.028C44.988 60.444 42.78 62.652 38.364 62.652C33.948 62.652 31.74 60.444 31.74 56.028V12.972Z" fill="white" stroke-width="1.656" stroke-linecap="round" stroke-linejoin="round" stroke="#12314E"/>
+<path id="Vector_7" d="M33.9487 43.8839H42.7807V56.0279C42.7807 58.9719 41.3087 60.4439 38.3647 60.4439C35.4207 60.4439 33.9487 58.9719 33.9487 56.0279V43.8839Z" fill="#0070D7"/>
+<path id="Vector_8" d="M30.6367 8.55607H46.0927V16.2841H30.6367V8.55607Z" fill="#E7F3FF" stroke-width="1.656" stroke-linecap="round" stroke-linejoin="round" stroke="#12314E"/>
+<path id="Vector_9" d="M40.5717 26.2199H44.9877M40.5717 32.8439H44.9877" stroke-width="1.104" stroke-linecap="round" stroke-linejoin="round" stroke="#12314E"/>
+</g>
+<path id="Vector_10" d="M3.03666 42.78H8.55666V71.484H46.0927V42.78H51.6127V75.9H3.03666V42.78Z" fill="white" stroke-width="1.656" stroke-linecap="round" stroke-linejoin="round" stroke="#12314E"/>
+<path id="Vector_11" d="M0.828 39.4679H53.82V46.0919H0.828V39.4679Z" fill="#E7F3FF" stroke-width="1.656" stroke-linecap="round" stroke-linejoin="round" stroke="#12314E"/>
+</g>
+</svg>

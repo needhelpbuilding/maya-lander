@@ -1,0 +1,151 @@
+.hero {
+  position: relative;
+  height: 650px;
+  overflow: hidden;
+  background: var(--maya-color-surface-100);
+  isolation: isolate;
+}
+
+/* The photo + gradient share one oversized box (2096×1572 at 1440 wide),
+   offset so the team sits behind the headline exactly as in the design. */
+.media {
+  position: absolute;
+  z-index: -1;
+  top: -372px;
+  left: -9.861%;
+  width: 145.556%;
+  aspect-ratio: 2096 / 1572;
+  pointer-events: none;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--maya-gradient-hero-overlay);
+}
+
+.content {
+  padding-top: 101px;
+}
+
+.title {
+  max-width: 609px;
+  margin: 0;
+  color: var(--maya-color-white);
+  font-family: var(--maya-font-sans);
+  font-size: var(--maya-text-display-xl);
+  font-weight: var(--maya-weight-medium) !important;
+  line-height: var(--maya-leading-display-xl);
+  letter-spacing: normal !important;
+}
+
+.subtitle {
+  max-width: 586px;
+  margin: -3px 0 0;
+  color: var(--maya-color-white);
+  font-family: var(--maya-font-body);
+  font-size: var(--maya-text-body-lg);
+  font-weight: var(--maya-weight-regular);
+  line-height: var(--maya-leading-body-lg);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.primary {
+  width: 286px;
+}
+
+.secondary {
+  width: 231px;
+}
+
+.rating {
+  margin-top: 22px;
+}
+
+.ratingText {
+  color: var(--maya-color-white);
+}
+
+.edgeTab {
+  position: absolute;
+  top: 431px;
+  right: 0;
+  width: 113px;
+  height: 131px;
+  border-radius: var(--maya-radius-tab) 0 0 var(--maya-radius-tab);
+  background: var(--maya-color-blue-700);
+}
+
+@media (max-width: 1100px) {
+  .media {
+    inset: 0;
+    width: auto;
+    aspect-ratio: auto;
+  }
+
+  .photo {
+    object-position: 38% 62%;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    height: auto;
+    min-height: 600px;
+    padding-bottom: 72px;
+  }
+
+  .content {
+    padding-top: 72px;
+  }
+
+  .title {
+    font-size: clamp(42px, 8vw, 64px);
+  }
+
+  .subtitle {
+    margin-top: 16px;
+    font-size: 17px;
+  }
+
+  .actions {
+    margin-top: 36px;
+  }
+
+  .edgeTab {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .content {
+    padding-top: 56px;
+  }
+
+  .title {
+    font-size: 40px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .primary,
+  .secondary {
+    width: 100%;
+  }
+}

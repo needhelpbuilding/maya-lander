@@ -18,7 +18,27 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Brand kit (theme variables)
+
+The Maya Hospital brand kit — colours, fonts, type scale, radii, spacing and
+motion — comes from the Figma "Maya Hospital" design and is available
+everywhere in the codebase:
+
+| Where | What |
+| --- | --- |
+| `src/styles/maya-theme.css` | `--maya-*` CSS custom properties on `:root` (the source of truth). Use these in all styles, e.g. `color: var(--maya-color-primary)`. |
+| `src/theme/fonts.ts` | Self-hosted brand fonts via `next/font`: Montserrat (headings/UI), Montserrat Alternates (body copy), Cinzel (wordmark), Anek Devanagari (Hindi). Applied on `<html>` in `src/app/layout.tsx`. |
+| `src/theme/tokens.ts` | Typed TS mirror of the tokens for places CSS variables can't reach (OG images, canvas, charts). Keep in sync with the CSS. |
+| `src/app/globals.css` | Legacy variable names (`--primary-color`, `--heading-font`, …) are aliased to the brand tokens, so older components follow the brand too. |
+
+Key tokens: `--maya-font-sans`, `--maya-font-body`, `--maya-font-brand`,
+`--maya-color-primary` (#123f7a), `--maya-color-heading` (#12314e),
+`--maya-color-accent` (#0070d7), `--maya-color-text` (#50677d),
+`--maya-radius-sm` (10px buttons), `--maya-content-max` (1312px).
+
+The home page lander lives in `src/components/lander/` (one component + CSS
+Module per section; copy and asset paths in `content.ts`, images in
+`public/lander/`).
 
 ## Learn More
 

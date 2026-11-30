@@ -19,6 +19,9 @@ const nextConfig: NextConfig = {
   turbopack: {
     rules: {
       "*.css": {
+        // Leave CSS Modules alone: `as: "*.css"` would otherwise turn every
+        // *.module.css into global CSS and its class-name exports into undefined.
+        condition: { not: { path: /\.module\.css$/ } },
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },
