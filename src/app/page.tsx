@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import AppointmentModal from "@/components/AppointmentModal";
+import BookingFlow from "@/components/booking/BookingFlow";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import LanderHeader from "@/components/lander/LanderHeader";
 import Hero from "@/components/lander/Hero";
@@ -38,7 +38,7 @@ export default function Home() {
 
       <LanderFooter onBook={openAppointment} />
 
-      <AppointmentModal isOpen={appointmentOpen} onClose={() => setAppointmentOpen(false)} />
+      <BookingFlow open={appointmentOpen} onClose={() => setAppointmentOpen(false)} />
     </>
   );
 }

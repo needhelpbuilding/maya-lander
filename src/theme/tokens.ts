@@ -31,6 +31,8 @@ export const colors = {
   line300: "#d9e8f5",
   line400: "#c7e4ff",
   star: "#ffa200",
+  successWash: "#e7f3ff",
+  danger: "#b3261e",
 } as const;
 
 export const semanticColors = {
@@ -89,6 +91,7 @@ export const radii = {
   tab: 50,
   swoop: 96,
   swoopLg: 148,
+  card: 30.667,
   pill: 999,
 } as const;
 
@@ -101,4 +104,19 @@ export const layout = {
   buttonHeightLg: 64,
   navHeight: 96,
   utilityBarHeight: 34,
+} as const;
+
+/** Booking-flow surface gradients as [from, to] stop pairs. */
+export const surfaceGradients = {
+  strong: ["#c9e5fd 0%", "#add4fb 83.333%"],
+  soft: ["#f7fbff 0%", "#e5f2ff 89.286%"],
+  aqua: ["#eaf9ff 0%", "#c2e6f4 83.333%"],
+} as const;
+
+/** Motion. Springs are damped (ζ 0.72 / 0.86); CSS uses linear() samples of them. */
+export const motion = {
+  springDurationMs: 760,
+  springSnappyDurationMs: 460,
+  revealDistancePx: 18,
+  revealStaggerMs: 55,
 } as const;

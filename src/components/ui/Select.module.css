@@ -1,0 +1,124 @@
+/* Brand dropdown — every visual value comes from the --maya-dropdown-* tokens
+   in src/styles/maya-theme.css, shared with the lander header menus. */
+
+.root {
+  position: relative;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.value,
+.placeholder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.placeholder {
+  color: var(--maya-color-slate-600);
+  opacity: 0.72;
+}
+
+.chevron {
+  flex: none;
+  transition: transform var(--maya-duration-spring-snappy) var(--maya-ease-spring-snappy);
+}
+
+.root[data-open="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  z-index: 40;
+  box-sizing: border-box;
+  max-height: 280px;
+  margin: 0;
+  padding: var(--maya-dropdown-padding);
+  overflow-y: auto;
+  list-style: none;
+  background: var(--maya-dropdown-bg);
+  border: var(--maya-dropdown-border);
+  border-radius: var(--maya-dropdown-radius);
+  box-shadow: var(--maya-dropdown-shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(var(--maya-dropdown-shift));
+  transition:
+    opacity var(--maya-duration-fast) ease,
+    transform var(--maya-duration-spring-snappy) var(--maya-ease-spring-snappy),
+    visibility 0s linear var(--maya-duration-fast);
+}
+
+.menu[data-placement="top"] {
+  top: auto;
+  bottom: calc(100% + 8px);
+  transform: translateY(calc(var(--maya-dropdown-shift) * -1));
+}
+
+.root[data-open="true"] .menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity var(--maya-duration-fast) ease,
+    transform var(--maya-duration-spring-snappy) var(--maya-ease-spring-snappy),
+    visibility 0s;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: var(--maya-dropdown-item-padding);
+  border-radius: var(--maya-dropdown-item-radius);
+  color: var(--maya-dropdown-item-color);
+  font-family: var(--maya-font-sans);
+  font-size: var(--maya-dropdown-item-size);
+  font-weight: var(--maya-weight-medium);
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    background-color var(--maya-duration-fast) ease,
+    color var(--maya-duration-fast) ease;
+}
+
+.option[data-active="true"] {
+  background: var(--maya-dropdown-item-hover-bg);
+  color: var(--maya-dropdown-item-hover-color);
+}
+
+.option[aria-selected="true"] {
+  color: var(--maya-color-navy-800);
+}
+
+.tick {
+  flex: none;
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron,
+  .menu,
+  .root[data-open="true"] .menu {
+    transition-duration: 0s;
+  }
+}
