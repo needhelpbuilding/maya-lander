@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   // component). Every other route segment sets its own, which overrides these.
   ...pageMetadata({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: "/" }),
   icons: {
-    icon: "/Purple Caduceus Laurel Monogram.png",
-    apple: "/Purple Caduceus Laurel Monogram.png",
+    icon: "/favicon.png",
+    apple: "/apple-touch-icon.png",
   },
 };
 
@@ -24,8 +24,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={brandFontVariables}>
       <head>
-        <link rel="icon" href="/Purple Caduceus Laurel Monogram.png" type="image/png" />
-        <link rel="apple-touch-icon" href="/Purple Caduceus Laurel Monogram.png" />
+        <link rel="icon" href="/favicon.png" type="image/png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" />
