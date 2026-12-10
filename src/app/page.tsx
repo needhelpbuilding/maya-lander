@@ -7,7 +7,6 @@ import LanderHeader from "@/components/lander/LanderHeader";
 import Hero from "@/components/lander/Hero";
 import Departments from "@/components/lander/Departments";
 import Approach from "@/components/lander/Approach";
-import Doctors from "@/components/lander/Doctors";
 import Recognition from "@/components/lander/Recognition";
 import PatientStories from "@/components/lander/PatientStories";
 import AppPromo from "@/components/lander/AppPromo";
@@ -29,7 +28,6 @@ export default function Home() {
         <Hero onBook={openAppointment} />
         <Departments />
         <Approach />
-        <Doctors />
         <Recognition onBook={openAppointment} />
         <PatientStories />
         <AppPromo />

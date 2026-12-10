@@ -23,7 +23,6 @@ export const ASSETS = {
   star: `${A}/star.svg`,
   approachDoctor: `${A}/approach-doctor.png`,
   ellipseApproach: `${A}/ellipse-approach.svg`,
-  ellipseDoctor: `${A}/ellipse-doctor.svg`,
   award: `${A}/award-felicitation.png`,
   patientConversation: `${A}/patient-conversation.jpg`,
   storeBadges: `${A}/store-badges.jpg`,
@@ -161,62 +160,6 @@ export const PRINCIPLES = [
   { n: "01", title: "Time to listen", body: "Your questions come first." },
   { n: "02", title: "Clarity at every step", body: "Know your options and what comes next." },
   { n: "03", title: "Care, together", body: "For you and your family." },
-];
-
-/**
- * Doctor spotlight cards. `gapBefore` / `rowH` reproduce the design's row
- * spacing (the last portrait runs past its card and is clipped by the section). Copy is the placeholder text from the Figma design —
- * replace with real doctor details before launch.
- */
-export const DOCTOR_SPOTLIGHTS = [
-  {
-    photo: `${A}/doctor-1.png`,
-    gapBefore: 38,
-    rowH: 462,
-    photoH: 462,
-    photoLeft: 0,
-    cardLeft: 157,
-    name: "Dr. ABC Kumar",
-    department: "XYZ DEPARTMENT",
-    qualification: "P.hd in Yapping",
-    experience: "5+ Years Experience, Oxford University",
-  },
-  {
-    photo: `${A}/doctor-2.png`,
-    gapBefore: 49,
-    rowH: 462,
-    photoH: 462,
-    photoLeft: 15,
-    cardLeft: 206,
-    name: "Dr. ABC Kumar",
-    department: "XYZ DEPARTMENT",
-    qualification: "P.hd in Yapping",
-    experience: "5+ Years Experience, Oxford University",
-  },
-  {
-    photo: `${A}/doctor-3.png`,
-    gapBefore: 47,
-    rowH: 460,
-    photoH: 460,
-    photoLeft: 22,
-    cardLeft: 206,
-    name: "Dr. ABC Kumar",
-    department: "XYZ DEPARTMENT",
-    qualification: "P.hd in Yapping",
-    experience: "5+ Years Experience, Oxford University",
-  },
-  {
-    photo: `${A}/doctor-4.png`,
-    gapBefore: 171,
-    rowH: 392,
-    photoH: 403,
-    photoLeft: 0,
-    cardLeft: 206,
-    name: "Dr. ABC Kumar",
-    department: "XYZ DEPARTMENT",
-    qualification: "P.hd in Yapping",
-    experience: "5+ Years Experience, Oxford University",
-  },
 ];
 
 export const PATIENT_STORIES = [
