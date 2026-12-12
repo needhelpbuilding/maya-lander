@@ -5,7 +5,9 @@
   position: relative;
 }
 
-.trigger {
+/* :where keeps this at zero weight, so a caller's triggerClassName always wins
+   whatever order the stylesheets load in. */
+:where(.trigger) {
   display: flex;
   align-items: center;
   justify-content: space-between;

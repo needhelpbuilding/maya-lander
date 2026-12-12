@@ -1,45 +1,39 @@
 /**
- * Static data for the Book Appointment flow (Figma "Appointment 01–08",
- * nodes 111:2068 … 111:2342).
+ * Static data for the booking enquiry flow (from Figma "Appointment 01–08").
  *
- * Doctor allocation, fees and availability are illustrative — the design is
- * labelled "Design preview · Example booking" and nothing here is sent to a
- * backend. Replace with real data before taking live bookings.
+ * The patient sends an enquiry, not a booking: reception confirms the doctor
+ * and slot, and the fee is paid at the hospital. Department keys are the slugs
+ * in the hospital database (`departments.slug`) and on the website.
  */
 
 export type Lang = "en" | "hi";
 
 export type DepartmentKey =
-  | "cardiology"
-  | "neurology"
-  | "orthopaedics"
-  | "paediatrics"
-  | "general-medicine"
-  | "diagnostics";
+  | "general-surgery"
+  | "gynecology-obstetrics"
+  | "urology"
+  | "neurosurgery"
+  | "anorectal-surgery"
+  | "not-sure";
 
 export interface BookingDepartment {
   key: DepartmentKey;
   icon: { src: string; w: number; h: number };
-  /** Placeholder care-team lead shown in steps 3, 6 and 8. */
-  doctor: string;
+  /** Only on these days: 0 = Sunday; `weeks` = which such weekday of the month. */
+  visits?: { weekday: number; weeks?: number[] };
 }
 
 const I = "/lander/booking";
 
+// Visiting days mirror `doctor_schedules` in the hospital database.
 export const BOOKING_DEPARTMENTS: BookingDepartment[] = [
-  { key: "cardiology", icon: { src: `${I}/cardiology.svg`, w: 28.7543, h: 25.3917 }, doctor: "Dr. XYZ" },
-  { key: "neurology", icon: { src: `${I}/neurology.svg`, w: 28.5728, h: 24.1719 }, doctor: "Dr. XYZ" },
-  { key: "orthopaedics", icon: { src: `${I}/orthopaedics.svg`, w: 28.686, h: 28.3036 }, doctor: "Dr. XYZ" },
-  { key: "paediatrics", icon: { src: `${I}/paediatrics.svg`, w: 28.5541, h: 23.7045 }, doctor: "Dr. XYZ" },
-  { key: "general-medicine", icon: { src: `${I}/general-medicine.svg`, w: 27.1999, h: 28.7768 }, doctor: "Dr. XYZ" },
-  { key: "diagnostics", icon: { src: `${I}/diagnostics.svg`, w: 24.2987, h: 28.6508 }, doctor: "Dr. XYZ" },
+  { key: "general-surgery", icon: { src: `${I}/general-medicine.svg`, w: 27.1999, h: 28.7768 } },
+  { key: "gynecology-obstetrics", icon: { src: `${I}/gynecology-obstetrics.svg`, w: 28, h: 28 } },
+  { key: "urology", icon: { src: `${I}/urology.svg`, w: 28, h: 28 }, visits: { weekday: 0 } },
+  { key: "neurosurgery", icon: { src: `${I}/neurology.svg`, w: 28.5728, h: 24.1719 }, visits: { weekday: 0, weeks: [2, 4] } },
+  { key: "anorectal-surgery", icon: { src: `${I}/anorectal-surgery.svg`, w: 28, h: 28 } },
+  { key: "not-sure", icon: { src: `${I}/not-sure.svg`, w: 28, h: 28 } },
 ];
-
-export const FALLBACK_DEPARTMENT: DepartmentKey = "general-medicine";
-
-export const CONSULTATION_FEE = 500;
-export const BOOKING_FEE = 0;
-export const TOTAL_FEE = CONSULTATION_FEE + BOOKING_FEE;
 
 export const DURATIONS = ["lt1w", "w1to2", "gt2w"] as const;
 export type Duration = (typeof DURATIONS)[number];
@@ -50,10 +44,15 @@ export type Severity = (typeof SEVERITIES)[number];
 export const GENDERS = ["female", "male", "other", "na"] as const;
 export type Gender = (typeof GENDERS)[number];
 
-/** 24h slot times shown under "Available times". */
-export const TIME_SLOTS = ["09:30", "10:30", "11:30", "14:00", "15:00", "16:00"] as const;
+/** Times a patient can ask for. Visiting specialists start later and finish earlier. */
+const TIME_SLOTS = ["09:30", "10:30", "11:30", "14:00", "15:00", "16:00"];
 
-export const STEP_COUNT = 8;
+export function timesFor(key: DepartmentKey | null): string[] {
+  const visiting = BOOKING_DEPARTMENTS.find((d) => d.key === key)?.visits;
+  return visiting ? TIME_SLOTS.slice(1, -1) : TIME_SLOTS;
+}
+
+export const STEP_COUNT = 6;
 
 /** "14:00" → "02:00 PM" (the design keeps a leading zero). */
 export function formatTime(slot: string): string {
@@ -63,11 +62,14 @@ export function formatTime(slot: string): string {
   return `${String(h12).padStart(2, "0")}:${String(m).padStart(2, "0")} ${suffix}`;
 }
 
-/** The next `count` days, starting tomorrow (local time), as yyyy-mm-dd. */
-export function upcomingDates(count = 4, from = new Date()): string[] {
+/** The next `count` days the department sees patients, starting tomorrow, as yyyy-mm-dd. */
+export function upcomingDates(key: DepartmentKey | null, count = 4, from = new Date()): string[] {
+  const visits = BOOKING_DEPARTMENTS.find((d) => d.key === key)?.visits;
   const out: string[] = [];
-  for (let i = 1; i <= count; i++) {
+  for (let i = 1; out.length < count && i <= 120; i++) {
     const d = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i);
+    const week = Math.ceil(d.getDate() / 7);
+    if (visits && (d.getDay() !== visits.weekday || (visits.weeks && !visits.weeks.includes(week)))) continue;
     out.push(toIso(d));
   }
   return out;
@@ -121,12 +123,6 @@ export function maskMobile(digits: string): string {
   return `+91 ${digits.slice(0, 2)}••• ••${digits.slice(7)}`;
 }
 
-/** Example booking reference, e.g. "MAYA-DEMO-0184". */
-export function demoReference(): string {
-  return `MAYA-DEMO-${String(Math.floor(Math.random() * 10000)).padStart(4, "0")}`;
-}
-
 export const isValidMobile = (v: string) => /^[6-9]\d{9}$/.test(v);
 export const isValidEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-export const isValidUpi = (v: string) => /^[a-zA-Z0-9._-]{2,256}@[a-zA-Z][a-zA-Z0-9.-]{1,63}$/.test(v.trim());
 export const isValidAge = (v: string) => /^\d{1,3}$/.test(v) && Number(v) >= 0 && Number(v) <= 120;

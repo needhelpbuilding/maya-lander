@@ -5,15 +5,13 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Keyb
 import { createPortal } from "react-dom";
 import styles from "./BookingFlow.module.css";
 import { BOOKING_COPY } from "./copy";
-import { STEP_COUNT, upcomingDates } from "./data";
+import { STEP_COUNT, timesFor, upcomingDates, type DepartmentKey } from "./data";
 import {
   StepConcern,
-  StepConfirmed,
   StepDateTime,
   StepPatient,
-  StepPayment,
   StepReview,
-  StepSpecialist,
+  StepSent,
   StepSymptoms,
   type BookingState,
   type StepProps,
@@ -22,21 +20,25 @@ import {
 const LEAVE_MS = 200;
 const CLOSE_MS = 280;
 
-/** Offer the next four days from today; keep the chosen date if still on offer. */
+/** Offer the department's next four days; keep a chosen day or time still on offer. */
 function withFreshDates(s: BookingState): BookingState {
-  const dates = upcomingDates(4);
-  if (dates[0] === s.dates[0] && s.date) return s;
-  return { ...s, dates, date: s.date && dates.includes(s.date) ? s.date : dates[0] };
+  const dates = upcomingDates(s.department);
+  return {
+    ...s,
+    dates,
+    date: s.date && dates.includes(s.date) ? s.date : dates[0],
+    time: s.time && timesFor(s.department).includes(s.time) ? s.time : null,
+  };
 }
 
-function initialState(): BookingState {
-  // Dates are filled in when the patient reaches step 4 (an event handler), so
+function initialState(department: DepartmentKey | null): BookingState {
+  // Dates are filled in when the patient reaches step 3 (an event handler), so
   // nothing reads the clock during prerender.
   const dates: string[] = [];
   return {
     lang: "en",
     langChosen: false,
-    department: null,
+    department,
     concern: "",
     duration: null,
     severity: null,
@@ -50,8 +52,8 @@ function initialState(): BookingState {
     mobile: "",
     email: "",
     consent: false,
-    upi: "",
     reference: "",
+    whatsapp: false,
   };
 }
 
@@ -59,15 +61,25 @@ const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * Book Appointment flow — Figma "Appointment 01 … 08" (nodes 111:2068 → 111:2342).
+ * Booking enquiry flow, from Figma "Appointment 01 … 08" (nodes 111:2068 → 111:2342)
+ * without its specialist and payment steps: reception confirms the booking.
  *
  * A full-screen dialog over the current page: header with progress, one
  * question per step, footer. Steps reveal with a staggered spring; nothing
  * scales. Exiting mid-way keeps answers so the patient can pick up where they
  * left off; finishing resets the flow.
  */
-export default function BookingFlow({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const [state, setState] = useState<BookingState>(initialState);
+export default function BookingFlow({
+  open,
+  onClose,
+  department = null,
+}: {
+  open: boolean;
+  onClose: () => void;
+  /** Department already chosen by the page the patient came from. */
+  department?: DepartmentKey | null;
+}) {
+  const [state, setState] = useState<BookingState>(() => initialState(department));
   const [step, setStep] = useState(1); // target step: progress bar + crumb
   const [view, setView] = useState(1); // step currently on screen
   const [leaving, setLeaving] = useState(false);
@@ -100,7 +112,7 @@ export default function BookingFlow({ open, onClose }: { open: boolean; onClose:
       const current = stepRef.current;
       if (next === current) return;
       stepRef.current = next;
-      if (next === 4) setState(withFreshDates);
+      if (next === 3) setState(withFreshDates);
       setDir(next > current ? "fwd" : "back");
       setStep(next);
       setLeaving(true);
@@ -123,7 +135,7 @@ export default function BookingFlow({ open, onClose }: { open: boolean; onClose:
       setClosing(false);
       onClose();
       if (finished) {
-        setState(initialState());
+        setState(initialState(department));
         stepRef.current = 1;
         setStep(1);
         setView(1);
@@ -136,7 +148,7 @@ export default function BookingFlow({ open, onClose }: { open: boolean; onClose:
     }
     setClosing(true);
     later(done, CLOSE_MS);
-  }, [closing, later, onClose, step]);
+  }, [closing, department, later, onClose, step]);
 
   // While open: lock page scroll, make the page behind inert, manage focus.
   useEffect(() => {
@@ -197,7 +209,7 @@ export default function BookingFlow({ open, onClose }: { open: boolean; onClose:
         <div className={styles.bar}>
           <div className={styles.barInner}>
             <div className={styles.brand}>
-              <img className={styles.emblem} src="/lander/maya-emblem.png" alt="" width={45} height={52} />
+              <img className={styles.emblem} src="/lander/maya-emblem.webp" alt="" width={45} height={52} />
               <p className={styles.wordmark} lang="en">
                 <span className={styles.wordmarkTitle}>Maya Hospital</span>
                 <span className={styles.wordmarkSub}>AND MULTI-SPECIALITY CENTRE</span>
@@ -237,12 +249,10 @@ export default function BookingFlow({ open, onClose }: { open: boolean; onClose:
               <div key={view} className={styles.stage} data-step={view} data-dir={dir} data-leaving={leaving || undefined}>
                 {view === 1 && <StepConcern {...stepProps} />}
                 {view === 2 && <StepSymptoms {...stepProps} />}
-                {view === 3 && <StepSpecialist {...stepProps} />}
-                {view === 4 && <StepDateTime {...stepProps} />}
-                {view === 5 && <StepPatient {...stepProps} />}
-                {view === 6 && <StepReview {...stepProps} />}
-                {view === 7 && <StepPayment {...stepProps} />}
-                {view === 8 && <StepConfirmed {...stepProps} onFinish={requestClose} />}
+                {view === 3 && <StepDateTime {...stepProps} />}
+                {view === 4 && <StepPatient {...stepProps} />}
+                {view === 5 && <StepReview {...stepProps} />}
+                {view === 6 && <StepSent {...stepProps} onFinish={requestClose} />}
               </div>
             </div>
           </div>

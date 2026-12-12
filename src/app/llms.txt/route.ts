@@ -1,8 +1,11 @@
 // /llms.txt: a plain-text summary of the site for AI assistants and answer engines
 // (format: https://llmstxt.org). Built from the same data as the pages; prerendered at build.
 import { canonicalUrl } from "@/config/site";
+import { BLOG_ARTICLES, BLOG_ENABLED } from "@/data/blog";
 import { DEPARTMENTS, DOCTORS, HOSPITAL_INFO } from "@/data/hospitalData";
 import { HOME_DESCRIPTION } from "@/lib/seo";
+
+export const dynamic = "force-static";
 
 export function GET() {
   const lines = [
@@ -34,7 +37,15 @@ export function GET() {
     `- [Home](${canonicalUrl("/")})`,
     `- [All departments](${canonicalUrl("/departments")})`,
     `- [All doctors](${canonicalUrl("/doctors")})`,
-    `- [Book a consultation](${canonicalUrl("/consultancy")})`,
+    `- [How to book a visit](${canonicalUrl("/consultancy")})`,
+    ...(BLOG_ENABLED
+      ? [
+          "",
+          "## Health articles",
+          "",
+          ...BLOG_ARTICLES.map((a) => `- [${a.title}](${canonicalUrl(`/blog/${a.slug}`)})`),
+        ]
+      : []),
     "",
   ];
   return new Response(lines.join("\n"), {

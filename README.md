@@ -29,7 +29,7 @@ everywhere in the codebase:
 | `src/styles/maya-theme.css` | `--maya-*` CSS custom properties on `:root` (the source of truth). Use these in all styles, e.g. `color: var(--maya-color-primary)`. |
 | `src/theme/fonts.ts` | Self-hosted brand fonts via `next/font`: Montserrat (headings/UI), Montserrat Alternates (body copy), Cinzel (wordmark), Anek Devanagari (Hindi). Applied on `<html>` in `src/app/layout.tsx`. |
 | `src/theme/tokens.ts` | Typed TS mirror of the tokens for places CSS variables can't reach (OG images, canvas, charts). Keep in sync with the CSS. |
-| `src/app/globals.css` | Legacy variable names (`--primary-color`, `--heading-font`, …) are aliased to the brand tokens, so older components follow the brand too. |
+| `src/app/globals.css` | Page defaults only: box sizing, body text, form fonts. |
 
 Key tokens: `--maya-font-sans`, `--maya-font-body`, `--maya-font-brand`,
 `--maya-color-primary` (#123f7a), `--maya-color-heading` (#12314e),
@@ -39,6 +39,19 @@ Key tokens: `--maya-font-sans`, `--maya-font-body`, `--maya-font-brand`,
 The home page lander lives in `src/components/lander/` (one component + CSS
 Module per section; copy and asset paths in `content.ts`, images in
 `public/lander/`).
+
+## Pages, booking and the blog
+
+- Department, doctor and booking pages share `src/components/site/`. Their facts come
+  from `src/data/hospitalData.ts`; search titles and headings from `src/data/departmentCopy.ts`.
+- Booking is one enquiry form for the whole site (`src/components/booking/`). Open it with
+  `useBooking()`, `<BookButton>` or any link ending in `#book`. It sends an enquiry;
+  reception confirms the doctor and time. No online payment.
+- The health blog is a separate app (`maya-blog`, basePath `/blog`). Set `BLOG_ORIGIN` at
+  build time to serve it at `/blog`; until then links to it stay hidden. When an article is
+  added or renamed there, update `src/data/blog.ts`. Link to it with a plain `<a>`.
+- Environment variables are explained in `.env.example`. Checks: `npm test`, `npm run lint`,
+  `npm run build`.
 
 ## Learn More
 

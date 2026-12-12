@@ -84,6 +84,11 @@ export const HOSPITAL_INFO = {
     lat: 27.9324587,
     lng: 80.8090101
   },
+  whatsappPhone: "+91 9161103325",
+  social: {
+    facebook: "https://www.facebook.com/61569927977171",
+    instagram: "https://www.instagram.com/maya.hospital_/",
+  },
   justdialUrl: "https://jsdl.in/DT-99V4R2A1WW9",
   paymentMethods: ["Cash", "UPI / QR Code", "Debit & Credit Cards", "Net Banking", "Cheque / DD", "Ayushman Bharat / Insurance"],
 };
@@ -109,10 +114,10 @@ export const DOCTORS: Doctor[] = [
       "Urinary Tract Infections (UTIs)",
       "Kidney & Bladder Calculi Laser Care"
     ],
-    about: "Dr. Krishna Kumar Bhandari is a nationally acclaimed Urologist and Andrologist with advanced surgical training from Grant Medical College, Mumbai, and an M.Ch Gold Medal in Urology from King George's Medical University (KGMU), Lucknow. He brings super-specialized urological treatments to Lakhimpur Kheri, conducting advanced endoscopic operations for kidney and urinary stones (PCNL, URSL, TURP) without incisions, alongside management of enlarged prostate and male infertility.",
+    about: "Dr. Krishna Kumar Bhandari is a urologist and andrologist. He trained at Grant Medical College, Mumbai, and won the gold medal for his M.Ch in Urology at King George's Medical University (KGMU), Lucknow. At Maya Hospital he treats kidney and urinary stones with endoscopic surgery (PCNL and URSL), enlarged prostate (TURP) and male infertility.",
     services: [
-      "Successful treatment and endoscopic operations for kidney and urinary tract stones using PCNL, URSL, and TURP methods",
-      "Treatment and endoscopic surgery for prostate enlargement (गदूद)",
+      "Endoscopic surgery for kidney and urinary stones (PCNL and URSL)",
+      "Treatment and endoscopic surgery (TURP) for an enlarged prostate (गदूद)",
       "Management of male reproductive issues and andrology disorders",
       "Comprehensive treatment for recurrent urinary tract infections (UTIs)"
     ],
@@ -139,7 +144,7 @@ export const DOCTORS: Doctor[] = [
       "Global Spine Diploma (AO Spine) Care",
       "Head Injury & Neuro-Trauma Care"
     ],
-    about: "Dr. Shiv Narayan Pandey is a premier Consultant Brain and Spine Surgeon holding DrNB in Neurosurgery, fellowship in Minimal Invasive Spine Surgery (FMISS), and the globally prestigious AO Spine Diploma. He specializes in neuro-endoscopy and keyhole spinal interventions, offering modern surgical care for spinal disc slips, spondylitis, spinal cord compression, brain tumors, and acute head trauma.",
+    about: "Dr. Shiv Narayan Pandey is a brain and spine surgeon. He holds a DrNB in Neurosurgery, a fellowship in minimally invasive spine surgery (FMISS) and the AO Spine diploma. He treats slipped discs, spondylitis, pressure on the spinal cord, brain tumours and head injuries, with keyhole surgery where it suits the patient.",
     services: [
       "Brain and spine surgeries with advanced micro-surgical instrumentation",
       "Neuro endoscopy for minimally invasive brain and spinal decompression",
@@ -169,13 +174,13 @@ export const DOCTORS: Doctor[] = [
       "Hysterectomy (Complete Uterus Removal)",
       "Uterine Fibroids, Cysts & Pelvic Tumors"
     ],
-    about: "Dr. Apoorva Shrivastava is a compassionate and seasoned Obstetrician and Gynecologist dedicated to women's complete reproductive and maternal well-being at Maya Hospital. Available daily, she leads the maternity wing with modern birthing facilities, ensuring gentle antenatal guidance, painless normal deliveries, safe cesarean procedures, and management of recurrent miscarriages and fibroids.",
+    about: "Dr. Apoorva Shrivastava sees women at Maya Hospital every day. The work covers check-ups through pregnancy, normal and caesarean deliveries, repeated miscarriages, fibroids and period problems.",
     services: [
       "Comprehensive care and treatment for pregnant women across all trimesters",
       "Normal deliveries and emergency / elective Cesarean deliveries (C-Section)",
       "Infertility treatments and ovulation workups for couples struggling to conceive",
       "Comprehensive management of recurrent miscarriages and high-risk pregnancies",
-      "Hysterectomy (complete surgical removal of the uterus) with minimal recovery time",
+      "Hysterectomy (surgical removal of the uterus)",
       "Examination and treatment of cervical wounds, erosion, and ulcers",
       "Treatment for uterine fibroids, ovarian cysts, and benign tumors",
       "Clinical treatment for irregular menstrual cycles and hormonal imbalances",
@@ -204,7 +209,7 @@ export const DOCTORS: Doctor[] = [
       "Chronic Leucorrhea (White Discharge) Care",
       "Cervical Wounds & Ulcer Treatments"
     ],
-    about: "Dr. Surbhi Mishra is a devoted practitioner in women's health and gynecological wellness at Maya Hospital. Available every day, Dr. Mishra specializes in maternal counseling, post-partum recovery, menstrual regulation, leucorrhea management, and holistic support for couples facing conception delays.",
+    about: "Dr. Surbhi Mishra sees women at Maya Hospital every day. The work covers advice in pregnancy, recovery after birth, irregular periods, white discharge (leucorrhea) and support for couples trying to conceive.",
     services: [
       "Comprehensive maternal care and nutritional counseling for pregnant women",
       "Holistic support for normal delivery preparation and post-natal mother care",
@@ -232,19 +237,19 @@ export const DOCTORS: Doctor[] = [
     availability: "Every day",
     opdTimings: "Monday to Sunday: 10:00 AM - 05:00 PM",
     specialties: [
-      "Painless & Incisionless Piles Treatment",
+      "Piles Treatment",
       "Laser Hemorrhoids & Anorectal Warts Therapy",
       "Fistula (भगन्दर) Cure & Ksharasutra / Laser",
       "Fissurectomy & Lateral Internal Sphincterotomy",
       "Pilonidal Sinus & Varicose Veins Laser Therapy"
     ],
-    about: "Dr. Raviraj Singh (Dr. Rajiv Singh) is an esteemed Anorectal Surgeon and Proctologist who provides advanced, painless, and incisionless interventions for anorectal conditions. Available daily at Maya Hospital, Dr. Singh utilizes modernized proctological techniques that guarantee rapid recovery, negligible blood loss, and swift resumption of normal daily life for patients with piles, fistula (भगन्दर), fissures, and varicose veins.",
+    about: "Dr. Raviraj Singh (Dr. Rajiv Singh) is an anorectal surgeon who sees patients at Maya Hospital every day. The work covers piles, fistula (भगन्दर), fissures, pilonidal sinus and varicose veins, with laser and other less invasive methods where they suit the patient.",
     services: [
-      "Painless and incisionless treatment for piles, hemorrhoids, and warts",
+      "Treatment for piles (बवासीर), hemorrhoids and warts",
       "Advanced treatment for complex fistula-in-ano (भगन्दर) and anal fissures",
-      "Specialized fissurectomy and sphincterotomy procedures for instant pain relief",
+      "Specialized fissurectomy and sphincterotomy procedures",
       "Minimally invasive treatment for recurrent pilonidal sinus",
-      "Successful non-surgical and surgical treatments for painful varicose veins"
+      "Treatment for varicose veins, with and without surgery"
     ],
     phone: HOSPITAL_INFO.bookingPhone,
     consultationFee: "₹450"
@@ -270,7 +275,7 @@ export const DOCTORS: Doctor[] = [
       "Head Injury & Poly-Trauma Emergency Management",
       "Uterine Surgeries & Complex General Surgical Procedures"
     ],
-    about: "Dr. Brijendra Kumar Verma is the visionary Founder and Managing Director of Maya Hospital & Multi Speciality Centre. With over two decades of distinguished surgical experience, Dr. Verma has performed thousands of successful general and emergency trauma operations. He is available daily to provide comprehensive surgical care for abdominal disorders, stone ailments, head trauma, hernia repairs, appendicitis, and uterine surgeries.",
+    about: "Dr. Brijendra Kumar Verma founded Maya Hospital & Multi Speciality Centre and is its managing director. He is a general surgeon with more than 20 years of experience and sees patients every day for stomach problems, gallstones, hernia, appendicitis, lumps and injuries.",
     services: [
       "Clinical diagnosis and surgery for complex abdominal and stomach disorders",
       "24x7 emergency resuscitation, management, and treatment of head injuries",
@@ -291,13 +296,13 @@ export const DEPARTMENTS: Department[] = [
     shortName: "Urology & Kidney Care",
     slug: "urology",
     shortDesc: "Endoscopic kidney stone surgery (PCNL, URSL, TURP), enlarged prostate care (गदूद), and male reproductive health.",
-    fullDesc: "The Urology Department at Maya Hospital provides comprehensive, state-of-the-art diagnostic and surgical care for diseases of the urinary tract and male reproductive system. Spearheaded by Dr. Krishna Kumar Bhandari (Gold Medalist, KGMU), the department features advanced endoscopic towers for painless stone breakdown and prostate surgery.",
+    fullDesc: "Dr. Krishna Kumar Bhandari (M.Ch Urology, KGMU gold medallist) treats kidney stones, prostate enlargement, urine infections and male infertility. Most stone and prostate operations are done through an endoscope.",
     iconName: "ShieldAlert",
     iconClass: "fa-solid fa-water",
     image: "/hospital-assets/doctors/krishnakumarbhandari.jpeg",
     services: [
-      "Successful treatment and endoscopic operations for kidney and urinary tract stones using PCNL, URSL, and TURP methods",
-      "Treatment and endoscopic surgery for prostate enlargement (गदूद)",
+      "Endoscopic surgery for kidney and urinary stones (PCNL and URSL)",
+      "Treatment and endoscopic surgery (TURP) for an enlarged prostate (गदूद)",
       "Management of male reproductive issues",
       "Treatment for urinary tract infections (UTIs)"
     ],
@@ -313,7 +318,7 @@ export const DEPARTMENTS: Department[] = [
     shortName: "Neurosurgery & Spine Care",
     slug: "neurosurgery",
     shortDesc: "Advanced brain and spine surgery, neuro-endoscopy, minimally invasive spine surgery (FMISS), and trauma care.",
-    fullDesc: "The Neurosurgery Department at Maya Hospital offers cutting-edge surgical interventions for neurological trauma, brain tumors, spinal deformities, and chronic back pain. Led by Dr. Shiv Narayan Pandey (DrNB Neurosurgery, AO Spine Fellow), the center utilizes high-definition neuro-endoscopic instrumentation for minimal tissue trauma and fast rehabilitation.",
+    fullDesc: "Dr. Shiv Narayan Pandey (DrNB Neurosurgery) treats slipped discs, long-lasting back pain, head injuries and brain tumours. Where it suits the patient, surgery is done through a small opening with an endoscope.",
     iconName: "ActivitySquare",
     iconClass: "fa-solid fa-brain",
     image: "/hospital-assets/doctors/shivnarayanpandey.jpeg",
@@ -335,7 +340,7 @@ export const DEPARTMENTS: Department[] = [
     shortName: "Gynecology & Maternity",
     slug: "gynecology-obstetrics",
     shortDesc: "Complete maternal wellness, normal & Cesarean deliveries, infertility treatments, hysterectomy, and fibroid care.",
-    fullDesc: "Our Department of Gynecology and Obstetrics is dedicated to women's healthcare across every phase of life. Staffed daily by Dr. Apoorva Shrivastava (M.B.B.S.) and Dr. Surbhi Mishra (B.A.M.S.), the department houses modern labor suites, fetal monitors, and neonatal resuscitation units for peaceful and safe maternity experiences.",
+    fullDesc: "Dr. Apoorva Shrivastava (M.B.B.S.) and Dr. Surbhi Mishra (B.A.M.S.) see women every day, from pregnancy check-ups and delivery to period problems, fibroids and difficulty conceiving. The labour room is open 24 hours.",
     iconName: "HeartPulse",
     iconClass: "fa-solid fa-person-breastfeeding",
     image: "/hospital-assets/doctors/apoorvasrivastava.jpeg",
@@ -361,23 +366,23 @@ export const DEPARTMENTS: Department[] = [
     name: "Anorectal Surgery Department",
     shortName: "Anorectal & Proctology",
     slug: "anorectal-surgery",
-    shortDesc: "Painless and incisionless treatment for piles, hemorrhoids, fistula (भगन्दर), anal fissures, and varicose veins.",
-    fullDesc: "The Anorectal Surgery Department at Maya Hospital is a specialized proctology center led by Dr. Raviraj Singh (M.S., Anorectal Surgeon). We employ painless, incisionless, and laser surgical techniques to treat piles, anal fissures, fistula-in-ano (भगन्दर), and varicose veins with same-day discharge and zero surgical trauma.",
+    shortDesc: "Treatment for piles (बवासीर), anal fissure, fistula (भगन्दर), pilonidal sinus and varicose veins.",
+    fullDesc: "Dr. Raviraj Singh (M.S., anorectal surgeon) treats piles, fissure, fistula and varicose veins every day. These problems are common and nothing to be shy about. Many people get better without surgery.",
     iconName: "Activity",
     iconClass: "fa-solid fa-hand-holding-medical",
     image: "/hospital-assets/doctors/rajivsingh.jpeg",
     services: [
-      "Painless and incisionless treatment for piles, hemorrhoids, and warts",
+      "Treatment for piles (बवासीर), hemorrhoids and warts",
       "Treatment for fistula (भगन्दर) and anal fissures",
       "Fissurectomy and sphincterotomy procedures",
       "Treatment for pilonidal sinus",
-      "Successful treatment for varicose veins"
+      "Treatment for varicose veins"
     ],
     headDoctor: "Dr. Raviraj Singh (M.S., Anorectal Surgeon)",
     doctorIds: ["dr-raviraj-singh"],
     timing: "Open Daily: 10:00 AM - 05:00 PM",
     emergencySupport: true,
-    badges: ["Painless Piles", "Fistula (भगन्दर)", "Fissure", "Varicose Veins"]
+    badges: ["Piles", "Fistula (भगन्दर)", "Fissure", "Varicose Veins"]
   },
   {
     id: "general-surgery",
@@ -385,7 +390,7 @@ export const DEPARTMENTS: Department[] = [
     shortName: "General & Laparoscopic Surgery",
     slug: "general-surgery",
     shortDesc: "Abdominal & stomach surgeries, head injury trauma, stone operations, appendicitis, hernias, and gallbladder stone removal.",
-    fullDesc: "Led by Maya Hospital's Founder and Senior Consultant Surgeon Dr. Brijendra Kumar Verma (M.S. General Surgery), this department offers emergency trauma interventions and elective surgical care in ultra-clean laminar airflow operation theatres.",
+    fullDesc: "Dr. Brijendra Kumar Verma (M.S. General Surgery), the hospital's founder, operates for gallstones, hernia, appendicitis, stomach problems and lumps. Injuries and other emergencies are taken at any hour.",
     iconName: "Stethoscope",
     iconClass: "fa-solid fa-stethoscope",
     image: "/hospital-assets/doctors/brijendraverma.jpeg",

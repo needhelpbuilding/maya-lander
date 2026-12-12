@@ -162,6 +162,36 @@
   background: rgba(255, 255, 255, 0.1);
 }
 
+.social {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0 0 -8px;
+  padding: 0;
+  list-style: none;
+}
+
+.footer .social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid var(--maya-color-grey-300);
+  border-radius: 50%;
+  transition: background-color var(--maya-duration-fast) ease, color var(--maya-duration-fast) ease;
+}
+
+.footer .social a:hover {
+  background: var(--maya-color-white);
+  color: var(--maya-color-navy-900);
+}
+
+.footer .social a:focus-visible {
+  outline: 2px solid var(--maya-color-blue-400);
+  outline-offset: 3px;
+}
+
 /* ---------- Link columns ---------- */
 .column {
   padding-top: 22px;
@@ -252,7 +282,8 @@
   }
 
   .contactRow,
-  .pills {
+  .pills,
+  .social {
     margin-left: 0;
   }
 

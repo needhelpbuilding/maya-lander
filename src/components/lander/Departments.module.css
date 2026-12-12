@@ -61,12 +61,12 @@
   border-color: var(--maya-color-line-400);
 }
 
-.card[data-dept="cardiology"] { background: var(--maya-gradient-card-cardiology); }
-.card[data-dept="neurology"] { background: var(--maya-gradient-card-neurology); }
-.card[data-dept="orthopaedics"] { background: var(--maya-gradient-card-orthopaedics); }
-.card[data-dept="paediatrics"] { background: var(--maya-gradient-card-paediatrics); }
-.card[data-dept="general-medicine"] { background: var(--maya-gradient-card-general-medicine); }
-.card[data-dept="diagnostics"] { background: var(--maya-gradient-card-diagnostics); }
+.card[data-tone="cardiology"] { background: var(--maya-gradient-card-cardiology); }
+.card[data-tone="neurology"] { background: var(--maya-gradient-card-neurology); }
+.card[data-tone="orthopaedics"] { background: var(--maya-gradient-card-orthopaedics); }
+.card[data-tone="paediatrics"] { background: var(--maya-gradient-card-paediatrics); }
+.card[data-tone="general-medicine"] { background: var(--maya-gradient-card-general-medicine); }
+.card[data-tone="diagnostics"] { background: var(--maya-gradient-card-diagnostics); }
 
 .icon {
   position: absolute;

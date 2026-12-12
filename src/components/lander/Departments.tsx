@@ -16,13 +16,17 @@ export default function Departments() {
         </p>
 
         <ul className={styles.grid}>
-          {DEPARTMENT_CARDS.map((dept) => (
-            <li key={dept.key}>
-              <Link
-                href="/departments"
+          {DEPARTMENT_CARDS.map((dept) => {
+            // "#book" must be a plain link: next/link changes the hash without the
+            // hashchange event that opens the booking enquiry.
+            const Card = dept.href.startsWith("#") ? "a" : Link;
+            return (
+            <li key={dept.href}>
+              <Card
+                href={dept.href}
                 className={styles.card}
-                data-dept={dept.key}
-                data-border={dept.borderAlt ? "alt" : undefined}
+                data-tone={dept.tone}
+                data-border={dept.tone === "neurology" ? "alt" : undefined}
               >
                 <img
                   className={styles.icon}
@@ -34,14 +38,14 @@ export default function Departments() {
                 <h3 className={styles.cardTitle}>{dept.name}</h3>
                 <p className={styles.cardBlurb}>{dept.blurb}</p>
                 <span className={styles.cardLink} data-tone={dept.linkColor}>
-                  Explore department&nbsp;&nbsp;<span className={styles.arrow}>→</span>
+                  {dept.linkText}&nbsp;&nbsp;<span className={styles.arrow}>→</span>
                 </span>
 
                 <span className={styles.medallion} aria-hidden="true" />
                 <span
                   className={styles.art}
                   role="img"
-                  aria-label={`${dept.name} illustration: ${dept.artLabel}`}
+                  aria-label={`Illustration: ${dept.artLabel}`}
                 >
                   {dept.art.map((l) => (
                     <img
@@ -55,9 +59,10 @@ export default function Departments() {
                   ))}
                 </span>
                 <span className={styles.arrowDot} aria-hidden="true" />
-              </Link>
+              </Card>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </div>
     </section>

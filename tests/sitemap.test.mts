@@ -32,7 +32,7 @@ const { default: robots } = await import("@/app/robots");
 const urls = sitemap().map((entry) => entry.url);
 
 test("sitemap includes the homepage and listing pages", () => {
-  for (const p of ["/", "/departments", "/doctors"]) {
+  for (const p of ["/", "/departments", "/doctors", "/consultancy"]) {
     assert.ok(urls.includes(new URL(p, CANONICAL_ORIGIN).toString()), `missing ${p}`);
   }
 });
@@ -62,5 +62,6 @@ test("sitemap has no duplicates, only canonical-domain URLs, and a lastmod on ea
 });
 
 test("robots.txt points at the canonical sitemap", () => {
-  assert.equal(robots().sitemap, `${CANONICAL_ORIGIN}/sitemap.xml`);
+  // The blog's sitemap is listed only when BLOG_ORIGIN is set at build time.
+  assert.deepEqual(robots().sitemap, [`${CANONICAL_ORIGIN}/sitemap.xml`]);
 });

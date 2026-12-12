@@ -17,6 +17,7 @@ export function sitemapPaths(): string[] {
     ...getAllDepartmentSlugs().map((slug) => `/departments/${slug}`),
     "/doctors",
     ...getAllDoctorSlugs().map((slug) => `/doctors/${slug}`),
+    "/consultancy",
   ];
 }
 

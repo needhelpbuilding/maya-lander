@@ -270,8 +270,7 @@
   margin-top: 24.8px !important;
 }
 
-.line,
-.lineKeep {
+.line {
   display: block;
 }
 
@@ -510,14 +509,6 @@
   transform: translate(0, -50%);
 }
 
-.notSure {
-  display: block;
-  width: fit-content;
-  margin-top: 47px;
-  font-size: 15px;
-  white-space: pre-wrap;
-}
-
 .urgent {
   box-sizing: border-box;
   min-height: 95px;
@@ -738,56 +729,7 @@
   animation: spin 800ms linear infinite;
 }
 
-/* ---------- 03 · Specialist ---------- */
-.careCard {
-  box-sizing: border-box;
-  min-height: 256px;
-  margin-top: 46.35px;
-  padding: 34px 28px 19.7px;
-  border-radius: var(--maya-radius-card);
-  background: var(--maya-color-navy-800);
-  color: var(--maya-color-white);
-}
-
-.careName {
-  font-family: var(--maya-font-sans);
-  font-size: 30px;
-  font-weight: var(--maya-weight-medium);
-  line-height: 1.45;
-}
-
-.careDept {
-  margin-top: 11.5px !important;
-  font-family: var(--f-sans);
-  font-size: 20px;
-  font-weight: var(--maya-weight-medium);
-  line-height: 1.45;
-}
-
-.careLoc {
-  margin-top: 23px !important;
-  font-family: var(--f-body);
-  font-size: 17px;
-  line-height: 1.45;
-}
-
-.careFee {
-  margin-top: 25.7px !important;
-  font-family: var(--f-sans);
-  font-size: 14px;
-  font-weight: var(--maya-weight-medium);
-  line-height: 1.45;
-}
-
-.careNote {
-  margin-top: 39px !important;
-  color: var(--maya-color-slate-600);
-  font-family: var(--f-body);
-  font-size: 16px;
-  line-height: 1.45;
-}
-
-/* ---------- 04 · Date & time ---------- */
+/* ---------- 03 · Date & time ---------- */
 .eyebrowTimes {
   margin-top: 40px !important;
 }
@@ -1165,8 +1107,7 @@
   line-height: 1.45;
 }
 
-.split,
-.payGrid {
+.split {
   display: grid;
   grid-template-columns: minmax(0, 550fr) minmax(0, 318fr);
   gap: 24px;
@@ -1176,8 +1117,7 @@
   margin-top: 21px;
 }
 
-.patientCard,
-.feeCard {
+.patientCard {
   box-sizing: border-box;
   min-height: 137px;
   border-radius: var(--maya-radius-card);
@@ -1226,165 +1166,50 @@
   white-space: pre;
 }
 
-.feeCard {
-  padding: 18px 20px 19.9px;
+.nextCard {
+  box-sizing: border-box;
+  padding: 18px 20px;
+  border-radius: var(--maya-radius-card);
   background-image: linear-gradient(127.73deg, var(--maya-gradient-surface-strong-stops));
 }
 
-.feeLines {
+.nextList {
   display: grid;
-  grid-template-columns: 140px max-content;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding-left: 18px;
   color: var(--maya-color-slate-600);
   font-family: var(--f-body);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
-.feeLines dd {
-  justify-self: end;
-}
-
-.feeTotal {
-  display: grid;
-  grid-template-columns: 140px max-content;
-  margin-top: 29.5px !important;
-  font-family: var(--f-sans);
-  font-size: 18px;
-  font-weight: var(--maya-weight-medium);
-  line-height: 1.45;
-}
-
-.reviewNote {
-  margin-top: 24px !important;
-}
-
-/* ---------- 07 · Payment ---------- */
-.payGrid {
-  margin-top: 47.35px;
-}
-
-.payCard,
-.amountCard {
-  box-sizing: border-box;
-  min-height: 400px;
+.sendError {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border: 1px solid var(--maya-color-line-300);
+  border-left: 4px solid var(--maya-color-danger, #b3261e);
   border-radius: var(--maya-radius-card);
-}
-
-.payCard {
-  padding: 22px 24px 30px;
-  background-image: linear-gradient(114.62deg, var(--maya-gradient-surface-strong-stops));
-}
-
-.method {
-  margin-top: 26.6px !important;
-  font-family: var(--f-sans);
-  font-size: 23px;
-  font-weight: var(--maya-weight-medium);
-  line-height: 1.45;
-  white-space: pre-wrap;
-}
-
-.methodHint {
-  margin-top: 16.65px !important;
-  color: var(--maya-color-slate-600);
   font-family: var(--f-body);
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-.upiLabel {
-  margin-top: 32.7px;
-}
-
-.fieldUpi {
-  background-image: linear-gradient(136.09deg, var(--maya-gradient-surface-soft-stops));
-}
-
-.upiNote {
-  margin-top: 23px !important;
-}
-
-.upiSafety {
-  margin-top: 27.6px !important;
-  color: var(--maya-color-slate-600);
-  font-family: var(--f-body);
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-.amountCard {
-  display: flex;
-  flex-direction: column;
-  padding: 22px 20px 18px;
-  background-image: linear-gradient(104.84deg, var(--maya-gradient-surface-strong-stops));
-}
-
-.amountDept {
-  margin-top: 26.6px !important;
-  font-family: var(--f-sans);
-  font-size: 18px;
-  font-weight: var(--maya-weight-medium);
-  line-height: 1.45;
-}
-
-.amountWhen {
-  margin-top: 17.9px !important;
-  font-family: var(--f-sans);
   font-size: 15px;
-  font-weight: var(--maya-weight-medium);
   line-height: 1.45;
 }
 
-.amountTime {
-  margin-top: 15.25px !important;
+.sendErrorLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 10px !important;
 }
 
-.amountLines {
-  grid-template-columns: 128px max-content;
-  margin-top: 35.25px !important;
-}
-
-.divider {
-  flex: none;
-  height: 1px;
-  margin-top: 34.5px;
-  background: var(--maya-color-line-300);
-}
-
-.amountTotal {
-  display: grid;
-  grid-template-columns: 148px 1fr;
-  align-items: center;
-  margin-top: 16px !important;
-  font-family: var(--f-sans);
-  font-size: 17px;
-  font-weight: var(--maya-weight-medium);
-  line-height: 1.45;
-}
-
-.amountFigure {
+.sendErrorLinks a {
   color: var(--maya-color-navy-800);
-  font-family: var(--maya-font-sans);
-  font-size: 30px;
+  font-weight: var(--maya-weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-.amountNote {
-  margin-top: 23.5px !important;
-  color: var(--maya-color-slate-600);
-  font-family: var(--f-body);
-  font-size: 11px;
-  line-height: 1.45;
-}
-
-.terms {
-  margin-top: 30px !important;
-  color: var(--maya-color-slate-600);
-  font-family: var(--f-body);
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-/* ---------- 08 · Confirmed ---------- */
+/* ---------- 06 · Enquiry sent ---------- */
 .success {
   display: flex;
   align-items: center;
@@ -1617,14 +1442,8 @@
     letter-spacing: 0.02em;
   }
 
-  .split,
-  .payGrid {
+  .split {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .payCard,
-  .amountCard {
-    min-height: 0;
   }
 
   .stage {
@@ -1765,10 +1584,6 @@
     transform: translate(0, -50%);
   }
 
-  .notSure {
-    margin-top: 28px;
-  }
-
   .urgent {
     margin-top: 28px;
     padding: 16px 20px 18px;
@@ -1815,36 +1630,10 @@
     gap: 12px;
   }
 
-  .careCard,
   .summary,
   .patientCard,
-  .feeCard,
-  .payCard,
-  .amountCard,
   .confirmCard {
     border-radius: 24px;
-  }
-
-  .careCard {
-    min-height: 0;
-    padding: 26px 22px 22px;
-  }
-
-  .careName {
-    font-size: 26px;
-  }
-
-  .careDept {
-    font-size: 18px;
-  }
-
-  .careLoc {
-    font-size: 16px;
-  }
-
-  .careNote {
-    margin-top: 28px !important;
-    font-size: 15px;
   }
 
   .summary,
@@ -1870,14 +1659,6 @@
 
   .patientMeta {
     white-space: normal;
-  }
-
-  .payCard {
-    padding: 20px 20px 24px;
-  }
-
-  .method {
-    font-size: 20px;
   }
 
   .nav {

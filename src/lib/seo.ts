@@ -14,9 +14,9 @@ export const SITE_NAME = HOSPITAL_INFO.name;
 
 // Used when a page has no image of its own (home, listings, booking).
 const DEFAULT_OG_IMAGE = {
-  url: "/hero-lobby.png",
-  width: 1437,
-  height: 1094,
+  url: "/og-hospital.jpg",
+  width: 1200,
+  height: 630,
   alt: "Reception lobby at Maya Hospital, Meerpur",
 };
 
@@ -114,7 +114,7 @@ export function hospitalNode(full = false): Node {
     ...ref,
     alternateName: "Maya Hospital & Multispeciality Center",
     description: HOME_DESCRIPTION,
-    logo: canonicalUrl("/logo.png"),
+    logo: canonicalUrl("/logo-600.png"),
     image: canonicalUrl("/mayahospital.jpeg"),
     telephone: HOSPITAL_INFO.emergencyPhone,
     contactPoint: [
@@ -143,7 +143,7 @@ export function hospitalNode(full = false): Node {
     ...(founder ? { founder: { "@id": doctorId(founder) } } : {}),
     medicalSpecialty: [...new Set(DEPARTMENTS.flatMap((d) => specialtiesOf(d.slug)))],
     department: DEPARTMENTS.map((d) => ({ "@id": departmentId(d) })),
-    sameAs: [HOSPITAL_INFO.justdialUrl],
+    sameAs: [HOSPITAL_INFO.social.facebook, HOSPITAL_INFO.social.instagram, HOSPITAL_INFO.justdialUrl],
   };
 }
 

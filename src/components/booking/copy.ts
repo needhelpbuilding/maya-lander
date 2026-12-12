@@ -1,8 +1,8 @@
 import type { DepartmentKey, Duration, Gender, Lang, Severity } from "./data";
 
 /**
- * Booking-flow copy. English follows the Figma screens word for word; Hindi
- * is used when the patient picks "हिंदी" on step 1. Arrays are line breaks
+ * Booking-flow copy. English follows the Figma screens, reworded for
+ * an enquiry that reception confirms; Hindi is used when the patient picks "हिंदी" on step 1. Arrays are line breaks
  * the design sets explicitly (they collapse into one paragraph on phones).
  */
 const en = {
@@ -10,37 +10,34 @@ const en = {
   crumbs: [
     "LANGUAGE & YOUR CONCERN",
     "YOUR SYMPTOMS",
-    "YOUR SPECIALIST",
-    "DATE AND TIME",
+    "PREFERRED TIME",
     "PATIENT DETAILS",
     "REVIEW",
-    "PAYMENT",
-    "CONFIRMED",
+    "ENQUIRY SENT",
   ],
   exit: "Exit",
   exitLabel: "Exit booking",
   back: "Back",
   progress: (n: number, total: number) => `Step ${n} of ${total}`,
   footerNote: "Maya Hospital · Your information stays part of your care journey.",
-  footerPreview: "Design preview · Example booking",
+  footerPreview: "No online payment · Pay at the hospital",
   dialogLabel: "Book an appointment",
 
   // 01 — language & concern
   deptTitle: "What can we help you with?",
-  deptLead: "Choose a department to begin. You can review your choice before payment.",
-  notSure: "I’m not sure — start with General medicine",
+  deptLead: "Choose a department to begin. Not sure? Our reception will guide you.",
   urgentTitle: "Need urgent help?",
   urgentBody: [
     "For severe chest pain, breathing difficulty, stroke symptoms or another emergency,",
     "seek immediate care. Do not wait for an online appointment.",
   ],
   departments: {
-    cardiology: "Cardiology",
-    neurology: "Neurology",
-    orthopaedics: "Orthopaedics",
-    paediatrics: "Paediatrics",
-    "general-medicine": "General medicine",
-    diagnostics: "Diagnostics",
+    "general-surgery": "General surgery",
+    "gynecology-obstetrics": "Gynaecology & maternity",
+    urology: "Urology & kidney stones",
+    neurosurgery: "Brain & spine",
+    "anorectal-surgery": "Piles, fissure & fistula",
+    "not-sure": "I’m not sure",
   } as Record<DepartmentKey, string>,
 
   // 02 — symptoms
@@ -58,28 +55,15 @@ const en = {
   errDuration: "Choose how long this has been happening.",
   errSeverity: "Choose how much it is affecting your day.",
 
-  // 03 — specialist
-  specialistTitle: "Care that starts with listening.",
-  specialistLead: "Your selected department and care team. Choose a time in the next step.",
-  inPerson: "In-person consultation",
-  location: "Maya Hospital, Lakhimpur Kheri",
-  feeLine: (fee: number) => `Example consultation fee: ₹${fee}`,
-  specialistNote: [
-    "We’ll review your concern, discuss relevant history and explain your next steps.",
-    "Doctor allocation and fees are illustrative in this preview.",
-  ],
-  chooseTime: "Choose a time",
-
-  // 04 — date & time
-  timeTitle: "Let’s find a time that suits you.",
+  // 03 — preferred date & time
+  timeTitle: "When would you like to come?",
   timeLead: "In person · Maya Hospital · All times are Indian Standard Time (IST).",
-  availableTimes: "AVAILABLE TIMES",
-  datesLabel: "Available dates",
+  preferredTimes: "PREFERRED TIME",
   slotPrompt: "Choose a time",
-  timeNote: "Example availability · A booking is confirmed only after payment succeeds.",
+  timeNote: "This is your preference. Reception confirms the nearest free slot with you.",
   errTime: "Choose a time to continue.",
 
-  // 05 — patient details
+  // 04 — patient details
   patientTitle: "Who is this appointment for?",
   patientLead: "Your details help the care team prepare and share appointment updates.",
   forWhomLabel: "Who is this appointment for?",
@@ -98,62 +82,47 @@ const en = {
   emailLabel: "Email (optional)",
   emailPlaceholder: "aarohi@example.com",
   consent: "I consent to using these details for my care and appointment updates.",
-  patientNote: "Example booking · No personal information is submitted in this preview.",
-  reviewCta: "Review appointment",
+  patientNote: "Only the hospital’s reception and care team see these details.",
+  reviewCta: "Review enquiry",
   errName: "Enter the patient’s full name.",
   errAge: "Enter an age between 0 and 120.",
   errMobile: "Enter a 10-digit Indian mobile number.",
   errEmail: "Enter a valid email address.",
   errConsent: "Please give your consent to continue.",
 
-  // 06 — review
+  // 05 — review and send
   reviewTitle: "Everything look right?",
-  reviewLead: "Take a moment to review your visit before continuing to payment.",
-  yourVisit: "YOUR VISIT",
+  reviewLead: "Check your details, then send your enquiry to our reception.",
+  yourVisit: "YOUR BOOKING ENQUIRY",
   editTime: "Edit time",
+  preferredNote: "Preferred date and time",
   reviewPlace: "In person · Maya Hospital, Meerpur, Lakhimpur Kheri",
   editPatient: "Edit patient details",
   noConcern: "Concern not described",
-  consultation: "Consultation",
-  bookingFee: "Booking fee",
-  totalToPay: "Total to pay",
-  reviewNote: "Example fee · Please review the hospital’s cancellation and refund terms before paying.",
-  toPayment: "Continue to payment",
+  nextTitle: "WHAT HAPPENS NEXT",
+  nextSteps: ["Reception receives your enquiry.", "We contact you and confirm your slot.", "You pay at the hospital."],
+  send: "Send enquiry",
+  sending: "Sending…",
+  errSend: "We could not send your enquiry. Please try again, or contact us directly:",
+  errRate: "We already have several enquiries from this number. Please contact us directly:",
+  sendOnWhatsapp: "Send on WhatsApp",
+  call: "Call",
+  whatsappText: (name: string, dept: string, when: string) =>
+    `Hello Maya Hospital, I would like to book an appointment.\nPatient: ${name}\nDepartment: ${dept}\nPreferred time: ${when}`,
 
-  // 07 — payment
-  payTitle: "One last step to your visit.",
-  payLead: "A simple, clear payment. Your appointment is confirmed after payment succeeds.",
-  paymentMethod: "PAYMENT METHOD",
-  payUpi: "Pay with UPI",
-  upiHint: "Use your preferred UPI app to complete payment.",
-  upiLabel: "UPI ID",
-  upiPlaceholder: "aarohi@upi",
-  upiNote: "Example UPI ID · No payment request will be sent.",
-  upiSafety: ["You would approve the request in your UPI app.", "Never share your UPI PIN with the hospital."],
-  yourAppointment: "YOUR APPOINTMENT",
-  total: "Total",
-  amountNote: "Example amount · INR",
-  terms: [
-    "By proceeding, you agree to the hospital’s booking and cancellation terms.",
-    "Design preview only: this button does not charge you or reserve a real slot.",
-  ],
-  pay: (fee: number) => `Pay ₹${fee} · Demo`,
-  processing: "Processing…",
-  errUpi: "Enter a valid UPI ID, like name@bank.",
-
-  // 08 — confirmed
-  confirmedTitle: "Your appointment is confirmed.",
-  confirmedLead: (first: string, self: boolean) =>
-    self
-      ? `${first}, your next step towards feeling better is planned.`
-      : `${first}’s next step towards feeling better is planned.`,
-  bookingRef: (ref: string) => `EXAMPLE BOOKING · ${ref}`,
-  confirmedPlace: "Maya Hospital · Lakhimpur Kheri",
-  demoPaid: (fee: number) => `Demo payment: ₹${fee} · Successful`,
+  // 06 — sent
+  sentTitle: "Your booking enquiry has been sent.",
+  sentLead: (first: string, mobile: string, whatsapp: boolean) =>
+    whatsapp
+      ? `${first}, we will reach out to you shortly. A WhatsApp message is on its way to ${mobile}.`
+      : `${first}, our reception will reach out to you shortly on ${mobile}.`,
+  enquiryRef: (ref: string) => `ENQUIRY · ${ref}`,
+  sentPlace: "Maya Hospital · Lakhimpur Kheri",
+  payLater: "Pay at the hospital",
   beforeVisit: "Before your visit",
   beforeVisitBody: [
-    "Bring your previous reports, medicine list and photo ID. Arrive 15 minutes early.",
-    "This is an example confirmation; no real booking or payment has been made.",
+    "Please wait for our confirmation before you travel.",
+    "Then bring your previous reports, medicine list and photo ID, and arrive 15 minutes early.",
   ],
   backHome: "Back to Maya Hospital",
 };
@@ -165,36 +134,33 @@ const hi: BookingCopy = {
   crumbs: [
     "भाषा और आपकी समस्या",
     "आपके लक्षण",
-    "आपके विशेषज्ञ",
-    "तारीख़ और समय",
+    "पसंद का समय",
     "मरीज़ की जानकारी",
     "समीक्षा",
-    "भुगतान",
-    "पुष्टि",
+    "पूछताछ भेजी गई",
   ],
   exit: "बाहर निकलें",
   exitLabel: "बुकिंग से बाहर निकलें",
   back: "पीछे",
   progress: (n, total) => `चरण ${n} / ${total}`,
   footerNote: "माया हॉस्पिटल · आपकी जानकारी आपकी देखभाल का हिस्सा रहती है।",
-  footerPreview: "डिज़ाइन प्रीव्यू · उदाहरण बुकिंग",
+  footerPreview: "कोई ऑनलाइन भुगतान नहीं · अस्पताल में भुगतान करें",
   dialogLabel: "अपॉइंटमेंट बुक करें",
 
   deptTitle: "हम आपकी किस तरह मदद कर सकते हैं?",
-  deptLead: "शुरू करने के लिए एक विभाग चुनें। भुगतान से पहले आप अपनी पसंद देख सकते हैं।",
-  notSure: "पक्का नहीं पता — जनरल मेडिसिन से शुरू करें",
+  deptLead: "शुरू करने के लिए एक विभाग चुनें। पक्का नहीं पता? हमारा रिसेप्शन आपकी मदद करेगा।",
   urgentTitle: "तुरंत मदद चाहिए?",
   urgentBody: [
     "सीने में तेज़ दर्द, साँस लेने में तकलीफ़, स्ट्रोक के लक्षण या किसी अन्य आपात स्थिति में,",
     "तुरंत इलाज लें। ऑनलाइन अपॉइंटमेंट का इंतज़ार न करें।",
   ],
   departments: {
-    cardiology: "कार्डियोलॉजी",
-    neurology: "न्यूरोलॉजी",
-    orthopaedics: "ऑर्थोपेडिक्स",
-    paediatrics: "बाल रोग",
-    "general-medicine": "जनरल मेडिसिन",
-    diagnostics: "डायग्नोस्टिक्स",
+    "general-surgery": "जनरल सर्जरी",
+    "gynecology-obstetrics": "स्त्री रोग व प्रसूति",
+    urology: "यूरोलॉजी व पथरी",
+    neurosurgery: "दिमाग व रीढ़",
+    "anorectal-surgery": "बवासीर, फिशर व भगन्दर",
+    "not-sure": "पक्का नहीं पता",
   },
 
   concernTitle: "अपनी समस्या के बारे में थोड़ा बताएँ।",
@@ -210,23 +176,11 @@ const hi: BookingCopy = {
   errDuration: "बताएँ कि यह कब से हो रहा है।",
   errSeverity: "बताएँ कि इसका कितना असर पड़ रहा है।",
 
-  specialistTitle: "देखभाल, जो सुनने से शुरू होती है।",
-  specialistLead: "आपका चुना हुआ विभाग और केयर टीम। अगले चरण में समय चुनें।",
-  inPerson: "अस्पताल में परामर्श",
-  location: "माया हॉस्पिटल, लखीमपुर खीरी",
-  feeLine: (fee) => `उदाहरण परामर्श शुल्क: ₹${fee}`,
-  specialistNote: [
-    "हम आपकी समस्या समझेंगे, ज़रूरी मेडिकल इतिहास पर बात करेंगे और अगले कदम बताएँगे।",
-    "इस प्रीव्यू में डॉक्टर और शुल्क केवल उदाहरण हैं।",
-  ],
-  chooseTime: "समय चुनें",
-
-  timeTitle: "आपके लिए सही समय चुनें।",
+  timeTitle: "आप कब आना चाहेंगे?",
   timeLead: "अस्पताल में · माया हॉस्पिटल · सभी समय भारतीय मानक समय (IST) में हैं।",
-  availableTimes: "उपलब्ध समय",
-  datesLabel: "उपलब्ध तारीख़ें",
+  preferredTimes: "पसंद का समय",
   slotPrompt: "समय चुनें",
-  timeNote: "उदाहरण उपलब्धता · भुगतान सफल होने के बाद ही बुकिंग की पुष्टि होती है।",
+  timeNote: "यह आपकी पसंद है। रिसेप्शन आपसे बात करके सबसे नज़दीकी खाली समय पक्का करेगा।",
   errTime: "आगे बढ़ने के लिए समय चुनें।",
 
   patientTitle: "यह अपॉइंटमेंट किसके लिए है?",
@@ -247,8 +201,8 @@ const hi: BookingCopy = {
   emailLabel: "ईमेल (वैकल्पिक)",
   emailPlaceholder: "aarohi@example.com",
   consent: "मैं अपनी देखभाल और अपॉइंटमेंट की सूचना के लिए इन विवरणों के उपयोग की सहमति देता/देती हूँ।",
-  patientNote: "उदाहरण बुकिंग · इस प्रीव्यू में कोई निजी जानकारी नहीं भेजी जाती।",
-  reviewCta: "अपॉइंटमेंट देखें",
+  patientNote: "यह जानकारी केवल अस्पताल का रिसेप्शन और केयर टीम देखती है।",
+  reviewCta: "जानकारी देखें",
   errName: "मरीज़ का पूरा नाम लिखें।",
   errAge: "0 से 120 के बीच उम्र लिखें।",
   errMobile: "10 अंकों का भारतीय मोबाइल नंबर लिखें।",
@@ -256,50 +210,36 @@ const hi: BookingCopy = {
   errConsent: "आगे बढ़ने के लिए सहमति दें।",
 
   reviewTitle: "क्या सब कुछ सही है?",
-  reviewLead: "भुगतान से पहले एक बार अपनी विज़िट की जानकारी देख लें।",
-  yourVisit: "आपकी विज़िट",
+  reviewLead: "अपनी जानकारी देख लें, फिर पूछताछ हमारे रिसेप्शन को भेजें।",
+  yourVisit: "आपकी बुकिंग पूछताछ",
   editTime: "समय बदलें",
+  preferredNote: "पसंद की तारीख़ और समय",
   reviewPlace: "अस्पताल में · माया हॉस्पिटल, मीरपुर, लखीमपुर खीरी",
   editPatient: "मरीज़ की जानकारी बदलें",
   noConcern: "समस्या का विवरण नहीं दिया गया",
-  consultation: "परामर्श",
-  bookingFee: "बुकिंग शुल्क",
-  totalToPay: "कुल भुगतान",
-  reviewNote: "उदाहरण शुल्क · भुगतान से पहले अस्पताल की रद्दीकरण और रिफ़ंड शर्तें ज़रूर पढ़ें।",
-  toPayment: "भुगतान के लिए आगे बढ़ें",
+  nextTitle: "आगे क्या होगा",
+  nextSteps: ["रिसेप्शन को आपकी पूछताछ मिलती है।", "हम आपसे संपर्क करके समय पक्का करते हैं।", "भुगतान अस्पताल में करें।"],
+  send: "पूछताछ भेजें",
+  sending: "भेजा जा रहा है…",
+  errSend: "आपकी पूछताछ नहीं भेजी जा सकी। दोबारा कोशिश करें या सीधे संपर्क करें:",
+  errRate: "इस नंबर से हमें पहले ही कई पूछताछ मिल चुकी हैं। कृपया सीधे संपर्क करें:",
+  sendOnWhatsapp: "WhatsApp पर भेजें",
+  call: "कॉल करें",
+  whatsappText: (name, dept, when) =>
+    `नमस्ते माया हॉस्पिटल, मुझे अपॉइंटमेंट लेना है।\nमरीज़: ${name}\nविभाग: ${dept}\nपसंद का समय: ${when}`,
 
-  payTitle: "आपकी विज़िट से बस एक कदम दूर।",
-  payLead: "आसान और साफ़ भुगतान। भुगतान सफल होने के बाद आपके अपॉइंटमेंट की पुष्टि होगी।",
-  paymentMethod: "भुगतान का तरीका",
-  payUpi: "UPI से भुगतान करें",
-  upiHint: "भुगतान के लिए अपना पसंदीदा UPI ऐप इस्तेमाल करें।",
-  upiLabel: "UPI ID",
-  upiPlaceholder: "aarohi@upi",
-  upiNote: "उदाहरण UPI ID · कोई भुगतान अनुरोध नहीं भेजा जाएगा।",
-  upiSafety: ["आप अपने UPI ऐप में अनुरोध को मंज़ूरी देंगे।", "अपना UPI PIN अस्पताल के साथ कभी साझा न करें।"],
-  yourAppointment: "आपका अपॉइंटमेंट",
-  total: "कुल",
-  amountNote: "उदाहरण राशि · INR",
-  terms: [
-    "आगे बढ़कर आप अस्पताल की बुकिंग और रद्दीकरण शर्तों से सहमत होते हैं।",
-    "केवल डिज़ाइन प्रीव्यू: इस बटन से न कोई शुल्क लिया जाता है, न कोई स्लॉट बुक होता है।",
-  ],
-  pay: (fee) => `₹${fee} भुगतान करें · डेमो`,
-  processing: "प्रोसेस हो रहा है…",
-  errUpi: "सही UPI ID लिखें, जैसे name@bank",
-
-  confirmedTitle: "आपका अपॉइंटमेंट पक्का हो गया है।",
-  confirmedLead: (first, self) =>
-    self
-      ? `${first}, बेहतर महसूस करने की ओर आपका अगला कदम तय हो गया है।`
-      : `${first} के लिए बेहतर महसूस करने की ओर अगला कदम तय हो गया है।`,
-  bookingRef: (ref) => `उदाहरण बुकिंग · ${ref}`,
-  confirmedPlace: "माया हॉस्पिटल · लखीमपुर खीरी",
-  demoPaid: (fee) => `डेमो भुगतान: ₹${fee} · सफल`,
+  sentTitle: "आपकी बुकिंग पूछताछ भेज दी गई है।",
+  sentLead: (first, mobile, whatsapp) =>
+    whatsapp
+      ? `${first}, हम जल्द ही आपसे संपर्क करेंगे। ${mobile} पर WhatsApp संदेश आ रहा है।`
+      : `${first}, हमारा रिसेप्शन जल्द ही ${mobile} पर आपसे संपर्क करेगा।`,
+  enquiryRef: (ref) => `पूछताछ · ${ref}`,
+  sentPlace: "माया हॉस्पिटल · लखीमपुर खीरी",
+  payLater: "भुगतान अस्पताल में",
   beforeVisit: "विज़िट से पहले",
   beforeVisitBody: [
-    "अपनी पुरानी रिपोर्ट, दवाइयों की सूची और फ़ोटो पहचान पत्र साथ लाएँ। 15 मिनट पहले पहुँचें।",
-    "यह एक उदाहरण पुष्टि है; कोई असली बुकिंग या भुगतान नहीं हुआ है।",
+    "आने से पहले हमारी पुष्टि का इंतज़ार करें।",
+    "फिर पुरानी रिपोर्ट, दवाइयों की सूची और फ़ोटो पहचान पत्र साथ लाएँ और 15 मिनट पहले पहुँचें।",
   ],
   backHome: "माया हॉस्पिटल पर वापस जाएँ",
 };

@@ -2,28 +2,23 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { HOSPITAL_INFO } from "@/data/hospitalData";
 import Select from "@/components/ui/Select";
 import styles from "./BookingFlow.module.css";
 import type { BookingCopy } from "./copy";
 import {
   BOOKING_DEPARTMENTS,
-  BOOKING_FEE,
-  CONSULTATION_FEE,
   DURATIONS,
-  FALLBACK_DEPARTMENT,
   GENDERS,
   SEVERITIES,
-  TIME_SLOTS,
-  TOTAL_FEE,
   dateParts,
-  demoReference,
   formatTime,
   isValidAge,
   isValidEmail,
   isValidMobile,
-  isValidUpi,
   maskMobile,
   monthLabel,
+  timesFor,
   type DepartmentKey,
   type Duration,
   type Gender,
@@ -48,8 +43,9 @@ export interface BookingState {
   mobile: string;
   email: string;
   consent: boolean;
-  upi: string;
   reference: string;
+  /** The hospital's WhatsApp sender is connected, so a message is on its way. */
+  whatsapp: boolean;
 }
 
 export interface StepProps {
@@ -180,7 +176,7 @@ function focusFirstInvalid() {
 }
 
 const deptOf = (s: BookingState) =>
-  BOOKING_DEPARTMENTS.find((d) => d.key === (s.department ?? FALLBACK_DEPARTMENT)) ?? BOOKING_DEPARTMENTS[4];
+  BOOKING_DEPARTMENTS.find((d) => d.key === (s.department ?? "not-sure")) ?? BOOKING_DEPARTMENTS[5];
 
 /* ---------- 01 · Language & your concern ---------- */
 
@@ -197,7 +193,7 @@ export function StepConcern({ s, set, t, go, crumb }: StepProps) {
   };
 
   const chooseDept = (key: DepartmentKey) => {
-    set({ department: key });
+    set(key === s.department ? { department: key } : { department: key, date: null, time: null });
     go(2);
   };
 
@@ -276,18 +272,7 @@ export function StepConcern({ s, set, t, go, crumb }: StepProps) {
           ))}
         </div>
 
-        <button
-          type="button"
-          className={`${styles.textLink} ${styles.notSure} square-keep`}
-          onClick={() => chooseDept(FALLBACK_DEPARTMENT)}
-          {...rv(12)}
-        >
-          {t.notSure}
-          {"  "}
-          <Arrow />
-        </button>
-
-        <div className={styles.urgent} role="note" {...rv(13)}>
+        <div className={styles.urgent} role="note" {...rv(12)}>
           <p className={styles.urgentTitle}>{t.urgentTitle}</p>
           <p className={styles.urgentBody}>
             <Lines lines={t.urgentBody} />
@@ -413,45 +398,7 @@ export function StepSymptoms({ s, set, t, go, crumb }: StepProps) {
   );
 }
 
-/* ---------- 03 · Your specialist ---------- */
-
-export function StepSpecialist({ s, t, go, crumb }: StepProps) {
-  const dept = deptOf(s);
-  return (
-    <>
-      <Heading n={3} crumb={crumb}>
-        {t.specialistTitle}
-      </Heading>
-      <p className={styles.lead} {...rv(1)}>
-        {t.specialistLead}
-      </p>
-
-      <div className={styles.careCard} {...rv(2)}>
-        <p className={styles.careName}>{dept.doctor}</p>
-        <p className={styles.careDept}>{t.departments[dept.key]}</p>
-        <p className={styles.careLoc}>
-          <span className={styles.lineKeep}>{t.inPerson}</span>
-          <span className={styles.lineKeep}>{t.location}</span>
-        </p>
-        <p className={styles.careFee}>{t.feeLine(CONSULTATION_FEE)}</p>
-      </div>
-
-      <p className={styles.careNote} {...rv(3)}>
-        <Lines lines={t.specialistNote} />
-      </p>
-
-      <Nav t={t} onBack={() => go(2)} i={4}>
-        <PrimaryButton width={264} onClick={() => go(4)} i={5}>
-          {t.chooseTime}
-          {"  "}
-          <Arrow />
-        </PrimaryButton>
-      </Nav>
-    </>
-  );
-}
-
-/* ---------- 04 · Date and time ---------- */
+/* ---------- 03 · Preferred date and time ---------- */
 
 export function StepDateTime({ s, set, t, go, crumb }: StepProps) {
   const [tried, setTried] = useState(false);
@@ -464,12 +411,12 @@ export function StepDateTime({ s, set, t, go, crumb }: StepProps) {
       focusFirstInvalid();
       return;
     }
-    go(5);
+    go(4);
   };
 
   return (
     <>
-      <Heading n={4} crumb={crumb}>
+      <Heading n={3} crumb={crumb}>
         {t.timeTitle}
       </Heading>
       <p className={styles.lead} {...rv(1)}>
@@ -505,7 +452,7 @@ export function StepDateTime({ s, set, t, go, crumb }: StepProps) {
       </div>
 
       <p id="booking-times" className={`${styles.eyebrow} ${styles.eyebrowTimes}`} {...rv(7)}>
-        {t.availableTimes}
+        {t.preferredTimes}
       </p>
       <div
         className={styles.times}
@@ -513,7 +460,7 @@ export function StepDateTime({ s, set, t, go, crumb }: StepProps) {
         aria-labelledby="booking-times"
         aria-describedby={timeMissing ? "booking-time-error" : undefined}
       >
-        {TIME_SLOTS.map((slot, i) => (
+        {timesFor(s.department).map((slot, i) => (
           <label key={slot} className={`${styles.choice} ${styles.time}`} {...rv(8 + i)}>
             <input
               className={styles.srInput}
@@ -540,7 +487,7 @@ export function StepDateTime({ s, set, t, go, crumb }: StepProps) {
         {t.timeNote}
       </p>
 
-      <Nav t={t} onBack={() => go(3)} i={16}>
+      <Nav t={t} onBack={() => go(2)} i={16}>
         <PrimaryButton width={232} onClick={next} i={17}>
           {t.continue}
           {"  "}
@@ -551,7 +498,7 @@ export function StepDateTime({ s, set, t, go, crumb }: StepProps) {
   );
 }
 
-/* ---------- 05 · Patient details ---------- */
+/* ---------- 04 · Patient details ---------- */
 
 export function StepPatient({ s, set, t, go, crumb }: StepProps) {
   const [tried, setTried] = useState(false);
@@ -571,12 +518,12 @@ export function StepPatient({ s, set, t, go, crumb }: StepProps) {
       focusFirstInvalid();
       return;
     }
-    go(6);
+    go(5);
   };
 
   return (
     <form className={styles.form} onSubmit={submit} noValidate>
-      <Heading n={5} crumb={crumb}>
+      <Heading n={4} crumb={crumb}>
         {t.patientTitle}
       </Heading>
       <p className={styles.lead} {...rv(1)}>
@@ -747,7 +694,7 @@ export function StepPatient({ s, set, t, go, crumb }: StepProps) {
         {t.patientNote}
       </p>
 
-      <Nav t={t} onBack={() => go(4)} i={10}>
+      <Nav t={t} onBack={() => go(3)} i={10}>
         <PrimaryButton type="submit" width={320} i={11}>
           {t.reviewCta}
           {"  "}
@@ -758,7 +705,7 @@ export function StepPatient({ s, set, t, go, crumb }: StepProps) {
   );
 }
 
-/* ---------- 06 · Review ---------- */
+/* ---------- 05 · Review and send ---------- */
 
 function patientLine(s: BookingState, t: BookingCopy) {
   const parts = [s.name.trim(), `${s.age} ${t.years}`];
@@ -775,12 +722,61 @@ function concernSummary(s: BookingState, t: BookingCopy) {
   return `${cut.slice(0, cut.lastIndexOf(" ") > 16 ? cut.lastIndexOf(" ") : 34).replace(/[,.;:]$/, "")}…`;
 }
 
-export function StepReview({ s, t, go, crumb }: StepProps) {
-  const dept = deptOf(s);
+/** What the patient can send from their own WhatsApp if the form cannot reach us. */
+function whatsappLink(s: BookingState, t: BookingCopy) {
+  const when = s.date ? `${dateParts(s.date, s.lang).full}, ${s.time ? formatTime(s.time) : ""}` : "";
+  const text = t.whatsappText(s.name.trim(), t.departments[deptOf(s).key], when);
+  return `https://wa.me/${HOSPITAL_INFO.whatsappPhone.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
+}
+
+type SendError = "failed" | "rate_limited";
+
+export function StepReview({ s, set, t, go, crumb }: StepProps) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<SendError | null>(null);
   const when = s.date ? dateParts(s.date, s.lang).full : "";
+
+  const send = async () => {
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/booking-enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: s.name.trim(),
+          phone: s.mobile,
+          age: Number(s.age),
+          gender: s.gender,
+          email: s.email.trim(),
+          bookedFor: s.forWhom,
+          department: deptOf(s).key,
+          concern: s.concern.trim(),
+          duration: s.duration,
+          severity: s.severity,
+          date: s.date,
+          time: s.time,
+          language: s.lang,
+          consent: s.consent,
+        }),
+      });
+      const body = (await res.json().catch(() => ({}))) as { reference?: string; whatsapp?: boolean; error?: string };
+      if (res.ok && body.reference) {
+        set({ reference: body.reference, whatsapp: body.whatsapp === true });
+        go(6);
+        return;
+      }
+      setError(body.error === "rate_limited" ? "rate_limited" : "failed");
+    } catch {
+      setError("failed");
+    }
+    setBusy(false);
+  };
+
   return (
     <>
-      <Heading n={6} crumb={crumb}>
+      <Heading n={5} crumb={crumb}>
         {t.reviewTitle}
       </Heading>
       <p className={styles.lead} {...rv(1)}>
@@ -790,12 +786,12 @@ export function StepReview({ s, t, go, crumb }: StepProps) {
       <div className={styles.summary} {...rv(2)}>
         <div className={styles.summaryHead}>
           <p className={styles.cardEyebrow}>{t.yourVisit}</p>
-          <button type="button" className={`${styles.textLink} ${styles.editLink} square-keep`} onClick={() => go(4)}>
+          <button type="button" className={`${styles.textLink} ${styles.editLink} square-keep`} onClick={() => go(3)}>
             {t.editTime}
           </button>
         </div>
-        <p className={styles.summaryName}>{dept.doctor}</p>
-        <p className={styles.summaryDept}>{t.departments[dept.key]}</p>
+        <p className={styles.summaryName}>{t.departments[deptOf(s).key]}</p>
+        <p className={styles.summaryDept}>{t.preferredNote}</p>
         <p className={`${styles.when} ${styles.whenReview}`}>
           <span>{when}</span>
           <span>{s.time ? formatTime(s.time) : ""}</span>
@@ -813,184 +809,87 @@ export function StepReview({ s, t, go, crumb }: StepProps) {
             <span>{s.duration ? t.durations[s.duration] : "—"}</span>
             <span>{s.severity ? t.severities[s.severity] : "—"}</span>
           </p>
-          <button type="button" className={`${styles.textLink} ${styles.editSmall} square-keep`} onClick={() => go(5)}>
+          <button type="button" className={`${styles.textLink} ${styles.editSmall} square-keep`} onClick={() => go(4)}>
             {t.editPatient}
             {"  "}
             <Arrow />
           </button>
         </div>
 
-        <div className={styles.feeCard} {...rv(4)}>
-          <dl className={styles.feeLines}>
-            <dt>{t.consultation}</dt>
-            <dd>₹{CONSULTATION_FEE}</dd>
-            <dt>{t.bookingFee}</dt>
-            <dd>₹{BOOKING_FEE}</dd>
-          </dl>
-          <p className={styles.feeTotal}>
-            <span>{t.totalToPay}</span>
-            <span>₹{TOTAL_FEE}</span>
-          </p>
+        <div className={styles.nextCard} {...rv(4)}>
+          <p className={styles.cardEyebrow}>{t.nextTitle}</p>
+          <ol className={styles.nextList}>
+            {t.nextSteps.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ol>
         </div>
       </div>
 
-      <p className={`${styles.noteSm} ${styles.reviewNote}`} {...rv(5)}>
-        {t.reviewNote}
-      </p>
-
-      <Nav t={t} onBack={() => go(5)} i={6}>
-        <PrimaryButton width={322} onClick={() => go(7)} i={7}>
-          {t.toPayment}
-          {"  "}
-          <Arrow />
-        </PrimaryButton>
-      </Nav>
-    </>
-  );
-}
-
-/* ---------- 07 · Payment ---------- */
-
-export function StepPayment({ s, set, t, go, crumb }: StepProps) {
-  const [tried, setTried] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const invalid = tried && !isValidUpi(s.upi);
-  const dept = deptOf(s);
-
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    if (busy) return;
-    if (!isValidUpi(s.upi)) {
-      setTried(true);
-      focusFirstInvalid();
-      return;
-    }
-    setBusy(true);
-    // Demo only: nothing is charged. Pause briefly so the hand-off feels deliberate.
-    window.setTimeout(() => {
-      set({ reference: demoReference() });
-      go(8);
-    }, 1100);
-  };
-
-  return (
-    <form className={styles.form} onSubmit={submit} noValidate>
-      <Heading n={7} crumb={crumb}>
-        {t.payTitle}
-      </Heading>
-      <p className={styles.lead} {...rv(1)}>
-        {t.payLead}
-      </p>
-
-      <div className={styles.payGrid}>
-        <div className={styles.payCard} {...rv(2)}>
-          <p className={styles.cardEyebrow}>{t.paymentMethod}</p>
-          <p className={styles.method}>
-            <span aria-hidden="true">◉{"  "}</span>
-            {t.payUpi}
-          </p>
-          <p className={styles.methodHint}>{t.upiHint}</p>
-          <label htmlFor="booking-upi" className={`${styles.fieldLabel} ${styles.upiLabel}`}>
-            {t.upiLabel}
-          </label>
-          <div className={`${styles.field} ${styles.fieldUpi}`} data-invalid={invalid || undefined}>
-            <input
-              id="booking-upi"
-              className={styles.input}
-              value={s.upi}
-              placeholder={t.upiPlaceholder}
-              autoComplete="off"
-              autoCapitalize="none"
-              spellCheck={false}
-              aria-invalid={invalid || undefined}
-              aria-describedby={invalid ? "booking-upi-error" : undefined}
-              onChange={(e) => set({ upi: e.target.value })}
-            />
-          </div>
-          <FieldError id="booking-upi-error" show={invalid}>
-            {t.errUpi}
-          </FieldError>
-          <p className={`${styles.noteSm} ${styles.upiNote}`}>{t.upiNote}</p>
-          <p className={styles.upiSafety}>
-            <Lines lines={t.upiSafety} />
+      {error && (
+        <div className={styles.sendError} role="alert">
+          <p>{error === "rate_limited" ? t.errRate : t.errSend}</p>
+          <p className={styles.sendErrorLinks}>
+            <a href={whatsappLink(s, t)} target="_blank" rel="noopener noreferrer">
+              {t.sendOnWhatsapp}
+            </a>
+            <a href={`tel:${HOSPITAL_INFO.bookingPhone.replace(/\s/g, "")}`}>
+              {t.call} {HOSPITAL_INFO.bookingPhone}
+            </a>
           </p>
         </div>
+      )}
 
-        <div className={styles.amountCard} {...rv(3)}>
-          <p className={styles.cardEyebrow}>{t.yourAppointment}</p>
-          <p className={styles.amountDept}>{t.departments[dept.key]}</p>
-          <p className={styles.amountWhen}>{s.date ? dateParts(s.date, s.lang).full : ""}</p>
-          <p className={`${styles.amountWhen} ${styles.amountTime}`}>{s.time ? formatTime(s.time) : ""}</p>
-          <dl className={`${styles.feeLines} ${styles.amountLines}`}>
-            <dt>{t.consultation}</dt>
-            <dd>₹{CONSULTATION_FEE}</dd>
-            <dt>{t.bookingFee}</dt>
-            <dd>₹{BOOKING_FEE}</dd>
-          </dl>
-          <div className={styles.divider} />
-          <p className={styles.amountTotal}>
-            <span>{t.total}</span>
-            <span className={styles.amountFigure}>₹{TOTAL_FEE}</span>
-          </p>
-          <p className={styles.amountNote}>{t.amountNote}</p>
-        </div>
-      </div>
-
-      <p className={styles.terms} {...rv(4)}>
-        <Lines lines={t.terms} />
-      </p>
-
-      <Nav t={t} onBack={() => go(6)} i={5}>
-        <PrimaryButton type="submit" width={322} busy={busy} i={6}>
+      <Nav t={t} onBack={() => go(4)} i={6}>
+        <PrimaryButton width={322} onClick={send} busy={busy} i={7}>
           {busy ? (
             <>
               <span className={styles.spinner} aria-hidden="true" />
-              {t.processing}
+              {t.sending}
             </>
           ) : (
             <>
-              {t.pay(TOTAL_FEE)}
+              {t.send}
               {"  "}
               <Arrow />
             </>
           )}
         </PrimaryButton>
       </Nav>
-    </form>
+    </>
   );
 }
 
-/* ---------- 08 · Confirmed ---------- */
+/* ---------- 06 · Enquiry sent ---------- */
 
-export function StepConfirmed({ s, t, crumb, onFinish }: StepProps & { onFinish: () => void }) {
-  const dept = deptOf(s);
+export function StepSent({ s, t, crumb, onFinish }: StepProps & { onFinish: () => void }) {
   const first = s.name.trim().split(/\s+/)[0] || s.name.trim();
   return (
     <>
       <div className={styles.titleRow} {...rv(0)}>
-        <StepIndex n={8} crumb={crumb} />
+        <StepIndex n={6} crumb={crumb} />
         <div className={styles.success} aria-hidden="true">
           <span className={styles.successTick}>✓</span>
         </div>
       </div>
       <h2 className={`${styles.title} ${styles.confirmedTitle}`} data-step-heading="" tabIndex={-1} {...rv(1)}>
-        {t.confirmedTitle}
+        {t.sentTitle}
       </h2>
       <p className={`${styles.lead} ${styles.leadTight}`} {...rv(2)}>
-        {t.confirmedLead(first, s.forWhom === "self")}
+        {t.sentLead(first, maskMobile(s.mobile), s.whatsapp)}
       </p>
 
       <div className={styles.confirmCard} {...rv(3)}>
-        <p className={styles.cardEyebrow}>{t.bookingRef(s.reference)}</p>
-        <p className={styles.confirmName}>{dept.doctor}</p>
-        <p className={styles.summaryDept}>{t.departments[dept.key]}</p>
+        <p className={styles.cardEyebrow}>{t.enquiryRef(s.reference)}</p>
+        <p className={styles.confirmName}>{t.departments[deptOf(s).key]}</p>
+        <p className={styles.summaryDept}>{t.preferredNote}</p>
         <p className={`${styles.when} ${styles.whenConfirm}`}>
           <span>{s.date ? dateParts(s.date, s.lang).full : ""}</span>
           <span>{s.time ? formatTime(s.time) : ""}</span>
         </p>
         <p className={styles.confirmFoot}>
-          <span>{t.confirmedPlace}</span>
-          <span>{t.demoPaid(TOTAL_FEE)}</span>
+          <span>{t.sentPlace}</span>
+          <span>{t.payLater}</span>
         </p>
       </div>
 

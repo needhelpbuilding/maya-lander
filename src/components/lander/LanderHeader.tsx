@@ -3,14 +3,12 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useBooking } from "@/components/booking/BookingProvider";
+import { BLOG_ENABLED } from "@/data/blog";
 import { DEPARTMENTS, DOCTORS } from "@/data/hospitalData";
 import shared from "./shared.module.css";
 import styles from "./LanderHeader.module.css";
 import { ASSETS, PHONE, tel } from "./content";
-
-interface LanderHeaderProps {
-  onBook: () => void;
-}
 
 const DEPARTMENT_LINKS = DEPARTMENTS.map((d) => ({
   label: d.name.replace(/ Department$/, ""),
@@ -49,7 +47,8 @@ function NavDropdown({
   );
 }
 
-export default function LanderHeader({ onBook }: LanderHeaderProps) {
+export default function LanderHeader() {
+  const openBooking = useBooking();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -94,20 +93,26 @@ export default function LanderHeader({ onBook }: LanderHeaderProps) {
           </Link>
 
           <div className={styles.links}>
-            <a href="#approach" className={styles.navLink}>
+            <Link href="/#approach" className={styles.navLink}>
               About us
-            </a>
+            </Link>
             <NavDropdown label="Departments" href="/departments" items={DEPARTMENT_LINKS} />
             <NavDropdown label="Our doctors" href="/doctors" items={DOCTOR_LINKS} />
-            <a href="#patient-guide" className={styles.navLink}>
-              Patient guide
-            </a>
+            {BLOG_ENABLED ? (
+              <a href="/blog" className={styles.navLink}>
+                Wellness blog
+              </a>
+            ) : (
+              <Link href="/#patient-guide" className={styles.navLink}>
+                Patient guide
+              </Link>
+            )}
           </div>
 
           <button
             type="button"
             className={`${shared.button} ${shared.navy} ${styles.cta} square-keep`}
-            onClick={onBook}
+            onClick={() => openBooking()}
           >
             Book an appointment
           </button>
@@ -125,20 +130,25 @@ export default function LanderHeader({ onBook }: LanderHeaderProps) {
         </div>
 
         <div id="lander-mobile-menu" className={styles.mobileMenu} data-open={open} hidden={!open}>
-          <a href="#approach" onClick={() => setOpen(false)}>
+          <Link href="/#approach" onClick={() => setOpen(false)}>
             About us
-          </a>
-          <Link href="/departments">Departments</Link>
-          <Link href="/doctors">Our doctors</Link>
-          <a href="#patient-guide" onClick={() => setOpen(false)}>
+          </Link>
+          <Link href="/departments" onClick={() => setOpen(false)}>
+            Departments
+          </Link>
+          <Link href="/doctors" onClick={() => setOpen(false)}>
+            Our doctors
+          </Link>
+          <Link href="/#patient-guide" onClick={() => setOpen(false)}>
             Patient guide
-          </a>
+          </Link>
+          {BLOG_ENABLED && <a href="/blog">Wellness blog</a>}
           <button
             type="button"
             className={`${shared.button} ${shared.navy} square-keep`}
             onClick={() => {
               setOpen(false);
-              onBook();
+              openBooking();
             }}
           >
             Book an appointment

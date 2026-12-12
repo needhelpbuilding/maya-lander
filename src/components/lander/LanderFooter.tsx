@@ -1,10 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
+import BookButton from "@/components/booking/BookButton";
 import { HOSPITAL_INFO } from "@/data/hospitalData";
 import shared from "./shared.module.css";
 import styles from "./LanderFooter.module.css";
+import SocialIcons from "./SocialIcons";
 import { ASSETS, FOOTER_COLUMNS, PHONE, tel } from "./content";
 
-export default function LanderFooter({ onBook }: { onBook: () => void }) {
+export default function LanderFooter() {
   return (
     <div role="contentinfo" className={styles.footer}>
       <div className={shared.container}>
@@ -64,6 +66,8 @@ export default function LanderFooter({ onBook }: { onBook: () => void }) {
                 CONTACT US
               </a>
             </div>
+
+            <SocialIcons />
           </div>
 
           {FOOTER_COLUMNS.map((col) => (
@@ -73,9 +77,7 @@ export default function LanderFooter({ onBook }: { onBook: () => void }) {
                 {col.links.map((link) => (
                   <li key={link.label}>
                     {link.action === "book" ? (
-                      <button type="button" className={`${styles.columnLink} square-keep`} onClick={onBook}>
-                        {link.label}
-                      </button>
+                      <BookButton className={styles.columnLink}>{link.label}</BookButton>
                     ) : (
                       <a className={styles.columnLink} href={link.href}>
                         {link.label}

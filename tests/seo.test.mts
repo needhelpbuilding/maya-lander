@@ -23,6 +23,8 @@ registerHooks({
 });
 
 const { DEPARTMENTS, DOCTORS } = await import("@/data/hospitalData");
+const { DEPARTMENT_COPY } = await import("@/data/departmentCopy");
+const { BLOG_ARTICLES } = await import("@/data/blog");
 const { CANONICAL_ORIGIN } = await import("@/config/site");
 const seo = await import("@/lib/seo");
 
@@ -57,4 +59,18 @@ test("hospital schema has no third-party review rating and links every departmen
   const h = seo.hospitalNode(true);
   assert.equal(h.aggregateRating, undefined);
   assert.equal((h.department as unknown[]).length, DEPARTMENTS.length);
+});
+
+test("every department has page copy with a title Google shows in full", () => {
+  for (const d of DEPARTMENTS) {
+    const copy = DEPARTMENT_COPY[d.slug];
+    assert.ok(copy, `no copy for ${d.slug}`);
+    assert.ok(copy.title.length <= 60, `${copy.title} is ${copy.title.length} characters`);
+  }
+});
+
+test("blog links point at real departments and each slug appears once", () => {
+  const slugs = new Set(DEPARTMENTS.map((d) => d.slug));
+  for (const a of BLOG_ARTICLES) assert.ok(slugs.has(a.department), a.slug);
+  assert.equal(new Set(BLOG_ARTICLES.map((a) => a.slug)).size, BLOG_ARTICLES.length);
 });
