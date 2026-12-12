@@ -190,40 +190,6 @@ export const DOCTORS: Doctor[] = [
     consultationFee: "₹400"
   },
   {
-    id: "dr-surbhi-mishra",
-    slug: "dr-surbhi-mishra",
-    name: "Dr. Surbhi Mishra",
-    degrees: "B.A.M.S.",
-    shortDegrees: "B.A.M.S.",
-    designation: "Consultant Women's Health & Gynaecological Care",
-    department: "Gynecology and Obstetrics",
-    departmentSlug: "gynecology-obstetrics",
-    experience: "8+ Years Experience",
-    image: "/hospital-assets/doctors/surbhimishra.jpeg",
-    availability: "Every day",
-    opdTimings: "Monday to Sunday: 10:00 AM - 04:30 PM",
-    specialties: [
-      "Comprehensive Maternal & Prenatal Counseling",
-      "Holistic Infertility & Conception Support",
-      "Irregular Menstrual Cycles & PCOD/PCOS",
-      "Chronic Leucorrhea (White Discharge) Care",
-      "Cervical Wounds & Ulcer Treatments"
-    ],
-    about: "Dr. Surbhi Mishra sees women at Maya Hospital every day. The work covers advice in pregnancy, recovery after birth, irregular periods, white discharge (leucorrhea) and support for couples trying to conceive.",
-    services: [
-      "Comprehensive maternal care and nutritional counseling for pregnant women",
-      "Holistic support for normal delivery preparation and post-natal mother care",
-      "Infertility counseling and natural cycle optimization for couples struggling to conceive",
-      "Management of recurrent miscarriages and hormonal irregularities",
-      "Treatment for irregular, painful, or prolonged menstrual cycles",
-      "Examination and conservative treatment of cervical wounds and ulcers",
-      "Management and relief from leucorrhea (white discharge) and chronic pelvic inflammation",
-      "Collaborative care for women requiring uterine fibroid and cyst evaluations"
-    ],
-    phone: HOSPITAL_INFO.bookingPhone,
-    consultationFee: "₹350"
-  },
-  {
     id: "dr-raviraj-singh",
     slug: "dr-raviraj-singh",
     name: "Dr. Raviraj Singh",
@@ -340,7 +306,7 @@ export const DEPARTMENTS: Department[] = [
     shortName: "Gynecology & Maternity",
     slug: "gynecology-obstetrics",
     shortDesc: "Complete maternal wellness, normal & Cesarean deliveries, infertility treatments, hysterectomy, and fibroid care.",
-    fullDesc: "Dr. Apoorva Shrivastava (M.B.B.S.) and Dr. Surbhi Mishra (B.A.M.S.) see women every day, from pregnancy check-ups and delivery to period problems, fibroids and difficulty conceiving. The labour room is open 24 hours.",
+    fullDesc: "Dr. Apoorva Shrivastava (M.B.B.S.) sees women every day, from pregnancy check-ups and delivery to period problems, fibroids and difficulty conceiving. The labour room is open 24 hours.",
     iconName: "HeartPulse",
     iconClass: "fa-solid fa-person-breastfeeding",
     image: "/hospital-assets/doctors/apoorvasrivastava.jpeg",
@@ -355,8 +321,8 @@ export const DEPARTMENTS: Department[] = [
       "Treatment for uterine fibroids, cysts, and tumors",
       "Treatment for leucorrhea (white discharge)"
     ],
-    headDoctor: "Dr. Apoorva Shrivastava (M.B.B.S.) & Dr. Surbhi Mishra (B.A.M.S.)",
-    doctorIds: ["dr-apoorva-shrivastava", "dr-surbhi-mishra"],
+    headDoctor: "Dr. Apoorva Shrivastava (M.B.B.S.)",
+    doctorIds: ["dr-apoorva-shrivastava"],
     timing: "Open Daily: 09:30 AM - 05:00 PM (Labor & Delivery 24x7)",
     emergencySupport: true,
     badges: ["Normal Delivery", "C-Section OT", "Infertility Clinic", "Hysterectomy", "Fibroid Care"]
