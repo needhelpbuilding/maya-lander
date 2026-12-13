@@ -130,27 +130,60 @@
   }
 }
 
+/* Two across on phones: everything goes below one another. */
 @media (max-width: 720px) {
   .grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: 12px;
     margin-top: 32px;
   }
 
   .card {
-    padding: 20px;
+    padding: 16px 14px;
+    border-radius: 22px;
+  }
+
+  .top {
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 12px;
   }
 
   .name {
-    font-size: 23px;
+    margin-top: 0;
+    font-size: clamp(15px, 4.8vw, 18px);
+    overflow-wrap: break-word;
+  }
+
+  .blurb {
+    margin-top: 6px;
+    font-size: 14px;
   }
 
   .medallion {
-    width: 92px;
-    height: 92px;
+    width: 72px;
+    height: 72px;
   }
 
   .art {
-    transform: translate(-50%, -50%) scale(0.43);
+    transform: translate(-50%, -50%) scale(0.33);
+  }
+
+  .hours {
+    margin-top: 14px;
+    font-size: 13px;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .action {
+    flex: none;
+    width: 100%;
+    height: 46px;
+    padding: 0 6px;
+    font-size: 15px;
   }
 }

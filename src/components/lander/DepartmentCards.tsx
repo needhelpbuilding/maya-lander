@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { Clock } from "lucide-react";
 import Link from "next/link";
 import shared from "./shared.module.css";
 import styles from "./DepartmentCards.module.css";
@@ -33,10 +34,7 @@ export default function DepartmentCards() {
 
             {department && (
               <p className={styles.hours}>
-                <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M12 7v5l3 2" />
-                </svg>
+                <Clock size={20} aria-hidden="true" />
                 {visitingHours(department.timing)}
               </p>
             )}

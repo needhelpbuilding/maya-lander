@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
+import { Check } from "lucide-react";
 import { useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { HOSPITAL_INFO } from "@/data/hospitalData";
 import Select from "@/components/ui/Select";
@@ -521,7 +522,7 @@ export function StepPatient({ s, set, t, go, crumb }: StepProps) {
             />
             {v === "self" ? t.myself : t.someoneElse}
             <span className={styles.whomTick} aria-hidden="true">
-              ✓
+              <Check size={16} strokeWidth={2.5} />
             </span>
           </label>
         ))}
@@ -654,7 +655,7 @@ export function StepPatient({ s, set, t, go, crumb }: StepProps) {
           onChange={(e) => set({ consent: e.target.checked })}
         />
         <span className={styles.consentBox} aria-hidden="true">
-          <span className={styles.consentTick}>✓</span>
+          <Check size={18} strokeWidth={2.5} className={styles.consentTick} />
         </span>
         <span>{t.consent}</span>
       </label>
@@ -834,7 +835,7 @@ export function StepSent({ s, t, crumb, onFinish }: StepProps & { onFinish: () =
       <div className={styles.titleRow} {...rv(0)}>
         <StepIndex n={STEP.sent} crumb={crumb} />
         <div className={styles.success} aria-hidden="true">
-          <span className={styles.successTick}>✓</span>
+          <Check size={34} className={styles.successTick} />
         </div>
       </div>
       <h2 className={`${styles.title} ${styles.confirmedTitle}`} data-step-heading="" tabIndex={-1} {...rv(1)}>

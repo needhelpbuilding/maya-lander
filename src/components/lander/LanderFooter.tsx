@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { Star } from "lucide-react";
 import BookButton from "@/components/booking/BookButton";
 import { HOSPITAL_INFO } from "@/data/hospitalData";
 import shared from "./shared.module.css";
@@ -44,9 +45,8 @@ export default function LanderFooter() {
                     {PHONE.emergency}
                   </a>
                   <p className={styles.opd}>
-                    OPD / Reception:{" "}
+                    <span>OPD and reception:</span>
                     <a href={tel(PHONE.booking)}>{PHONE.booking}</a>
-                    {"  •  "}
                     <a href={tel(PHONE.secondary)}>{PHONE.secondary}</a>
                   </p>
                 </div>
@@ -60,7 +60,8 @@ export default function LanderFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                JUSTDIAL PROFILE (5.0 ★)
+                JUSTDIAL PROFILE 5.0
+                <Star size={14} fill="currentColor" aria-hidden="true" />
               </a>
               <a className={`${styles.pill} ${styles.pillOutline}`} href={tel(PHONE.booking)}>
                 CONTACT US
