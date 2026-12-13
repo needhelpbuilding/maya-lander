@@ -76,7 +76,7 @@ export const HOSPITAL_INFO = {
     { label: "OPD Booking & Reception", number: "+91 9161103325", raw: "9161103325", isEmergency: false },
     { label: "Patient Care & Enquiry", number: "+91 7897576583", raw: "7897576583", isEmergency: false }
   ],
-  phoneDisplayList: "+91 9839752108 (Emergency) • +91 9161103325 • +91 7897576583",
+  phoneDisplayList: "+91 9839752108 (Emergency), +91 9161103325, +91 7897576583",
   freeAmbulance: "Free Ambulance Service (फ्री एम्बुलेंस सुविधा)",
   fullAddress: "556, Maya HOSPITAL & Multispeciality Center, Near Children's Academy School, Aira Road Near Children's Academy Meerpur, Meerpur, Lakhimpur Kheri-262701, Uttar Pradesh",
   shortAddress: "Near Children's Academy School, Aira Road, Meerpur, Lakhimpur Kheri, UP - 262701",

@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
+import { ChevronDown, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useBooking } from "@/components/booking/BookingProvider";
@@ -30,7 +31,7 @@ function NavDropdown({
     <div className={styles.dropdown}>
       <Link href={href} className={styles.navLink}>
         {label}
-        <img className={styles.chevron} src={ASSETS.chevron} alt="" width={12} height={12} />
+        <ChevronDown size={16} className={styles.chevron} aria-hidden="true" />
       </Link>
       <div className={styles.menu}>
         <ul>
@@ -152,9 +153,7 @@ export default function LanderHeader() {
                 aria-label="Close menu"
                 onClick={() => menu.current?.close()}
               >
-                <svg viewBox="0 0 24 24" width={28} height={28} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
-                  <path d="M6 6l12 12M18 6L6 18" />
-                </svg>
+                <X size={28} aria-hidden="true" />
               </button>
             </div>
 

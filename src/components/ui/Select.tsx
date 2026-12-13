@@ -1,6 +1,6 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
+import { Check, ChevronDown } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import styles from "./Select.module.css";
 
@@ -28,7 +28,7 @@ interface SelectProps<V extends string> {
  * menu matches the header menus: same surface, border, radius, shadow, item
  * hover and spring motion, all from the --maya-dropdown-* tokens.
  *
- * Keyboard: ↑/↓ move, Home/End jump, Enter/Space choose, Esc/Tab close,
+ * Keyboard: Up and Down move, Home/End jump, Enter/Space choose, Esc/Tab close,
  * typing a letter jumps to the first option starting with it.
  */
 export default function Select<V extends string>({
@@ -172,7 +172,7 @@ export default function Select<V extends string>({
         onKeyDown={onKeyDown}
       >
         <span className={selected ? styles.value : styles.placeholder}>{selected ? selected.label : placeholder}</span>
-        <img className={styles.chevron} src="/lander/chevron-down.svg" alt="" width={12} height={12} />
+        <ChevronDown size={18} className={styles.chevron} aria-hidden="true" />
       </button>
 
       <ul
@@ -199,9 +199,7 @@ export default function Select<V extends string>({
           >
             <span>{opt.label}</span>
             {opt.value === value && (
-              <span className={styles.tick} aria-hidden="true">
-                ✓
-              </span>
+              <Check size={16} className={styles.tick} aria-hidden="true" />
             )}
           </li>
         ))}

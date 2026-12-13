@@ -92,14 +92,16 @@
 
 .place {
   position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border-radius: 28px 0 0 28px;
   background: var(--maya-color-white);
 }
 
 .facade {
-  position: absolute;
-  inset: 0 0 124px;
+  position: relative;
+  flex: 1;
   overflow: hidden;
   background: #2863a7;
 }
@@ -113,21 +115,20 @@
   max-width: none;
 }
 
+/* The caption is as tall as its text; the photo fills what is left. */
 .placeCaption {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 124px;
-  border-radius: 0 0 0 14px;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 4px 8px;
+  align-items: start;
+  padding: 16px 20px 18px;
   background: var(--maya-color-white);
 }
 
 .placeName {
-  position: absolute;
-  top: 17px;
-  left: 20px;
-  right: 20px;
+  grid-column: 1 / -1;
   margin: 0;
   color: var(--maya-color-heading);
   font-family: var(--maya-font-sans);
@@ -137,15 +138,10 @@
 }
 
 .placePin {
-  position: absolute;
-  top: 51px;
-  left: 23.6px;
+  margin-top: 2px;
 }
 
 .placeAddress {
-  position: absolute;
-  top: 48px;
-  left: 47px;
   margin: 0;
   color: var(--maya-color-text);
   font-family: var(--maya-font-body);
@@ -154,9 +150,8 @@
 }
 
 .placeRating {
-  position: absolute;
-  top: 84px;
-  left: 33px;
+  grid-column: 1 / -1;
+  margin-top: 6px;
 }
 
 .placeRatingText {
@@ -238,14 +233,6 @@
     height: 440px;
   }
 
-  .placeCaption {
-    height: 148px;
-  }
-
-  .facade {
-    bottom: 148px;
-  }
-
   .facade img {
     top: 0;
     left: 0;
@@ -259,16 +246,7 @@
     font-size: 19px;
   }
 
-  .placePin {
-    top: 76px;
-  }
-
   .placeAddress {
-    top: 73px;
     font-size: 16px;
-  }
-
-  .placeRating {
-    top: 106px;
   }
 }

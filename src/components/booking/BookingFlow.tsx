@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
+import { X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import styles from "./BookingFlow.module.css";
@@ -18,8 +19,8 @@ import {
   type StepProps,
 } from "./steps";
 
-const LEAVE_MS = 200;
-const CLOSE_MS = 280;
+const LEAVE_MS = 280; // .stage transition
+const CLOSE_MS = 440; // overlayOut
 
 /** Offer the department's next four days; keep a chosen day or time still on offer. */
 function withFreshDates(s: BookingState): BookingState {
@@ -81,7 +82,7 @@ export default function BookingFlow({
   department?: DepartmentKey | null;
 }) {
   const [state, setState] = useState<BookingState>(() => initialState(department));
-  const [step, setStep] = useState(1); // target step: progress bar + crumb
+  const [step, setStep] = useState(1); // target step: progress bar
   const [view, setView] = useState(1); // step currently on screen
   const [leaving, setLeaving] = useState(false);
   const [dir, setDir] = useState<"fwd" | "back">("fwd");
@@ -191,7 +192,6 @@ export default function BookingFlow({
 
   if (!open || typeof document === "undefined") return null;
 
-  const crumb = t.crumbs[step - 1];
   const stepProps: StepProps = { s: state, set, t, go, crumb: t.crumbs[view - 1] };
 
   return createPortal(
@@ -217,16 +217,8 @@ export default function BookingFlow({
               </p>
             </div>
 
-            <p className={styles.crumb}>
-              <span key={crumb} className={styles.crumbLabel}>
-                {crumb}
-              </span>
-            </p>
-
             <button type="button" className={`${styles.exit} square-keep`} onClick={requestClose} aria-label={t.exitLabel}>
-              <svg viewBox="0 0 24 24" width={24} height={24} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
-                <path d="M6 6l12 12M18 6L6 18" />
-              </svg>
+              <X size={26} aria-hidden="true" />
             </button>
           </div>
 

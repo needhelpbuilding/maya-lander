@@ -298,11 +298,46 @@
   border: 0;
   background: var(--maya-color-white);
   color: var(--maya-color-navy-900);
+  opacity: 0;
+  transition:
+    opacity 560ms var(--maya-ease-spring),
+    overlay 560ms allow-discrete,
+    display 560ms allow-discrete;
 }
 
-/* Only the links fade in; the page itself is solid from the first frame. */
-.mobileMenu[open] .mobileLinks {
-  animation: menuIn 240ms var(--maya-ease-out);
+.mobileMenu[open] {
+  opacity: 1;
+}
+
+@starting-style {
+  .mobileMenu[open] {
+    opacity: 0;
+  }
+}
+
+/* The links follow the page in, one after the other. */
+.mobileMenu[open] .mobileLinks > * {
+  animation: menuIn 800ms var(--maya-ease-spring) backwards;
+}
+
+.mobileMenu[open] .mobileLinks > :nth-child(1) {
+  animation-delay: 80ms;
+}
+
+.mobileMenu[open] .mobileLinks > :nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.mobileMenu[open] .mobileLinks > :nth-child(3) {
+  animation-delay: 200ms;
+}
+
+.mobileMenu[open] .mobileLinks > :nth-child(4) {
+  animation-delay: 260ms;
+}
+
+.mobileMenu[open] .mobileLinks > :nth-child(n + 5) {
+  animation-delay: 320ms;
 }
 
 html:has(.mobileMenu[open]) {
@@ -312,7 +347,7 @@ html:has(.mobileMenu[open]) {
 @keyframes menuIn {
   from {
     opacity: 0;
-    transform: translateY(-8px); /* upwards, so it never adds a scrollbar */
+    transform: translateY(-14px); /* upwards, so it never adds a scrollbar */
   }
 }
 
@@ -378,8 +413,10 @@ html:has(.mobileMenu[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mobileMenu[open] .mobileLinks {
+  .mobileMenu,
+  .mobileMenu[open] .mobileLinks > * {
     animation: none;
+    transition: none;
   }
 }
 

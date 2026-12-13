@@ -1,3 +1,4 @@
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import styles from "./site.module.css";
 
@@ -8,6 +9,7 @@ export default function Breadcrumbs({ trail }: { trail: [name: string, path: str
       <ol className={styles.crumbs}>
         {trail.map(([name, path], i) => (
           <li key={path}>
+            {i > 0 && <ChevronRight size={16} aria-hidden="true" />}
             {i === trail.length - 1 ? <span aria-current="page">{name}</span> : <Link href={path}>{name}</Link>}
           </li>
         ))}
