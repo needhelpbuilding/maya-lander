@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "@/styles/maya-theme.css";
 import "./globals.css";
 import BookingProvider from "@/components/booking/BookingProvider";
+import MobileBar from "@/components/site/MobileBar";
 import { brandFontVariables } from "@/theme/fonts";
 import { CANONICAL_ORIGIN } from "@/config/site";
 import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "@/lib/seo";
@@ -29,7 +30,10 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </head>
       <body>
-        <BookingProvider>{children}</BookingProvider>
+        <BookingProvider>
+          {children}
+          <MobileBar />
+        </BookingProvider>
       </body>
     </html>
   );

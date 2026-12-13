@@ -28,3 +28,10 @@ textarea {
   font: inherit;
   color: inherit;
 }
+
+/* Room below the footer for the phone contact bar (MobileBar). */
+@media (max-width: 640px) {
+  body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+}

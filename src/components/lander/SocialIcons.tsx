@@ -1,9 +1,9 @@
 import { HOSPITAL_INFO } from "@/data/hospitalData";
 import styles from "./LanderFooter.module.css";
 
-const WHATSAPP = `https://wa.me/${HOSPITAL_INFO.whatsappPhone.replace(/\D/g, "")}`;
+export const WHATSAPP = `https://wa.me/${HOSPITAL_INFO.whatsappPhone.replace(/\D/g, "")}`;
 
-const SOCIAL = [
+export const SOCIAL = [
   {
     label: "Message Maya Hospital on WhatsApp",
     href: WHATSAPP,

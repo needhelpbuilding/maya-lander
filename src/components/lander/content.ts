@@ -25,7 +25,6 @@ export const ASSETS = {
   approachDoctor: `${A}/approach-doctor.webp`,
   ellipseApproach: `${A}/ellipse-approach.svg`,
   award: `${A}/award-felicitation.webp`,
-  patientConversation: `${A}/patient-conversation.jpg`,
   storeBadges: `${A}/store-badges.jpg`,
   iphoneFrame: `${A}/iphone-frame.png`,
   appScreen: `${A}/app-screen.webp`,
@@ -154,13 +153,6 @@ export const PRINCIPLES = [
   { n: "03", title: "Care, together", body: "For you and your family." },
 ];
 
-export const PATIENT_STORIES = [
-  "“I felt listened to, not rushed. Every step was explained in a way I could understand.”",
-  "“From the first conversation, I felt more at ease about what would happen next.”",
-  "“Having time to ask my questions made the conversation feel more personal.”",
-  "“Clear explanations helped our family feel more prepared for the next step.”",
-];
-
 export const APP_FEATURES = [
   "Access prescriptions",
   "Book consultations",
@@ -198,7 +190,6 @@ export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "Book an appointment", href: "#book", action: "book" as const },
       { label: "Preparing for your visit", href: "/consultancy" },
-      { label: "Patient stories", href: "/#patient-stories" },
       { label: "Maya Hospital app", href: "/#app" },
       { label: "Contact & location", href: "/#contact" },
     ],

@@ -132,6 +132,11 @@
 }
 
 @media (max-width: 640px) {
+  /* The text sits on the photo here, so it needs a darker ground. */
+  .overlay {
+    background: linear-gradient(180deg, rgba(5, 44, 71, 0.72) 0%, rgba(5, 44, 71, 0.58) 70%, rgba(5, 44, 71, 0.3) 100%);
+  }
+
   .content {
     padding-top: 56px;
   }

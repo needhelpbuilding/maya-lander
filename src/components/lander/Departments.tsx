@@ -2,7 +2,10 @@
 import Link from "next/link";
 import shared from "./shared.module.css";
 import styles from "./Departments.module.css";
+import { DEPARTMENT_COPY } from "@/data/departmentCopy";
 import { DEPARTMENT_CARDS } from "./content";
+
+const PROBLEMS = Object.entries(DEPARTMENT_COPY).flatMap(([slug, d]) => d.problems.map((name) => ({ name, href: `/departments/${slug}` })));
 
 export default function Departments() {
   return (
@@ -14,6 +17,17 @@ export default function Departments() {
         <p className={styles.subtitle}>
           Specialist care for every stage of life, all under one roof in Lakhimpur Kheri.
         </p>
+
+        <h3 className={styles.problemsTitle}>What do you need help with?</h3>
+        <ul className={styles.problems}>
+          {PROBLEMS.map((p) => (
+            <li key={p.name}>
+              <Link href={p.href} className={styles.problem}>
+                {p.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
 
         <ul className={styles.grid}>
           {DEPARTMENT_CARDS.map((dept) => {

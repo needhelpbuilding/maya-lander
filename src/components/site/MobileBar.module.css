@@ -1,0 +1,48 @@
+.bar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1.1fr;
+    gap: 8px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: var(--maya-color-white);
+    box-shadow: 0 -10px 30px rgba(18, 49, 78, 0.12);
+  }
+
+  .item,
+  .item:hover {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    border: 0;
+    border-radius: var(--maya-radius-sm);
+    background: linear-gradient(123deg, var(--maya-gradient-surface-soft-stops));
+    color: var(--maya-color-blue-700);
+    font-family: var(--maya-font-sans);
+    font-size: 15px;
+    font-weight: var(--maya-weight-medium);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .item:focus-visible {
+    outline: 2px solid var(--maya-color-blue-600);
+    outline-offset: 2px;
+  }
+
+  .book,
+  .book:hover {
+    background: var(--maya-color-navy-800);
+    color: var(--maya-color-white);
+  }
+}
