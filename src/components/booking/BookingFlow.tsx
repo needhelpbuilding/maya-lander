@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Keyb
 import { createPortal } from "react-dom";
 import styles from "./BookingFlow.module.css";
 import { BOOKING_COPY } from "./copy";
-import { STEP, STEP_COUNT, timesFor, upcomingDates, type DepartmentKey } from "./data";
+import { STEP, STEP_COUNT, type DepartmentKey } from "./data";
 import {
   StepDateTime,
   StepDepartment,
@@ -22,21 +22,7 @@ import {
 const LEAVE_MS = 280; // .stage transition
 const CLOSE_MS = 440; // overlayOut
 
-/** Offer the department's next four days; keep a chosen day or time still on offer. */
-function withFreshDates(s: BookingState): BookingState {
-  const dates = upcomingDates(s.department);
-  return {
-    ...s,
-    dates,
-    date: s.date && dates.includes(s.date) ? s.date : dates[0],
-    time: s.time && timesFor(s.department).includes(s.time) ? s.time : null,
-  };
-}
-
 function initialState(department: DepartmentKey | null): BookingState {
-  // Dates are filled in when the patient reaches the time step (an event handler), so
-  // nothing reads the clock during prerender.
-  const dates: string[] = [];
   return {
     lang: "en",
     langChosen: false,
@@ -44,7 +30,6 @@ function initialState(department: DepartmentKey | null): BookingState {
     concern: "",
     duration: null,
     severity: null,
-    dates,
     date: null,
     time: null,
     forWhom: "self",
@@ -114,7 +99,6 @@ export default function BookingFlow({
       const current = stepRef.current;
       if (next === current) return;
       stepRef.current = next;
-      if (next === STEP.time) setState(withFreshDates);
       setDir(next > current ? "fwd" : "back");
       setStep(next);
       setLeaving(true);
