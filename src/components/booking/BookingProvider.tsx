@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { sendPageEvent } from "@/lib/pageEvents";
 import { getDepartmentBySlug, getDoctorBySlug } from "@/data/hospitalData";
 import BookingFlow from "./BookingFlow";
 import { BOOKING_DEPARTMENTS, type DepartmentKey } from "./data";
@@ -33,6 +34,7 @@ export default function BookingProvider({ children }: { children: React.ReactNod
   const openBooking = useCallback<OpenBooking>((slug) => {
     setDepartment(asKey(slug));
     setOpen(true);
+    sendPageEvent("booking_opened");
   }, []);
 
   const close = useCallback(() => {
