@@ -174,7 +174,6 @@ export default async function DepartmentPage({ params }: PageProps) {
               <li key={d.slug}>
                 <Link href={`/departments/${d.slug}`}>
                   {DEPARTMENT_COPY[d.slug].heading}
-                  <span aria-hidden="true">→</span>
                 </Link>
               </li>
             ))}

@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
+import BookButton from "@/components/booking/BookButton";
 import { BOOKING_DEPARTMENTS } from "@/components/booking/data";
 import shared from "@/components/lander/shared.module.css";
 import BookBand from "@/components/site/BookBand";
@@ -9,7 +10,7 @@ import Breadcrumbs from "@/components/site/Breadcrumbs";
 import SitePage from "@/components/site/SitePage";
 import styles from "@/components/site/site.module.css";
 import { DEPARTMENT_COPY } from "@/data/departmentCopy";
-import { DEPARTMENTS, HOSPITAL_INFO } from "@/data/hospitalData";
+import { DEPARTMENTS, HOSPITAL_INFO, visitingHours } from "@/data/hospitalData";
 import { DEPARTMENTS_DESCRIPTION, breadcrumbNode, graph, hospitalNode, listNode, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -62,10 +63,18 @@ export default function DepartmentsPage() {
                     </h2>
                     <p className={styles.departmentText}>{d.shortDesc}</p>
                   </div>
-                  <p className={styles.departmentTiming}>{d.timing}</p>
-                  <span className={styles.departmentArrow} aria-hidden="true">
-                    →
-                  </span>
+                  <p className={styles.departmentTiming}>
+                    {visitingHours(d.timing)}
+                    <br />
+                    {d.timing.match(/\((.*)\)$/)?.[1]}
+                  </p>
+                  <BookButton
+                    department={d.slug}
+                    label={`Book a visit: ${DEPARTMENT_COPY[d.slug].heading}`}
+                    className={`${shared.button} ${shared.navy} ${styles.departmentBook}`}
+                  >
+                    Book a visit
+                  </BookButton>
                 </li>
               );
             })}

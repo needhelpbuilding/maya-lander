@@ -6,7 +6,6 @@ import type { DepartmentKey, Duration, Gender, Lang, Severity } from "./data";
  * the design sets explicitly (they collapse into one paragraph on phones).
  */
 const en = {
-  crumbRoot: "APPOINTMENT",
   crumbs: [
     "LANGUAGE & YOUR CONCERN",
     "YOUR SYMPTOMS",
@@ -15,7 +14,6 @@ const en = {
     "REVIEW",
     "ENQUIRY SENT",
   ],
-  exit: "Exit",
   exitLabel: "Exit booking",
   back: "Back",
   progress: (n: number, total: number) => `Step ${n} of ${total}`,
@@ -38,6 +36,14 @@ const en = {
     neurosurgery: "Brain & spine",
     "anorectal-surgery": "Piles, fissure & fistula",
     "not-sure": "I’m not sure",
+  } as Record<DepartmentKey, string>,
+  departmentHelp: {
+    "general-surgery": "Gallbladder stones, hernia, appendix",
+    "gynecology-obstetrics": "Pregnancy, delivery, women’s health",
+    urology: "Kidney stones, prostate, urine problems",
+    neurosurgery: "Brain, spine and nerve problems",
+    "anorectal-surgery": "Pain or bleeding when passing stool",
+    "not-sure": "Tell us the problem, we will guide you",
   } as Record<DepartmentKey, string>,
 
   // 02 — symptoms
@@ -130,7 +136,6 @@ const en = {
 export type BookingCopy = typeof en;
 
 const hi: BookingCopy = {
-  crumbRoot: "अपॉइंटमेंट",
   crumbs: [
     "भाषा और आपकी समस्या",
     "आपके लक्षण",
@@ -139,7 +144,6 @@ const hi: BookingCopy = {
     "समीक्षा",
     "पूछताछ भेजी गई",
   ],
-  exit: "बाहर निकलें",
   exitLabel: "बुकिंग से बाहर निकलें",
   back: "पीछे",
   progress: (n, total) => `चरण ${n} / ${total}`,
@@ -161,6 +165,14 @@ const hi: BookingCopy = {
     neurosurgery: "दिमाग व रीढ़",
     "anorectal-surgery": "बवासीर, फिशर व भगन्दर",
     "not-sure": "पक्का नहीं पता",
+  },
+  departmentHelp: {
+    "general-surgery": "पित्त की पथरी, हर्निया, अपेंडिक्स",
+    "gynecology-obstetrics": "गर्भावस्था, प्रसव, महिलाओं की सेहत",
+    urology: "गुर्दे की पथरी, प्रोस्टेट, पेशाब की समस्या",
+    neurosurgery: "दिमाग, रीढ़ और नसों की समस्या",
+    "anorectal-surgery": "शौच के समय दर्द या खून आना",
+    "not-sure": "समस्या बताएँ, हम सही विभाग बताएँगे",
   },
 
   concernTitle: "अपनी समस्या के बारे में थोड़ा बताएँ।",

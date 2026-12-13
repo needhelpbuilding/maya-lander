@@ -9,7 +9,6 @@ export default function ArticleLinks({ articles }: { articles: BlogArticle[] }) 
         <li key={a.slug}>
           <a href={`/blog/${a.slug}`}>
             {a.title}
-            <span aria-hidden="true">→</span>
           </a>
         </li>
       ))}

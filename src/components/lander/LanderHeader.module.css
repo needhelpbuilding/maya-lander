@@ -242,19 +242,25 @@
   justify-content: center;
   width: 48px;
   height: 48px;
-  margin-left: auto;
+  /* The 24px icon sits on the page margin inside its 48px touch area. */
+  margin: 0 -12px 0 auto;
   padding: 0;
-  border: 1px solid var(--maya-color-line-300);
+  border: 0;
   border-radius: var(--maya-radius-sm);
-  background: var(--maya-color-white);
+  background: none;
   cursor: pointer;
+}
+
+.menuToggle:focus-visible {
+  outline: 2px solid var(--maya-color-blue-400);
+  outline-offset: -2px;
 }
 
 .menuBars,
 .menuBars::before,
 .menuBars::after {
   display: block;
-  width: 20px;
+  width: 24px;
   height: 2px;
   border-radius: 2px;
   background: var(--maya-color-navy-900);
@@ -273,11 +279,11 @@
 }
 
 .menuBars::before {
-  top: -6px;
+  top: -7px;
 }
 
 .menuBars::after {
-  top: 6px;
+  top: 7px;
 }
 
 .menuBars[data-open="true"] {
@@ -285,11 +291,11 @@
 }
 
 .menuBars[data-open="true"]::before {
-  transform: translateY(6px) rotate(45deg);
+  transform: translateY(7px) rotate(45deg);
 }
 
 .menuBars[data-open="true"]::after {
-  transform: translateY(-6px) rotate(-45deg);
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 .mobileMenu {

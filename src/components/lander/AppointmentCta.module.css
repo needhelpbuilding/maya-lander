@@ -272,10 +272,3 @@
     top: 106px;
   }
 }
-
-/* The design renders "→" as a small, light arrow; Montserrat has none, so scale the fallback glyph. */
-.arrow {
-  display: inline-block;
-  font-size: 0.62em;
-  vertical-align: 0.15em;
-}

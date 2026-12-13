@@ -62,12 +62,6 @@ export interface StepProps {
 /** Props that stagger an element into view when its step mounts. */
 const rv = (i: number) => ({ "data-reveal": "", style: { "--i": i } as CSSProperties });
 
-const Arrow = ({ className }: { className?: string }) => (
-  <span className={`${styles.arrow} ${className ?? ""}`} aria-hidden="true">
-    →
-  </span>
-);
-
 /** Explicit design line breaks that collapse into running text on phones. */
 const Lines = ({ lines }: { lines: string[] }) => (
   <>
@@ -84,8 +78,6 @@ function StepIndex({ n, crumb }: { n: number; crumb: string }) {
   return (
     <span className={styles.index} aria-hidden="true">
       {String(n).padStart(2, "0")}
-      {"  "}
-      <Arrow />
       <span className={styles.indexCrumb}>{crumb}</span>
     </span>
   );
@@ -150,9 +142,6 @@ function Nav({
   return (
     <div className={styles.nav}>
       <button type="button" className={`${styles.back} square-keep`} onClick={onBack} {...rv(i)}>
-        <span className={styles.backArrow} aria-hidden="true">
-          ←
-        </span>{" "}
         {t.back}
       </button>
       {children}
@@ -205,7 +194,6 @@ export function StepConcern({ s, set, t, go, crumb }: StepProps) {
         </h2>
         <p id="booking-lang-lead" className={styles.langLead} {...rv(1)}>
           <span lang="hi">अपनी भाषा चुनें</span>
-          {"  /  "}
           <span lang="en">Choose the language you’re comfortable with.</span>
         </p>
         <div className={styles.langGrid} role="radiogroup" aria-labelledby="booking-lang-title">
@@ -220,8 +208,7 @@ export function StepConcern({ s, set, t, go, crumb }: StepProps) {
             />
             <span className={styles.langName}>English</span>
             <span className={styles.langGo}>
-              Continue in English{"  "}
-              <Arrow />
+              Continue in English
             </span>
           </label>
           <label className={`${styles.choice} ${styles.langCard} ${styles.langHi}`} lang="hi" {...rv(3)}>
@@ -235,8 +222,7 @@ export function StepConcern({ s, set, t, go, crumb }: StepProps) {
             />
             <span className={styles.langName}>हिंदी</span>
             <span className={styles.langGo}>
-              हिंदी में आगे बढ़ें{"  "}
-              <Arrow />
+              हिंदी में आगे बढ़ें
             </span>
           </label>
         </div>
@@ -266,8 +252,10 @@ export function StepConcern({ s, set, t, go, crumb }: StepProps) {
               <span className={styles.deptIcon}>
                 <img src={d.icon.src} alt="" width={d.icon.w} height={d.icon.h} />
               </span>
-              <span className={styles.deptName}>{t.departments[d.key]}</span>
-              <Arrow className={styles.deptArrow} />
+              <span className={styles.deptText}>
+                <span className={styles.deptName}>{t.departments[d.key]}</span>
+                <span className={styles.deptHelp}>{t.departmentHelp[d.key]}</span>
+              </span>
             </button>
           ))}
         </div>
@@ -390,8 +378,6 @@ export function StepSymptoms({ s, set, t, go, crumb }: StepProps) {
       <Nav t={t} onBack={() => go(1)} i={14}>
         <PrimaryButton type="submit" width={230} i={15}>
           {t.continue}
-          {"  "}
-          <Arrow />
         </PrimaryButton>
       </Nav>
     </form>
@@ -490,8 +476,6 @@ export function StepDateTime({ s, set, t, go, crumb }: StepProps) {
       <Nav t={t} onBack={() => go(2)} i={16}>
         <PrimaryButton width={232} onClick={next} i={17}>
           {t.continue}
-          {"  "}
-          <Arrow />
         </PrimaryButton>
       </Nav>
     </>
@@ -531,28 +515,21 @@ export function StepPatient({ s, set, t, go, crumb }: StepProps) {
       </p>
 
       <div className={styles.whom} role="radiogroup" aria-label={t.forWhomLabel} {...rv(2)}>
-        {(["self", "other"] as const).map((v, i) => (
-          <span key={v} className={styles.whomItem}>
-            {i === 1 && (
-              <span className={styles.whomSep} aria-hidden="true">
-                /
-              </span>
-            )}
-            <label className={styles.whomOption}>
-              <input
-                className={styles.srInput}
-                type="radio"
-                name="booking-for"
-                value={v}
-                checked={s.forWhom === v}
-                onChange={() => set({ forWhom: v })}
-              />
-              {v === "self" ? t.myself : t.someoneElse}
-              <span className={styles.whomTick} aria-hidden="true">
-                ✓
-              </span>
-            </label>
-          </span>
+        {(["self", "other"] as const).map((v) => (
+          <label key={v} className={`${styles.choice} ${styles.whomOption}`}>
+            <input
+              className={styles.srInput}
+              type="radio"
+              name="booking-for"
+              value={v}
+              checked={s.forWhom === v}
+              onChange={() => set({ forWhom: v })}
+            />
+            {v === "self" ? t.myself : t.someoneElse}
+            <span className={styles.whomTick} aria-hidden="true">
+              ✓
+            </span>
+          </label>
         ))}
       </div>
 
@@ -697,8 +674,6 @@ export function StepPatient({ s, set, t, go, crumb }: StepProps) {
       <Nav t={t} onBack={() => go(3)} i={10}>
         <PrimaryButton type="submit" width={320} i={11}>
           {t.reviewCta}
-          {"  "}
-          <Arrow />
         </PrimaryButton>
       </Nav>
     </form>
@@ -811,8 +786,6 @@ export function StepReview({ s, set, t, go, crumb }: StepProps) {
           </p>
           <button type="button" className={`${styles.textLink} ${styles.editSmall} square-keep`} onClick={() => go(4)}>
             {t.editPatient}
-            {"  "}
-            <Arrow />
           </button>
         </div>
 
@@ -850,8 +823,6 @@ export function StepReview({ s, set, t, go, crumb }: StepProps) {
           ) : (
             <>
               {t.send}
-              {"  "}
-              <Arrow />
             </>
           )}
         </PrimaryButton>
@@ -903,8 +874,6 @@ export function StepSent({ s, t, crumb, onFinish }: StepProps & { onFinish: () =
       <div className={styles.homeRow}>
         <PrimaryButton width={340} onClick={onFinish} i={6}>
           {t.backHome}
-          {"  "}
-          <Arrow />
         </PrimaryButton>
       </div>
     </>

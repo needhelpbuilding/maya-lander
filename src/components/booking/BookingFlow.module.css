@@ -105,13 +105,14 @@
 .crumb {
   position: absolute;
   top: 50px;
-  left: calc(50% - 160px);
+  left: 50%;
+  transform: translateX(-50%);
   color: var(--maya-color-navy-800);
   font-family: var(--f-sans);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: var(--maya-weight-medium);
   line-height: 1.45;
-  white-space: pre;
+  white-space: nowrap;
 }
 
 .crumbLabel {
@@ -121,24 +122,26 @@
 
 .exit {
   position: absolute;
-  top: 45px;
-  right: clamp(var(--pad), 8vw, 115px);
+  top: 35px;
+  /* The 24px cross sits on the page margin inside its 44px touch area. */
+  right: calc(clamp(var(--pad), 8vw, 115px) - 10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   margin: 0;
   padding: 0;
   border: 0;
+  border-radius: 50%;
   background: none;
-  color: var(--maya-color-slate-600);
-  font-family: var(--f-sans);
-  font-size: 15px;
-  font-weight: var(--maya-weight-medium);
-  line-height: 1.45;
-  white-space: pre;
+  color: var(--maya-color-navy-900);
   cursor: pointer;
-  transition: color var(--maya-duration-fast) ease;
+  transition: background-color var(--maya-duration-fast) ease;
 }
 
 .exit:hover {
-  color: var(--maya-color-navy-900);
+  background: var(--maya-color-surface-200);
 }
 
 .track {
@@ -278,14 +281,6 @@
   white-space: nowrap;
 }
 
-.arrow {
-  display: inline-block;
-  font-size: 0.62em;
-  line-height: 1;
-  vertical-align: 0.15em;
-  transition: transform var(--maya-duration-spring-snappy) var(--maya-ease-spring-snappy);
-}
-
 .srInput {
   position: absolute;
   width: 1px;
@@ -336,10 +331,6 @@
 
 .textLink:hover {
   color: var(--maya-color-blue-700);
-}
-
-.textLink:hover .arrow {
-  transform: translateX(3px);
 }
 
 .error {
@@ -396,13 +387,15 @@
 }
 
 .langLead {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   margin-top: 7.6px !important;
   color: var(--maya-color-slate-600);
   font-family: var(--maya-font-devanagari);
   font-size: 19px;
   font-weight: var(--maya-weight-medium);
   line-height: 1.4;
-  white-space: pre-wrap;
 }
 
 .langGrid {
@@ -443,10 +436,6 @@
   white-space: pre;
 }
 
-.langCard:hover .arrow {
-  transform: translateX(3px);
-}
-
 /* ---------- 01 · Department ---------- */
 .question {
   margin-top: 66px;
@@ -462,20 +451,29 @@
 
 .dept {
   display: flex;
-  align-items: flex-start;
-  height: 80px;
+  align-items: center;
+  gap: 16px;
+  min-height: 92px;
   margin: 0;
-  padding: 0 56px 0 21px;
-  border-radius: var(--maya-radius-md);
+  padding: 16px 20px;
+  border-radius: var(--maya-radius-lg);
   background-image: linear-gradient(123.06deg, var(--maya-gradient-surface-soft-stops));
   font-family: var(--f-sans);
+}
+
+.dept:hover {
+  background-image: linear-gradient(123.06deg, var(--maya-gradient-surface-strong-stops));
 }
 
 .deptIcon {
   display: flex;
   flex: none;
-  width: 49px;
-  margin-top: 24px;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--maya-color-white);
 }
 
 .deptIcon img {
@@ -483,30 +481,24 @@
   max-width: none;
 }
 
+.deptText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
 .deptName {
-  margin-top: 26px;
   font-size: 18px;
   font-weight: var(--maya-weight-medium);
-  line-height: 1.45;
+  line-height: 1.35;
 }
 
-.deptArrow {
-  position: absolute;
-  top: 50%;
-  right: 24px;
-  color: var(--maya-color-navy-800);
+.deptHelp {
+  color: var(--maya-color-slate-600);
+  font-family: var(--f-body);
   font-size: 15px;
-  opacity: 0;
-  transform: translate(-6px, -50%);
-  transition:
-    opacity var(--maya-duration-fast) ease,
-    transform var(--maya-duration-spring-snappy) var(--maya-ease-spring-snappy);
-}
-
-.dept:hover .deptArrow,
-.dept:focus-visible .deptArrow {
-  opacity: 1;
-  transform: translate(0, -50%);
+  line-height: 1.4;
 }
 
 .urgent {
@@ -656,27 +648,15 @@
   transition: color var(--maya-duration-fast) ease;
 }
 
-.backArrow {
-  display: inline-block;
-  font-size: 0.62em;
-  line-height: 1;
-  vertical-align: 0.15em;
-  transition: transform var(--maya-duration-spring-snappy) var(--maya-ease-spring-snappy);
-}
-
 .back:hover {
   color: var(--maya-color-navy-900);
-}
-
-.back:hover .backArrow {
-  transform: translateX(-3px);
 }
 
 .primary {
   display: inline-flex;
   flex: none;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   box-sizing: border-box;
   width: var(--w, auto);
   height: var(--maya-button-height);
@@ -690,7 +670,7 @@
   font-size: 17px;
   font-weight: var(--maya-weight-medium);
   line-height: 1.45;
-  text-align: left;
+  text-align: center;
   white-space: pre;
   cursor: pointer;
   transition: background-color var(--maya-duration-fast) ease;
@@ -698,10 +678,6 @@
 
 .primary:hover {
   background: var(--maya-color-navy-900);
-}
-
-.primary:hover .arrow {
-  transform: translateX(3px);
 }
 
 .primary:focus-visible,
@@ -812,7 +788,7 @@
 .whom {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  gap: 12px;
   margin-top: 24.35px;
   color: var(--maya-color-navy-800);
   font-family: var(--f-sans);
@@ -821,28 +797,14 @@
   line-height: 1.45;
 }
 
-.whomItem {
-  display: inline-flex;
-  align-items: center;
-}
-
 .whomOption {
-  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: color var(--maya-duration-fast) ease;
-}
-
-.whomOption:hover {
-  color: var(--maya-color-blue-700);
-}
-
-.whomOption:has(input:focus-visible) {
-  outline: 2px solid var(--maya-color-blue-400);
-  outline-offset: 3px;
+  min-height: 44px;
+  padding: 0 14px 0 20px;
+  border-radius: var(--maya-radius-pill);
+  background-image: linear-gradient(123.06deg, var(--maya-gradient-surface-soft-stops));
 }
 
 .whomTick {
@@ -858,10 +820,6 @@
 .whomOption:has(input:checked) .whomTick {
   opacity: 1;
   transform: none;
-}
-
-.whomSep {
-  margin: 0 21px 0 13px;
 }
 
 .fieldLabel {
@@ -1423,7 +1381,7 @@
   }
 
   .exit {
-    top: 33px;
+    top: 24px;
   }
 
   .track {
@@ -1496,7 +1454,7 @@
   }
 
   .exit {
-    top: 26px;
+    top: 16px;
   }
 
   .track {
@@ -1567,21 +1525,14 @@
   }
 
   .dept {
-    height: 68px;
+    gap: 14px;
+    min-height: 84px;
+    padding: 14px 16px;
   }
 
   .deptIcon {
-    margin-top: 19px;
-  }
-
-  .deptName {
-    margin-top: 20px;
-    font-size: 17px;
-  }
-
-  .deptArrow {
-    opacity: 0.55;
-    transform: translate(0, -50%);
+    width: 52px;
+    height: 52px;
   }
 
   .urgent {
@@ -1702,9 +1653,6 @@
   .stage,
   .fill,
   .choice,
-  .arrow,
-  .backArrow,
-  .deptArrow,
   .whomTick,
   .consentTick,
   .field,

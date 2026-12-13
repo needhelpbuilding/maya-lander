@@ -217,17 +217,15 @@ export default function BookingFlow({
             </div>
 
             <p className={styles.crumb}>
-              {t.crumbRoot}
-              {"  /  "}
               <span key={crumb} className={styles.crumbLabel}>
                 {crumb}
               </span>
             </p>
 
             <button type="button" className={`${styles.exit} square-keep`} onClick={requestClose} aria-label={t.exitLabel}>
-              {t.exit}
-              {"  "}
-              <span aria-hidden="true">×</span>
+              <svg viewBox="0 0 24 24" width={24} height={24} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
             </button>
           </div>
 

@@ -56,7 +56,7 @@ export default function AppointmentCta({ onBook }: { onBook: () => void }) {
               className={`${shared.button} ${styles.bookButton} square-keep`}
               onClick={onBook}
             >
-              Book an appointment&nbsp;&nbsp;<span className={styles.arrow}>→</span>
+              Book an appointment
             </button>
             <p className={styles.bandNote}>For you. For your family. For better health.</p>
           </div>

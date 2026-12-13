@@ -47,17 +47,14 @@ export interface ArtLayer {
 }
 
 export interface DepartmentCard {
-  /** Department page, or "#book" to open the booking enquiry. */
-  href: string;
+  /** Department page and booking key, or null for "Not sure?". */
+  slug: string | null;
   name: string;
+  /** What people come with, in everyday words. */
   blurb: string;
-  linkText: string;
-  linkColor: "deep" | "action";
   /** Card background, named after the gradient token it uses. */
   tone: "cardiology" | "neurology" | "orthopaedics" | "paediatrics" | "general-medicine" | "diagnostics";
-  icon: { src: string; w: number; h: number };
   art: ArtLayer[];
-  artLabel: string;
 }
 
 const layer = (name: string, x = 0, y = 0, w = 264.96, h = 198.72): ArtLayer => ({
@@ -68,18 +65,12 @@ const layer = (name: string, x = 0, y = 0, w = 264.96, h = 198.72): ArtLayer => 
   h,
 });
 
-const EXPLORE = "Explore department";
-
 export const DEPARTMENT_CARDS: DepartmentCard[] = [
   {
-    href: "/departments/general-surgery",
+    slug: "general-surgery",
     name: "General surgery",
-    blurb: "Gallstones, hernia, appendix.",
-    linkText: EXPLORE,
-    linkColor: "deep",
+    blurb: "Gallbladder stones, hernia, appendix.",
     tone: "cardiology",
-    icon: { src: `${A}/general-medicine-icon.svg`, w: 42.8889, h: 51.853 },
-    artLabel: "clipboard and stethoscope",
     art: [
       layer("general-medicine-clipboard", 90.96, 23.63, 91.8537, 138.221),
       layer("general-medicine-stethoscope", 43.89, 30.48, 173.075, 144.395),
@@ -87,36 +78,24 @@ export const DEPARTMENT_CARDS: DepartmentCard[] = [
     ],
   },
   {
-    href: "/departments/gynecology-obstetrics",
+    slug: "gynecology-obstetrics",
     name: "Women & maternity",
     blurb: "Pregnancy, delivery, women’s health.",
-    linkText: EXPLORE,
-    linkColor: "action",
     tone: "paediatrics",
-    icon: { src: `${A}/gynecology-obstetrics-icon.svg`, w: 46, h: 46 },
-    artLabel: "sleeping newborn",
     art: [layer("gynecology-obstetrics-art")],
   },
   {
-    href: "/departments/urology",
+    slug: "urology",
     name: "Urology",
     blurb: "Kidney stones, prostate, urine problems.",
-    linkText: EXPLORE,
-    linkColor: "action",
     tone: "orthopaedics",
-    icon: { src: `${A}/urology-icon.svg`, w: 46, h: 46 },
-    artLabel: "kidneys and bladder",
     art: [layer("urology-art")],
   },
   {
-    href: "/departments/neurosurgery",
+    slug: "neurosurgery",
     name: "Neurosurgery",
     blurb: "Brain, spine and nerve problems.",
-    linkText: EXPLORE,
-    linkColor: "action",
     tone: "neurology",
-    icon: { src: `${A}/neurology-icon.svg`, w: 42.4978, h: 41.1891 },
-    artLabel: "brain and nerves",
     art: [
       layer("neurology-support-line", 61.27, 24.67, 134.688, 149.206),
       layer("neurology-brain", 72.61, 45.01, 131.032, 118.059),
@@ -124,25 +103,17 @@ export const DEPARTMENT_CARDS: DepartmentCard[] = [
     ],
   },
   {
-    href: "/departments/anorectal-surgery",
+    slug: "anorectal-surgery",
     name: "Anorectal surgery",
     blurb: "Piles, fissure and fistula.",
-    linkText: EXPLORE,
-    linkColor: "action",
     tone: "general-medicine",
-    icon: { src: `${A}/anorectal-surgery-icon.svg`, w: 46, h: 46 },
-    artLabel: "large intestine",
     art: [layer("anorectal-surgery-art")],
   },
   {
-    href: "#book",
+    slug: null,
     name: "Not sure?",
     blurb: "Tell us the problem. We will guide you.",
-    linkText: "Ask us",
-    linkColor: "deep",
     tone: "diagnostics",
-    icon: { src: `${A}/not-sure-icon.svg`, w: 46, h: 46 },
-    artLabel: "speech bubbles",
     art: [layer("not-sure-art")],
   },
 ];

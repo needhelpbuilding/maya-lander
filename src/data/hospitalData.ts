@@ -587,3 +587,15 @@ export function getAllDoctorSlugs(): string[] {
 export function getAllDepartmentSlugs(): string[] {
   return DEPARTMENTS.map((dept) => dept.slug);
 }
+
+/** "Open Daily: 09:30 AM - 05:00 PM (Emergency 24x7)" in plain words: "Every day, 9:30 AM to 5 PM". */
+export function visitingHours(timing: string): string {
+  return timing
+    .replace(/\s*\(.*\)$/, "")
+    .replace("Open Daily", "Every day")
+    .replace(" & ", " and ")
+    .replace(": ", ", ")
+    .replace(" - ", " to ")
+    .replace(/\b0(\d:)/g, "$1")
+    .replace(/:00/g, "");
+}
