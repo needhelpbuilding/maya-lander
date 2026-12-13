@@ -14,7 +14,7 @@
 :root {
   /* ---------- Colour: brand ---------- */
   --maya-color-navy-900: #12314e;   /* ink: headings, footer background */
-  --maya-color-navy-800: #123f7a;   /* primary brand: utility bar, primary buttons */
+  --maya-color-navy-800: #123f7a;   /* primary brand: primary buttons, phone capsules */
   --maya-color-navy-750: #123d76;   /* recognition headline */
   --maya-color-blue-700: #0062bd;   /* deep accent: links, eyebrows, accent tab */
   --maya-color-blue-600: #0070d7;   /* action blue: CTA buttons, app icon */
@@ -27,6 +27,7 @@
   --maya-color-slate-700: #39556d;  /* captions on white, footer divider */
   --maya-color-mist-100: #d9edff;   /* secondary text on navy */
   --maya-color-mist-200: #d1e5f5;   /* legal text on navy */
+  --maya-color-grey-100: #eef0f2;   /* utility bar */
   --maya-color-grey-300: #d3d3d3;   /* outline button on navy */
   --maya-color-white: #ffffff;
   --maya-color-black: #000000;

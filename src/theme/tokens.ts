@@ -19,6 +19,7 @@ export const colors = {
   slate700: "#39556d",
   mist100: "#d9edff",
   mist200: "#d1e5f5",
+  grey100: "#eef0f2",
   grey300: "#d3d3d3",
   white: "#ffffff",
   black: "#000000",

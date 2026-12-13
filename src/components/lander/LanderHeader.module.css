@@ -6,8 +6,8 @@
 
 /* ---------- Utility bar ---------- */
 .utilityBar {
-  background: var(--maya-color-navy-800);
-  color: var(--maya-color-white);
+  background: var(--maya-color-grey-100);
+  color: var(--maya-color-navy-900);
   font-family: var(--maya-font-sans);
   font-size: var(--maya-text-label);
   font-weight: var(--maya-weight-medium);
@@ -20,8 +20,8 @@
   justify-content: space-between;
   gap: 24px;
   min-height: var(--maya-utility-bar-height);
-  padding-top: 8px;
-  padding-bottom: 9px;
+  padding-top: 7px;
+  padding-bottom: 7px;
 }
 
 .utilityLeft,
@@ -46,18 +46,30 @@
   text-underline-position: from-font;
 }
 
-.utilityPhone {
+.utilityNumbers {
+  white-space: nowrap;
+}
+
+.utilityNumbers .utilityPhone,
+.utilityNumbers .utilityPhone:hover {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 4px 12px;
+  border-radius: var(--maya-radius-pill);
+  background: var(--maya-color-navy-800);
+  color: var(--maya-color-white);
   font-weight: var(--maya-weight-bold);
   text-decoration: none;
+  transition: background-color var(--maya-duration-fast) ease;
 }
 
-.utilityLink {
-  text-decoration: none;
+.utilityNumbers .utilityPhone:hover {
+  background: var(--maya-color-blue-700);
 }
 
-.utilityPhone:hover,
-.utilityLink:hover {
-  text-decoration: underline;
+.utilityPhone:focus-visible {
+  outline: 2px solid var(--maya-color-blue-400);
+  outline-offset: 2px;
 }
 
 /* ---------- Main navigation ---------- */
@@ -284,18 +296,7 @@
   display: none;
 }
 
-@media (max-width: 1240px) {
-  .links > :nth-child(n + 2) {
-    margin-left: 28px;
-  }
-
-  .cta {
-    width: auto;
-    margin-left: 32px;
-  }
-}
-
-@media (max-width: 1080px) {
+@media (max-width: 1360px) {
   .utilityLeft {
     display: none;
   }
@@ -304,7 +305,20 @@
     flex: 1;
     text-align: center;
   }
+}
 
+@media (max-width: 1340px) {
+  .links > :nth-child(n + 2) {
+    margin-left: 22px;
+  }
+
+  .cta {
+    width: auto;
+    margin-left: 24px;
+  }
+}
+
+@media (max-width: 1200px) {
   .links,
   .cta {
     display: none;
@@ -375,5 +389,16 @@
 
   .utilityRight {
     font-size: 11px;
+  }
+
+  /* The numbers get their own line, so the lead-in is not needed. */
+  .utilityLead {
+    display: none;
+  }
+
+  .utilityNumbers {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
   }
 }

@@ -70,14 +70,16 @@ export default function LanderHeader() {
             <a href={tel(PHONE.emergency)} className={styles.utilityUnderline}>
               EMERGENCY SERVICES
             </a>{" "}
-            OR BOOKING ENQUIRIES, CONTACT ON:{" "}
-            <a href={tel(PHONE.emergency)} className={styles.utilityPhone}>
-              {PHONE.emergency}
-            </a>{" "}
-            OR{" "}
-            <a href={tel(PHONE.secondary)} className={styles.utilityLink}>
-              {PHONE.secondary}
-            </a>
+            OR BOOKING ENQUIRIES<span className={styles.utilityLead}>, CONTACT ON:</span>{" "}
+            <span className={styles.utilityNumbers}>
+              <a href={tel(PHONE.emergency)} className={styles.utilityPhone}>
+                {PHONE.emergency}
+              </a>{" "}
+              OR{" "}
+              <a href={tel(PHONE.secondary)} className={styles.utilityPhone}>
+                {PHONE.secondary}
+              </a>
+            </span>
           </p>
         </div>
       </div>

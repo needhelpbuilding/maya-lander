@@ -1,6 +1,6 @@
 import BookButton from "@/components/booking/BookButton";
 import { PHONE, tel } from "@/components/lander/content";
-import { SOCIAL, WHATSAPP } from "@/components/lander/SocialIcons";
+import { SOCIAL, WHATSAPP } from "@/components/lander/socialLinks";
 import styles from "./MobileBar.module.css";
 
 /** Call, WhatsApp and Book, always within thumb reach on phones. */

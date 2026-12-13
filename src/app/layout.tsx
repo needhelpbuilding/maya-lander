@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import "@/styles/maya-theme.css";
 import "./globals.css";
+// Shared buttons and containers load before every section's own styles, which
+// override them. Check any change here in `next build`: `next dev` hides it.
+import "@/components/lander/shared.module.css";
 import BookingProvider from "@/components/booking/BookingProvider";
 import MobileBar from "@/components/site/MobileBar";
 import { brandFontVariables } from "@/theme/fonts";

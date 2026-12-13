@@ -1,7 +1,7 @@
+import shared from "./shared.module.css";
 import ArticleLinks from "@/components/site/ArticleLinks";
 import site from "@/components/site/site.module.css";
 import { BLOG_ENABLED, HOME_ARTICLES } from "@/data/blog";
-import shared from "./shared.module.css";
 
 /** Links into the health blog. Hidden until the blog is connected (BLOG_ORIGIN). */
 export default function Wellness() {
