@@ -40,10 +40,11 @@ export async function POST(request: Request) {
     return fail("invalid", 400);
   }
 
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_ANON_KEY;
+  // The other Maya apps use the NEXT_PUBLIC_ names, so either pair works here.
+  const url = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL)?.trim().replace(/\/+$/, "");
+  const key = (process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)?.trim();
   if (!url || !key) {
-    console.error("booking-enquiry: SUPABASE_URL and SUPABASE_ANON_KEY are not set");
+    console.error("booking-enquiry: the Supabase URL and publishable key are not set");
     return fail("unavailable", 503);
   }
 
