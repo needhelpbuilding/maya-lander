@@ -11,6 +11,7 @@ import {
   DURATIONS,
   GENDERS,
   SEVERITIES,
+  STEP,
   dateParts,
   formatTime,
   isValidAge,
@@ -167,111 +168,104 @@ function focusFirstInvalid() {
 const deptOf = (s: BookingState) =>
   BOOKING_DEPARTMENTS.find((d) => d.key === (s.department ?? "not-sure")) ?? BOOKING_DEPARTMENTS[5];
 
-/* ---------- 01 · Language & your concern ---------- */
+/* ---------- 01 · Language ---------- */
 
-export function StepConcern({ s, set, t, go, crumb }: StepProps) {
-  const chooseLang = (lang: Lang) => {
+/** Reads the same in either language, as nothing has been chosen yet. */
+export function StepLanguage({ s, set, go, crumb }: StepProps) {
+  const choose = (lang: Lang) => {
     set({ lang, langChosen: true });
-    // On small screens bring the next question into view once a language is picked.
-    requestAnimationFrame(() => {
-      const target = document.getElementById("booking-dept-title");
-      if (target && target.getBoundingClientRect().top > window.innerHeight * 0.7) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    });
+    go(STEP.department);
   };
 
-  const chooseDept = (key: DepartmentKey) => {
-    set(key === s.department ? { department: key } : { department: key, date: null, time: null });
-    go(2);
-  };
+  const option = (lang: Lang, name: string, action: string, tone: string, i: number) => (
+    <button
+      type="button"
+      className={`${styles.choice} ${styles.langCard} ${tone} square-keep`}
+      lang={lang}
+      aria-pressed={s.langChosen && s.lang === lang}
+      onClick={() => choose(lang)}
+      {...rv(i)}
+    >
+      <span className={styles.langName}>{name}</span>
+      <span className={styles.langGo}>{action}</span>
+    </button>
+  );
 
   return (
     <>
-      <section className={styles.language} aria-labelledby="booking-lang-title">
-        <h2 id="booking-lang-title" className={styles.langTitle} data-step-heading="" tabIndex={-1} {...rv(0)}>
-          First, choose your language.
-        </h2>
-        <p id="booking-lang-lead" className={styles.langLead} {...rv(1)}>
+      <div className={styles.titleRow} {...rv(0)}>
+        <StepIndex n={STEP.language} crumb={crumb} />
+        <h2 className={styles.langTitle} data-step-heading="" tabIndex={-1}>
           <span lang="hi">अपनी भाषा चुनें</span>
-          <span lang="en">Choose the language you’re comfortable with.</span>
-        </p>
-        <div className={styles.langGrid} role="radiogroup" aria-labelledby="booking-lang-title">
-          <label className={`${styles.choice} ${styles.langCard} ${styles.langEn}`} lang="en" {...rv(2)}>
-            <input
-              className={styles.srInput}
-              type="radio"
-              name="booking-lang"
-              value="en"
-              checked={s.langChosen && s.lang === "en"}
-              onChange={() => chooseLang("en")}
-            />
-            <span className={styles.langName}>English</span>
-            <span className={styles.langGo}>
-              Continue in English
-            </span>
-          </label>
-          <label className={`${styles.choice} ${styles.langCard} ${styles.langHi}`} lang="hi" {...rv(3)}>
-            <input
-              className={styles.srInput}
-              type="radio"
-              name="booking-lang"
-              value="hi"
-              checked={s.langChosen && s.lang === "hi"}
-              onChange={() => chooseLang("hi")}
-            />
-            <span className={styles.langName}>हिंदी</span>
-            <span className={styles.langGo}>
-              हिंदी में आगे बढ़ें
-            </span>
-          </label>
-        </div>
-      </section>
-
-      <section className={styles.question} aria-labelledby="booking-dept-title">
-        <div className={styles.titleRow} {...rv(4)}>
-          <StepIndex n={1} crumb={crumb} />
-          <h2 id="booking-dept-title" className={`${styles.title} ${styles.titleSm}`}>
-            {t.deptTitle}
-          </h2>
-        </div>
-        <p className={`${styles.lead} ${styles.leadLoose}`} {...rv(5)}>
-          {t.deptLead}
-        </p>
-
-        <div className={styles.deptGrid}>
-          {BOOKING_DEPARTMENTS.map((d, i) => (
-            <button
-              key={d.key}
-              type="button"
-              className={`${styles.choice} ${styles.dept} square-keep`}
-              aria-pressed={s.department === d.key}
-              onClick={() => chooseDept(d.key)}
-              {...rv(6 + i)}
-            >
-              <span className={styles.deptIcon}>
-                <img src={d.icon.src} alt="" width={d.icon.w} height={d.icon.h} />
-              </span>
-              <span className={styles.deptText}>
-                <span className={styles.deptName}>{t.departments[d.key]}</span>
-                <span className={styles.deptHelp}>{t.departmentHelp[d.key]}</span>
-              </span>
-            </button>
-          ))}
-        </div>
-
-        <div className={styles.urgent} role="note" {...rv(12)}>
-          <p className={styles.urgentTitle}>{t.urgentTitle}</p>
-          <p className={styles.urgentBody}>
-            <Lines lines={t.urgentBody} />
-          </p>
-        </div>
-      </section>
+          <span lang="en">Choose your language</span>
+        </h2>
+      </div>
+      <div className={styles.langGrid}>
+        {option("hi", "हिंदी", "हिंदी में आगे बढ़ें", styles.langHi, 1)}
+        {option("en", "English", "Continue in English", styles.langEn, 2)}
+      </div>
     </>
   );
 }
 
-/* ---------- 02 · Your symptoms ---------- */
+/* ---------- 02 · What is the problem ---------- */
+
+export function StepDepartment({ s, set, t, go, crumb }: StepProps) {
+  const choose = (key: DepartmentKey) => {
+    set(key === s.department ? { department: key } : { department: key, date: null, time: null });
+    go(STEP.symptoms);
+  };
+
+  return (
+    <>
+      <Heading n={STEP.department} crumb={crumb} size="sm">
+        {t.deptTitle}
+      </Heading>
+      <p className={styles.lead} {...rv(1)}>
+        {t.deptLead}
+      </p>
+
+      <div className={styles.deptGrid}>
+        {BOOKING_DEPARTMENTS.map((d, i) => (
+          <button
+            key={d.key}
+            type="button"
+            className={`${styles.choice} ${styles.dept} square-keep`}
+            aria-pressed={s.department === d.key}
+            onClick={() => choose(d.key)}
+            {...rv(2 + i)}
+          >
+            <span className={styles.deptIcon}>
+              <img src={d.icon.src} alt="" width={d.icon.w} height={d.icon.h} />
+            </span>
+            <span className={styles.deptText}>
+              <span className={styles.deptName}>{t.departments[d.key]}</span>
+              <span className={styles.deptHelp}>{t.departmentHelp[d.key]}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <div className={styles.urgent} role="note" {...rv(8)}>
+        <p className={styles.urgentTitle}>{t.urgentTitle}</p>
+        <p className={styles.urgentBody}>
+          <Lines lines={t.urgentBody} />
+        </p>
+      </div>
+
+      <Nav t={t} onBack={() => go(STEP.language)} i={9}>
+        {/* Choosing a department moves on by itself; this is for one already chosen. */}
+        {s.department && (
+          <PrimaryButton width={230} onClick={() => go(STEP.symptoms)} i={10}>
+            {t.continue}
+          </PrimaryButton>
+        )}
+      </Nav>
+    </>
+  );
+}
+
+/* ---------- 03 · Your symptoms ---------- */
 
 export function StepSymptoms({ s, set, t, go, crumb }: StepProps) {
   const [tried, setTried] = useState(false);
@@ -285,12 +279,12 @@ export function StepSymptoms({ s, set, t, go, crumb }: StepProps) {
       focusFirstInvalid();
       return;
     }
-    go(3);
+    go(STEP.time);
   };
 
   return (
     <form className={styles.form} onSubmit={submit} noValidate>
-      <Heading n={2} crumb={crumb} size="md">
+      <Heading n={STEP.symptoms} crumb={crumb} size="md">
         {t.concernTitle}
       </Heading>
       <p className={`${styles.lead} ${styles.leadTight}`} {...rv(1)}>
@@ -375,7 +369,7 @@ export function StepSymptoms({ s, set, t, go, crumb }: StepProps) {
         <span className={styles.selectedValue}>{s.severity ? t.severities[s.severity] : "—"}</span>
       </p>
 
-      <Nav t={t} onBack={() => go(1)} i={14}>
+      <Nav t={t} onBack={() => go(STEP.department)} i={14}>
         <PrimaryButton type="submit" width={230} i={15}>
           {t.continue}
         </PrimaryButton>
@@ -384,7 +378,7 @@ export function StepSymptoms({ s, set, t, go, crumb }: StepProps) {
   );
 }
 
-/* ---------- 03 · Preferred date and time ---------- */
+/* ---------- 04 · Preferred date and time ---------- */
 
 export function StepDateTime({ s, set, t, go, crumb }: StepProps) {
   const [tried, setTried] = useState(false);
@@ -397,12 +391,12 @@ export function StepDateTime({ s, set, t, go, crumb }: StepProps) {
       focusFirstInvalid();
       return;
     }
-    go(4);
+    go(STEP.patient);
   };
 
   return (
     <>
-      <Heading n={3} crumb={crumb}>
+      <Heading n={STEP.time} crumb={crumb}>
         {t.timeTitle}
       </Heading>
       <p className={styles.lead} {...rv(1)}>
@@ -473,7 +467,7 @@ export function StepDateTime({ s, set, t, go, crumb }: StepProps) {
         {t.timeNote}
       </p>
 
-      <Nav t={t} onBack={() => go(2)} i={16}>
+      <Nav t={t} onBack={() => go(STEP.symptoms)} i={16}>
         <PrimaryButton width={232} onClick={next} i={17}>
           {t.continue}
         </PrimaryButton>
@@ -482,7 +476,7 @@ export function StepDateTime({ s, set, t, go, crumb }: StepProps) {
   );
 }
 
-/* ---------- 04 · Patient details ---------- */
+/* ---------- 05 · Patient details ---------- */
 
 export function StepPatient({ s, set, t, go, crumb }: StepProps) {
   const [tried, setTried] = useState(false);
@@ -502,12 +496,12 @@ export function StepPatient({ s, set, t, go, crumb }: StepProps) {
       focusFirstInvalid();
       return;
     }
-    go(5);
+    go(STEP.review);
   };
 
   return (
     <form className={styles.form} onSubmit={submit} noValidate>
-      <Heading n={4} crumb={crumb}>
+      <Heading n={STEP.patient} crumb={crumb}>
         {t.patientTitle}
       </Heading>
       <p className={styles.lead} {...rv(1)}>
@@ -671,7 +665,7 @@ export function StepPatient({ s, set, t, go, crumb }: StepProps) {
         {t.patientNote}
       </p>
 
-      <Nav t={t} onBack={() => go(3)} i={10}>
+      <Nav t={t} onBack={() => go(STEP.time)} i={10}>
         <PrimaryButton type="submit" width={320} i={11}>
           {t.reviewCta}
         </PrimaryButton>
@@ -680,7 +674,7 @@ export function StepPatient({ s, set, t, go, crumb }: StepProps) {
   );
 }
 
-/* ---------- 05 · Review and send ---------- */
+/* ---------- 06 · Review and send ---------- */
 
 function patientLine(s: BookingState, t: BookingCopy) {
   const parts = [s.name.trim(), `${s.age} ${t.years}`];
@@ -739,7 +733,7 @@ export function StepReview({ s, set, t, go, crumb }: StepProps) {
       const body = (await res.json().catch(() => ({}))) as { reference?: string; whatsapp?: boolean; error?: string };
       if (res.ok && body.reference) {
         set({ reference: body.reference, whatsapp: body.whatsapp === true });
-        go(6);
+        go(STEP.sent);
         return;
       }
       setError(body.error === "rate_limited" ? "rate_limited" : "failed");
@@ -751,7 +745,7 @@ export function StepReview({ s, set, t, go, crumb }: StepProps) {
 
   return (
     <>
-      <Heading n={5} crumb={crumb}>
+      <Heading n={STEP.review} crumb={crumb}>
         {t.reviewTitle}
       </Heading>
       <p className={styles.lead} {...rv(1)}>
@@ -761,7 +755,7 @@ export function StepReview({ s, set, t, go, crumb }: StepProps) {
       <div className={styles.summary} {...rv(2)}>
         <div className={styles.summaryHead}>
           <p className={styles.cardEyebrow}>{t.yourVisit}</p>
-          <button type="button" className={`${styles.textLink} ${styles.editLink} square-keep`} onClick={() => go(3)}>
+          <button type="button" className={`${styles.textLink} ${styles.editLink} square-keep`} onClick={() => go(STEP.time)}>
             {t.editTime}
           </button>
         </div>
@@ -784,7 +778,7 @@ export function StepReview({ s, set, t, go, crumb }: StepProps) {
             <span>{s.duration ? t.durations[s.duration] : "—"}</span>
             <span>{s.severity ? t.severities[s.severity] : "—"}</span>
           </p>
-          <button type="button" className={`${styles.textLink} ${styles.editSmall} square-keep`} onClick={() => go(4)}>
+          <button type="button" className={`${styles.textLink} ${styles.editSmall} square-keep`} onClick={() => go(STEP.patient)}>
             {t.editPatient}
           </button>
         </div>
@@ -813,7 +807,7 @@ export function StepReview({ s, set, t, go, crumb }: StepProps) {
         </div>
       )}
 
-      <Nav t={t} onBack={() => go(4)} i={6}>
+      <Nav t={t} onBack={() => go(STEP.patient)} i={6}>
         <PrimaryButton width={322} onClick={send} busy={busy} i={7}>
           {busy ? (
             <>
@@ -831,14 +825,14 @@ export function StepReview({ s, set, t, go, crumb }: StepProps) {
   );
 }
 
-/* ---------- 06 · Enquiry sent ---------- */
+/* ---------- 07 · Enquiry sent ---------- */
 
 export function StepSent({ s, t, crumb, onFinish }: StepProps & { onFinish: () => void }) {
   const first = s.name.trim().split(/\s+/)[0] || s.name.trim();
   return (
     <>
       <div className={styles.titleRow} {...rv(0)}>
-        <StepIndex n={6} crumb={crumb} />
+        <StepIndex n={STEP.sent} crumb={crumb} />
         <div className={styles.success} aria-hidden="true">
           <span className={styles.successTick}>✓</span>
         </div>

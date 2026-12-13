@@ -52,7 +52,9 @@ export function timesFor(key: DepartmentKey | null): string[] {
   return visiting ? TIME_SLOTS.slice(1, -1) : TIME_SLOTS;
 }
 
-export const STEP_COUNT = 6;
+/** The order of the booking, one question per page. Crumbs in copy.ts follow it. */
+export const STEP = { language: 1, department: 2, symptoms: 3, time: 4, patient: 5, review: 6, sent: 7 } as const;
+export const STEP_COUNT = STEP.sent;
 
 /** "14:00" → "02:00 PM" (the design keeps a leading zero). */
 export function formatTime(slot: string): string {

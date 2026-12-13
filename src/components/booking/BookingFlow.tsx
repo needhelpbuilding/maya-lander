@@ -5,10 +5,11 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Keyb
 import { createPortal } from "react-dom";
 import styles from "./BookingFlow.module.css";
 import { BOOKING_COPY } from "./copy";
-import { STEP_COUNT, timesFor, upcomingDates, type DepartmentKey } from "./data";
+import { STEP, STEP_COUNT, timesFor, upcomingDates, type DepartmentKey } from "./data";
 import {
-  StepConcern,
   StepDateTime,
+  StepDepartment,
+  StepLanguage,
   StepPatient,
   StepReview,
   StepSent,
@@ -32,7 +33,7 @@ function withFreshDates(s: BookingState): BookingState {
 }
 
 function initialState(department: DepartmentKey | null): BookingState {
-  // Dates are filled in when the patient reaches step 3 (an event handler), so
+  // Dates are filled in when the patient reaches the time step (an event handler), so
   // nothing reads the clock during prerender.
   const dates: string[] = [];
   return {
@@ -112,7 +113,7 @@ export default function BookingFlow({
       const current = stepRef.current;
       if (next === current) return;
       stepRef.current = next;
-      if (next === 3) setState(withFreshDates);
+      if (next === STEP.time) setState(withFreshDates);
       setDir(next > current ? "fwd" : "back");
       setStep(next);
       setLeaving(true);
@@ -245,12 +246,13 @@ export default function BookingFlow({
           <div className={styles.frame}>
             <div className={styles.column}>
               <div key={view} className={styles.stage} data-step={view} data-dir={dir} data-leaving={leaving || undefined}>
-                {view === 1 && <StepConcern {...stepProps} />}
-                {view === 2 && <StepSymptoms {...stepProps} />}
-                {view === 3 && <StepDateTime {...stepProps} />}
-                {view === 4 && <StepPatient {...stepProps} />}
-                {view === 5 && <StepReview {...stepProps} />}
-                {view === 6 && <StepSent {...stepProps} onFinish={requestClose} />}
+                {view === STEP.language && <StepLanguage {...stepProps} />}
+                {view === STEP.department && <StepDepartment {...stepProps} />}
+                {view === STEP.symptoms && <StepSymptoms {...stepProps} />}
+                {view === STEP.time && <StepDateTime {...stepProps} />}
+                {view === STEP.patient && <StepPatient {...stepProps} />}
+                {view === STEP.review && <StepReview {...stepProps} />}
+                {view === STEP.sent && <StepSent {...stepProps} onFinish={requestClose} />}
               </div>
             </div>
           </div>

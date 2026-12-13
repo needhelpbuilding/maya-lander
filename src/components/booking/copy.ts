@@ -2,12 +2,13 @@ import type { DepartmentKey, Duration, Gender, Lang, Severity } from "./data";
 
 /**
  * Booking-flow copy. English follows the Figma screens, reworded for
- * an enquiry that reception confirms; Hindi is used when the patient picks "हिंदी" on step 1. Arrays are line breaks
+ * an enquiry that reception confirms; Hindi is used when the patient picks "हिंदी" on the first page. Arrays are line breaks
  * the design sets explicitly (they collapse into one paragraph on phones).
  */
 const en = {
   crumbs: [
-    "LANGUAGE & YOUR CONCERN",
+    "LANGUAGE",
+    "YOUR CONCERN",
     "YOUR SYMPTOMS",
     "PREFERRED TIME",
     "PATIENT DETAILS",
@@ -21,7 +22,7 @@ const en = {
   footerPreview: "No online payment · Pay at the hospital",
   dialogLabel: "Book an appointment",
 
-  // 01 — language & concern
+  // 02 — department
   deptTitle: "What can we help you with?",
   deptLead: "Choose a department to begin. Not sure? Our reception will guide you.",
   urgentTitle: "Need urgent help?",
@@ -46,7 +47,7 @@ const en = {
     "not-sure": "Tell us the problem, we will guide you",
   } as Record<DepartmentKey, string>,
 
-  // 02 — symptoms
+  // 03 — symptoms
   concernTitle: "Tell us a little about your concern.",
   concernLead: "A few details help your care team prepare. This is not a diagnosis.",
   concernLabel: "What has been troubling you?",
@@ -61,7 +62,7 @@ const en = {
   errDuration: "Choose how long this has been happening.",
   errSeverity: "Choose how much it is affecting your day.",
 
-  // 03 — preferred date & time
+  // 04 — preferred date & time
   timeTitle: "When would you like to come?",
   timeLead: "In person · Maya Hospital · All times are Indian Standard Time (IST).",
   preferredTimes: "PREFERRED TIME",
@@ -69,7 +70,7 @@ const en = {
   timeNote: "This is your preference. Reception confirms the nearest free slot with you.",
   errTime: "Choose a time to continue.",
 
-  // 04 — patient details
+  // 05 — patient details
   patientTitle: "Who is this appointment for?",
   patientLead: "Your details help the care team prepare and share appointment updates.",
   forWhomLabel: "Who is this appointment for?",
@@ -96,7 +97,7 @@ const en = {
   errEmail: "Enter a valid email address.",
   errConsent: "Please give your consent to continue.",
 
-  // 05 — review and send
+  // 06 — review and send
   reviewTitle: "Everything look right?",
   reviewLead: "Check your details, then send your enquiry to our reception.",
   yourVisit: "YOUR BOOKING ENQUIRY",
@@ -116,7 +117,7 @@ const en = {
   whatsappText: (name: string, dept: string, when: string) =>
     `Hello Maya Hospital, I would like to book an appointment.\nPatient: ${name}\nDepartment: ${dept}\nPreferred time: ${when}`,
 
-  // 06 — sent
+  // 07 — sent
   sentTitle: "Your booking enquiry has been sent.",
   sentLead: (first: string, mobile: string, whatsapp: boolean) =>
     whatsapp
@@ -137,7 +138,8 @@ export type BookingCopy = typeof en;
 
 const hi: BookingCopy = {
   crumbs: [
-    "भाषा और आपकी समस्या",
+    "भाषा",
+    "आपकी समस्या",
     "आपके लक्षण",
     "पसंद का समय",
     "मरीज़ की जानकारी",

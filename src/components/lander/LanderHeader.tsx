@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useBooking } from "@/components/booking/BookingProvider";
 import { BLOG_ENABLED } from "@/data/blog";
 import { DEPARTMENTS, DOCTORS } from "@/data/hospitalData";
@@ -47,16 +47,29 @@ function NavDropdown({
   );
 }
 
+function Brand() {
+  return (
+    <Link href="/" className={styles.brand} aria-label="Maya Hospital home">
+      <img className={styles.emblem} src={ASSETS.emblem} alt="" width={45} height={52} />
+      <span className={styles.wordmark}>
+        <span className={styles.wordmarkTitle}>Maya Hospital</span>
+        <span className={styles.wordmarkSub}>AND MULTI-SPECIALITY CENTRE</span>
+      </span>
+    </Link>
+  );
+}
+
 export default function LanderHeader() {
   const openBooking = useBooking();
-  const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLDialogElement>(null);
 
+  // The full menu bar is back from 1201px, so the phone menu has no place there.
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+    const wide = window.matchMedia("(min-width: 1201px)");
+    const onChange = () => wide.matches && menu.current?.close();
+    wide.addEventListener("change", onChange);
+    return () => wide.removeEventListener("change", onChange);
+  }, []);
 
   return (
     <div role="banner" className={styles.header}>
@@ -86,13 +99,7 @@ export default function LanderHeader() {
 
       <nav className={styles.nav} aria-label="Main">
         <div className={`${shared.container} ${styles.navInner}`}>
-          <Link href="/" className={styles.brand} aria-label="Maya Hospital home">
-            <img className={styles.emblem} src={ASSETS.emblem} alt="" width={45} height={52} />
-            <span className={styles.wordmark}>
-              <span className={styles.wordmarkTitle}>Maya Hospital</span>
-              <span className={styles.wordmarkSub}>AND MULTI-SPECIALITY CENTRE</span>
-            </span>
-          </Link>
+          <Brand />
 
           <div className={styles.links}>
             <Link href="/#approach" className={styles.navLink}>
@@ -122,40 +129,54 @@ export default function LanderHeader() {
           <button
             type="button"
             className={`${styles.menuToggle} square-keep`}
-            aria-expanded={open}
-            aria-controls="lander-mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((v) => !v)}
+            aria-haspopup="dialog"
+            aria-label="Open menu"
+            onClick={() => menu.current?.showModal()}
           >
-            <span className={styles.menuBars} data-open={open} />
+            <span className={styles.menuBars} />
           </button>
         </div>
 
-        <div id="lander-mobile-menu" className={styles.mobileMenu} data-open={open} hidden={!open}>
-          <Link href="/#approach" onClick={() => setOpen(false)}>
-            About us
-          </Link>
-          <Link href="/departments" onClick={() => setOpen(false)}>
-            Departments
-          </Link>
-          <Link href="/doctors" onClick={() => setOpen(false)}>
-            Our doctors
-          </Link>
-          <Link href="/#patient-guide" onClick={() => setOpen(false)}>
-            Patient guide
-          </Link>
-          {BLOG_ENABLED && <a href="/blog">Wellness blog</a>}
-          <button
-            type="button"
-            className={`${shared.button} ${shared.navy} square-keep`}
-            onClick={() => {
-              setOpen(false);
-              openBooking();
-            }}
-          >
-            Book an appointment
-          </button>
-        </div>
+        <dialog
+          ref={menu}
+          className={styles.mobileMenu}
+          aria-label="Menu"
+          onClick={(e) => (e.target as Element).closest("a") && menu.current?.close()}
+        >
+          <div className={styles.mobileMenuPage}>
+            <div className={`${shared.container} ${styles.navInner}`}>
+              <Brand />
+              <button
+                type="button"
+                className={`${styles.menuToggle} square-keep`}
+                aria-label="Close menu"
+                onClick={() => menu.current?.close()}
+              >
+                <svg viewBox="0 0 24 24" width={28} height={28} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+            </div>
+
+            <div className={styles.mobileLinks}>
+              <Link href="/#approach">About us</Link>
+              <Link href="/departments">Departments</Link>
+              <Link href="/doctors">Our doctors</Link>
+              <Link href="/#patient-guide">Patient guide</Link>
+              {BLOG_ENABLED && <a href="/blog">Wellness blog</a>}
+              <button
+                type="button"
+                className={`${shared.button} ${shared.navy} square-keep`}
+                onClick={() => {
+                  menu.current?.close();
+                  openBooking();
+                }}
+              >
+                Book an appointment
+              </button>
+            </div>
+          </div>
+        </dialog>
       </nav>
     </div>
   );
