@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
+import { sendPageEvent } from "@/lib/pageEvents";
 import { Check } from "lucide-react";
 import { useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { HOSPITAL_INFO } from "@/data/hospitalData";
@@ -691,6 +692,7 @@ export function StepReview({ s, set, t, go, crumb }: StepProps) {
       const body = (await res.json().catch(() => ({}))) as { reference?: string; whatsapp?: boolean; error?: string };
       if (res.ok && body.reference) {
         set({ reference: body.reference, whatsapp: body.whatsapp === true });
+        sendPageEvent("enquiry_sent");
         go(STEP.sent);
         return;
       }

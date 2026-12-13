@@ -6,6 +6,7 @@ import "./globals.css";
 import "@/components/lander/shared.module.css";
 import BookingProvider from "@/components/booking/BookingProvider";
 import MobileBar from "@/components/site/MobileBar";
+import PageViews from "@/components/site/PageViews";
 import { brandFontVariables } from "@/theme/fonts";
 import { CANONICAL_ORIGIN } from "@/config/site";
 import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "@/lib/seo";
@@ -37,6 +38,7 @@ export default function RootLayout({
           {children}
           <MobileBar />
         </BookingProvider>
+        <PageViews />
       </body>
     </html>
   );
