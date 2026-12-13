@@ -47,8 +47,8 @@ Module per section; copy and asset paths in `content.ts`, images in
 - Booking is one enquiry form for the whole site (`src/components/booking/`). Open it with
   `useBooking()`, `<BookButton>` or any link ending in `#book`. It sends an enquiry;
   reception confirms the doctor and time. No online payment.
-- The health blog is a separate app (`maya-blog`, basePath `/blog`). Set `BLOG_ORIGIN` at
-  build time to serve it at `/blog`; until then links to it stay hidden. When an article is
+- The health blog is a separate app (`maya-blog`) at https://blog.mayahospital.care, set as
+  `BLOG_ORIGIN` in `src/config/site.ts`. `/blog` links redirect there. When an article is
   added or renamed there, update `src/data/blog.ts`. Link to it with a plain `<a>`.
 - Environment variables are explained in `.env.example`. Checks: `npm test`, `npm run lint`,
   `npm run build`.

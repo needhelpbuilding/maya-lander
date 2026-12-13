@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useBooking } from "@/components/booking/BookingProvider";
-import { BLOG_ENABLED } from "@/data/blog";
+import { BLOG_ORIGIN } from "@/config/site";
 import { DEPARTMENTS, DOCTORS } from "@/data/hospitalData";
 import shared from "./shared.module.css";
 import styles from "./LanderHeader.module.css";
@@ -107,15 +107,9 @@ export default function LanderHeader() {
             </Link>
             <NavDropdown label="Departments" href="/departments" items={DEPARTMENT_LINKS} />
             <NavDropdown label="Our doctors" href="/doctors" items={DOCTOR_LINKS} />
-            {BLOG_ENABLED ? (
-              <a href="/blog" className={styles.navLink}>
-                Wellness blog
-              </a>
-            ) : (
-              <Link href="/#patient-guide" className={styles.navLink}>
-                Patient guide
-              </Link>
-            )}
+            <a href={BLOG_ORIGIN} className={styles.navLink}>
+              Wellness blog
+            </a>
           </div>
 
           <button
@@ -163,7 +157,7 @@ export default function LanderHeader() {
               <Link href="/departments">Departments</Link>
               <Link href="/doctors">Our doctors</Link>
               <Link href="/#patient-guide">Patient guide</Link>
-              {BLOG_ENABLED && <a href="/blog">Wellness blog</a>}
+              <a href={BLOG_ORIGIN}>Wellness blog</a>
               <button
                 type="button"
                 className={`${shared.button} ${shared.navy} square-keep`}

@@ -62,6 +62,5 @@ test("sitemap has no duplicates, only canonical-domain URLs, and a lastmod on ea
 });
 
 test("robots.txt points at the canonical sitemap", () => {
-  // The blog's sitemap is listed only when BLOG_ORIGIN is set at build time.
-  assert.deepEqual(robots().sitemap, [`${CANONICAL_ORIGIN}/sitemap.xml`]);
+  assert.equal(robots().sitemap, `${CANONICAL_ORIGIN}/sitemap.xml`);
 });

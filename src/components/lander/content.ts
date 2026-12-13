@@ -1,4 +1,4 @@
-import { BLOG_ENABLED } from "@/data/blog";
+import { BLOG_ORIGIN } from "@/config/site";
 import { DEPARTMENTS, HOSPITAL_INFO } from "@/data/hospitalData";
 
 /** Static copy and asset paths for the home page lander (Figma node 100:558). */
@@ -145,7 +145,7 @@ export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
       { label: "About Maya Hospital", href: "/#approach" },
       { label: "Our doctors", href: "/doctors" },
       { label: "Recognition", href: "/#recognition" },
-      ...(BLOG_ENABLED ? [{ label: "Wellness blog", href: "/blog" }] : []),
+      { label: "Wellness blog", href: BLOG_ORIGIN },
       { label: "Careers", href: "/#contact" },
     ],
   },
