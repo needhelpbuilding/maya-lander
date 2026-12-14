@@ -50,6 +50,8 @@ Module per section; copy and asset paths in `content.ts`, images in
 - The booking calendar asks `/api/booking-calendar` for free and full times, from
   `booking_calendar` in the hospital database. If that fails it offers the visiting hours in
   `src/components/booking/data.ts` (keep them the same as `doctor_schedules`).
+- Vercel calls `/api/keep-awake` about every 4 hours (`vercel.json`), so Supabase does not pause
+  the shared database for lack of use;
 - `PageViews` counts opened pages through `/api/page-view` for the founder's Analytics page;
   the blog sends its pages there too. No cookie, no IP address, nothing about the person.
   Only the live site is counted, and robots are left out.
