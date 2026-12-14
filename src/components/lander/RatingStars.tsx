@@ -1,5 +1,6 @@
 import shared from "./shared.module.css";
 import { ASSETS } from "./content";
+import T from "@/i18n/T";
 
 interface RatingStarsProps {
   className?: string;
@@ -19,7 +20,10 @@ export default function RatingStars({ className, textClassName }: RatingStarsPro
         ))}
       </div>
       <p className={`${shared.ratingText} ${textClassName ?? ""}`}>
-        <span className={shared.visuallyHidden}>Rated </span>5.0 stars on Justdial
+        <span className={shared.visuallyHidden}>
+          <T>{"Rated "}</T>
+        </span>
+        <T>5.0 stars on Justdial</T>
       </p>
     </div>
   );

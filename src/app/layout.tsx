@@ -5,8 +5,10 @@ import "./globals.css";
 // override them. Check any change here in `next build`: `next dev` hides it.
 import "@/components/lander/shared.module.css";
 import BookingProvider from "@/components/booking/BookingProvider";
+import Intro from "@/components/site/Intro";
 import MobileBar from "@/components/site/MobileBar";
 import PageViews from "@/components/site/PageViews";
+import { introScript } from "@/components/site/introScript";
 import { brandFontVariables } from "@/theme/fonts";
 import { CANONICAL_ORIGIN } from "@/config/site";
 import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "@/lib/seo";
@@ -28,12 +30,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={brandFontVariables}>
+    // introScript may set lang and data-intro before React starts.
+    <html lang="en" className={brandFontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.png" type="image/png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
       </head>
       <body>
+        <Intro />
         <BookingProvider>
           {children}
           <MobileBar />

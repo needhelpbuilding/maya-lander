@@ -124,17 +124,8 @@
 .links {
   display: flex;
   align-items: center;
-  margin-left: auto;
-}
-
-.links > :nth-child(2) {
-  margin-left: 53px;
-}
-.links > :nth-child(3) {
-  margin-left: 33px;
-}
-.links > :nth-child(4) {
-  margin-left: 42px;
+  gap: 22px;
+  margin: 0 20px 0 auto;
 }
 
 .navLink,
@@ -144,7 +135,7 @@
   gap: 5px;
   color: var(--maya-color-navy-900);
   font-family: var(--maya-font-sans);
-  font-size: var(--maya-text-button);
+  font-size: 16px;
   font-weight: var(--maya-weight-medium);
   line-height: 1.4;
   text-decoration: none;
@@ -165,8 +156,7 @@
   position: relative;
 }
 
-.dropdown:hover .chevron,
-.dropdown:focus-within .chevron {
+.dropdown:not([data-closed]):is(:hover, :focus-within) .chevron {
   transform: rotate(180deg);
 }
 
@@ -174,8 +164,8 @@
   position: absolute;
   top: 100%;
   left: -20px;
-  z-index: 20;
-  min-width: 260px;
+  z-index: 40;
+  width: 350px;
   padding-top: 18px;
   opacity: 0;
   visibility: hidden;
@@ -186,8 +176,7 @@
     visibility 0s linear var(--maya-duration-fast);
 }
 
-.dropdown:hover .menu,
-.dropdown:focus-within .menu {
+.dropdown:not([data-closed]):is(:hover, :focus-within) .menu {
   opacity: 1;
   visibility: visible;
   transform: none;
@@ -207,9 +196,16 @@
   box-shadow: var(--maya-dropdown-shadow);
 }
 
+.menu li + li {
+  border-top: 1px solid var(--maya-color-line-100);
+}
+
 .menuLink,
 .menuLink:hover {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
   padding: var(--maya-dropdown-item-padding);
   border-radius: var(--maya-dropdown-item-radius);
   color: var(--maya-dropdown-item-color);
@@ -229,21 +225,110 @@
   color: var(--maya-dropdown-item-hover-color);
 }
 
-.cta {
+.menuIcon {
+  display: flex;
   flex: none;
-  width: 261px;
-  margin-left: 55px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: var(--maya-radius-sm);
+  background: var(--maya-color-surface-200);
+  color: var(--maya-color-blue-700);
 }
 
-/* ---------- Mobile menu ---------- */
-.menuToggle {
-  display: none;
+.menuIcon img[data-photo] {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.menuLabel,
+.menuNote {
+  display: block;
+}
+
+.menuNote {
+  color: var(--maya-color-text);
+  font-size: 13px;
+  font-weight: var(--maya-weight-regular);
+}
+
+.cta {
+  flex: none;
+  margin-left: 12px;
+  padding: 0 20px;
+  font-size: 16px;
+}
+
+/* ---------- Language ---------- */
+.language {
+  --tip-right: -40px;
+
+  position: relative;
+  flex: none;
+}
+
+.languageIcon {
+  display: flex;
   align-items: center;
   justify-content: center;
   width: 48px;
   height: 48px;
-  /* The 24px icon sits on the page margin inside its 48px touch area. */
-  margin: 0 -12px 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--maya-radius-sm);
+  background: none;
+  color: var(--maya-color-navy-900);
+  cursor: pointer;
+  transition:
+    background-color var(--maya-duration-fast) ease,
+    color var(--maya-duration-fast) ease;
+}
+
+.dropdown:hover .languageIcon {
+  background: var(--maya-color-surface-200);
+  color: var(--maya-color-blue-700);
+}
+
+.languageIcon:focus-visible {
+  outline: 2px solid var(--maya-color-blue-400);
+  outline-offset: 2px;
+}
+
+.languageMenu {
+  right: -40px;
+  left: auto;
+  width: 280px;
+  padding-top: 14px;
+}
+
+.languageMenu > div {
+  padding: 12px;
+  background: var(--maya-dropdown-bg);
+  border: var(--maya-dropdown-border);
+  border-radius: var(--maya-radius-lg);
+  box-shadow: var(--maya-dropdown-shadow);
+}
+
+/* ---------- Mobile menu ---------- */
+.toggle {
+  --tip-right: 12px;
+
+  position: relative;
+  display: none;
+  margin-right: -12px;
+}
+
+.menuToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
   padding: 0;
   border: 0;
   border-radius: var(--maya-radius-sm);
@@ -361,6 +446,16 @@ html:has(.mobileMenu[open]) {
   flex: none;
 }
 
+/* The 24px icon sits on the page margin inside its 48px touch area. */
+.mobileMenuPage .menuToggle {
+  margin-right: -12px;
+}
+
+.mobileLanguage {
+  width: min(100%, 340px);
+  margin-top: 12px;
+}
+
 .mobileLinks {
   display: flex;
   flex: 1;
@@ -389,7 +484,7 @@ html:has(.mobileMenu[open]) {
   outline: 2px solid var(--maya-color-blue-400);
 }
 
-.mobileLinks button {
+.mobileLinks > button {
   width: min(100%, 340px);
   margin-top: 24px;
 }
@@ -407,7 +502,7 @@ html:has(.mobileMenu[open]) {
     font-size: 22px;
   }
 
-  .mobileLinks button {
+  .mobileLinks > button {
     margin-top: 12px;
   }
 }
@@ -431,25 +526,34 @@ html:has(.mobileMenu[open]) {
   }
 }
 
-@media (max-width: 1340px) {
-  .links > :nth-child(n + 2) {
-    margin-left: 22px;
-  }
-
-  .cta {
-    width: auto;
-    margin-left: 24px;
+@media (max-width: 1440px) {
+  .links {
+    gap: 18px;
+    margin-right: 12px;
   }
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1340px) {
+  .navLink,
+  .navLink:hover {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 1280px) {
+  /* The menu button moves to the right edge. */
+  .brand {
+    margin-right: auto;
+  }
+
   .links,
+  .language,
   .cta {
     display: none;
   }
 
-  .menuToggle {
-    display: inline-flex;
+  .toggle {
+    display: block;
   }
 }
 

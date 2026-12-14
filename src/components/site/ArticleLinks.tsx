@@ -1,6 +1,7 @@
 import { BLOG_ORIGIN } from "@/config/site";
 import type { BlogArticle } from "@/data/blog";
 import styles from "./site.module.css";
+import T from "@/i18n/T";
 
 /** Links into the blog. */
 export default function ArticleLinks({ articles }: { articles: BlogArticle[] }) {
@@ -9,7 +10,7 @@ export default function ArticleLinks({ articles }: { articles: BlogArticle[] }) 
       {articles.map((a) => (
         <li key={a.slug}>
           <a href={`${BLOG_ORIGIN}/${a.slug}`}>
-            {a.title}
+            <T>{a.title}</T>
           </a>
         </li>
       ))}

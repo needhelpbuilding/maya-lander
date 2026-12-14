@@ -33,14 +33,14 @@ export const cinzel = Cinzel({
 });
 
 /**
- * Hindi (Devanagari) text such as "अस्पताल हेल्पलाइन", and the Hindi mode of
- * the booking flow. The Latin subset keeps mixed lines ("अपनी भाषा चुनें /
+ * Hindi (Devanagari) text: the Hindi website, "अस्पताल हेल्पलाइन" and the Hindi
+ * mode of the booking flow. The Latin subset keeps mixed lines ("अपनी भाषा चुनें /
  * Choose the language…") and digits in the same face; unicode-range means it
  * only downloads where Latin text actually uses this family.
  */
 export const anekDevanagari = Anek_Devanagari({
   subsets: ["devanagari", "latin"],
-  weight: ["500"],
+  weight: ["400", "500", "700"],
   display: "swap",
   preload: false,
   variable: "--font-anek-devanagari",

@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { sendPageEvent } from "@/lib/pageEvents";
 import { getDepartmentBySlug, getDoctorBySlug } from "@/data/hospitalData";
+import { useChosenLanguage } from "@/i18n/language";
 import BookingFlow from "./BookingFlow";
 import { BOOKING_DEPARTMENTS, type DepartmentKey } from "./data";
 
@@ -28,6 +29,7 @@ function departmentOfPage(): string | undefined {
  * `useBooking()` or a link ending in #book (the blog uses those).
  */
 export default function BookingProvider({ children }: { children: React.ReactNode }) {
+  const asked = useChosenLanguage() !== null;
   const [open, setOpen] = useState(false);
   const [department, setDepartment] = useState<DepartmentKey | null>(null);
 
@@ -44,14 +46,16 @@ export default function BookingProvider({ children }: { children: React.ReactNod
     }
   }, []);
 
+  // A #book link on a first visit waits for the language question (Intro.tsx).
   useEffect(() => {
+    if (!asked) return;
     const check = () => {
       if (window.location.hash === "#book") openBooking(departmentOfPage());
     };
     check();
     window.addEventListener("hashchange", check);
     return () => window.removeEventListener("hashchange", check);
-  }, [openBooking]);
+  }, [asked, openBooking]);
 
   return (
     <BookingContext.Provider value={openBooking}>

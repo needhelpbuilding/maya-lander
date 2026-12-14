@@ -4,6 +4,7 @@
 import { X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
+import { useChosenLanguage } from "@/i18n/language";
 import styles from "./BookingFlow.module.css";
 import { BOOKING_COPY } from "./copy";
 import { STEP, STEP_COUNT, type DepartmentKey } from "./data";
@@ -77,7 +78,17 @@ export default function BookingFlow({
   const timers = useRef<number[]>([]);
   const returnFocus = useRef<HTMLElement | null>(null);
 
-  const t = BOOKING_COPY[state.lang];
+  // Until a language is picked here, the enquiry is in the language of the website.
+  // Changing the website's language afterwards changes the enquiry too.
+  const siteLang = useChosenLanguage();
+  const [followed, setFollowed] = useState(siteLang);
+  if (siteLang !== followed) {
+    setFollowed(siteLang);
+    setState((s) => ({ ...s, langChosen: false }));
+  }
+  const s: BookingState =
+    state.langChosen || !siteLang ? state : { ...state, lang: siteLang, langChosen: true };
+  const t = BOOKING_COPY[s.lang];
   const set = useCallback((patch: Partial<BookingState>) => setState((s) => ({ ...s, ...patch })), []);
 
   const stepRef = useRef(1);
@@ -176,7 +187,7 @@ export default function BookingFlow({
 
   if (!open || typeof document === "undefined") return null;
 
-  const stepProps: StepProps = { s: state, set, t, go, crumb: t.crumbs[view - 1] };
+  const stepProps: StepProps = { s, set, t, go, crumb: t.crumbs[view - 1] };
 
   return createPortal(
     <div
@@ -187,7 +198,7 @@ export default function BookingFlow({
       role="dialog"
       aria-modal="true"
       aria-label={t.dialogLabel}
-      lang={state.lang}
+      lang={s.lang}
       onKeyDown={onKeyDown}
     >
       <div className={styles.page}>

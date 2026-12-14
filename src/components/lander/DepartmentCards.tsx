@@ -1,3 +1,4 @@
+"use client";
 /* eslint-disable @next/next/no-img-element */
 import { Clock } from "lucide-react";
 import Link from "next/link";
@@ -6,12 +7,14 @@ import styles from "./DepartmentCards.module.css";
 import BookButton from "@/components/booking/BookButton";
 import { getDepartmentBySlug, visitingHours } from "@/data/hospitalData";
 import { DEPARTMENT_CARDS } from "./content";
+import T, { useT } from "@/i18n/T";
 
 /**
  * What each department treats, when the doctor sits, and one tap to book.
  * The whole card opens the department page; "Not sure?" only opens the enquiry.
  */
 export default function DepartmentCards() {
+  const t = useT();
   return (
     <ul className={styles.grid}>
       {DEPARTMENT_CARDS.map(({ slug, name, blurb, tone, art }) => {
@@ -20,8 +23,8 @@ export default function DepartmentCards() {
           <li key={name} className={styles.card} data-tone={tone}>
             <div className={styles.top}>
               <div>
-                <h3 className={styles.name}>{name}</h3>
-                <p className={styles.blurb}>{blurb}</p>
+                <h3 className={styles.name}><T>{name}</T></h3>
+                <p className={styles.blurb}><T>{blurb}</T></p>
               </div>
               <span className={styles.medallion} aria-hidden="true">
                 <span className={styles.art}>
@@ -35,25 +38,25 @@ export default function DepartmentCards() {
             {department && (
               <p className={styles.hours}>
                 <Clock size={20} aria-hidden="true" />
-                {visitingHours(department.timing)}
+                <T>{visitingHours(department.timing)}</T>
               </p>
             )}
 
             <div className={styles.actions}>
               <BookButton
                 department={slug ?? undefined}
-                label={slug ? `Book a visit: ${name}` : undefined}
+                about={slug ? name : undefined}
                 className={`${shared.button} ${shared.navy} ${styles.action}`}
               >
-                {slug ? "Book a visit" : "Ask us"}
+                <T>{slug ? "Book a visit" : "Ask us"}</T>
               </BookButton>
               {slug && (
                 <Link
                   href={`/departments/${slug}`}
-                  aria-label={`See details: ${name}`}
+                  aria-label={`${t("See details")}: ${t(name)}`}
                   className={`${shared.button} ${shared.white} ${styles.action} ${styles.details}`}
                 >
-                  See details
+                  <T>See details</T>
                 </Link>
               )}
             </div>

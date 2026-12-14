@@ -1,8 +1,11 @@
+"use client";
 /* eslint-disable @next/next/no-img-element */
 import shared from "./shared.module.css";
 import styles from "./AppointmentCta.module.css";
 import RatingStars from "./RatingStars";
-import { ASSETS, MAPS_URL } from "./content";
+import HospitalMap from "./HospitalMap";
+import { ASSETS } from "./content";
+import T, { useT } from "@/i18n/T";
 
 /** Staggered monogram wallpaper behind the CTA (86.77×99.5 tiles, alternate columns offset by half). */
 function MonogramPattern() {
@@ -36,6 +39,7 @@ function MonogramPattern() {
 }
 
 export default function AppointmentCta({ onBook }: { onBook: () => void }) {
+  const t = useT();
   return (
     <section id="contact" className={styles.section} aria-labelledby="cta-title">
       <MonogramPattern />
@@ -44,11 +48,9 @@ export default function AppointmentCta({ onBook }: { onBook: () => void }) {
         <div id="patient-guide" className={styles.band}>
           <div className={styles.bandCopy}>
             <h2 id="cta-title" className={styles.title}>
-              Let’s find the right{" "}
-              <br />
-              care for you.
+              <T>{"Let’s find the right\ncare for you."}</T>
             </h2>
-            <p className={styles.lead}>Begin with a conversation. We’re here to help you move forward.</p>
+            <p className={styles.lead}><T>Begin with a conversation. We’re here to help you move forward.</T></p>
           </div>
           <div className={styles.bandAction}>
             <button
@@ -56,9 +58,9 @@ export default function AppointmentCta({ onBook }: { onBook: () => void }) {
               className={`${shared.button} ${styles.bookButton} square-keep`}
               onClick={onBook}
             >
-              Book an appointment
+              <T>Book an appointment</T>
             </button>
-            <p className={styles.bandNote}>For you. For your family. For better health.</p>
+            <p className={styles.bandNote}><T>For you. For your family. For better health.</T></p>
           </div>
         </div>
 
@@ -67,29 +69,21 @@ export default function AppointmentCta({ onBook }: { onBook: () => void }) {
             <div className={styles.facade}>
               <img
                 src={ASSETS.facade}
-                alt="Maya Hospital & Multi Speciality Centre building entrance in Meerpur"
+                alt={t("Maya Hospital & Multi Speciality Centre building entrance in Meerpur")}
                 width={1254}
                 height={1254}
                 loading="lazy"
               />
             </div>
             <div className={styles.placeCaption}>
-              <p className={styles.placeName}>Maya Hospital and Multispeciality Centre</p>
+              <p className={styles.placeName}><T>Maya Hospital and Multispeciality Centre</T></p>
               <img className={styles.placePin} src={ASSETS.captionPin} alt="" width={19.0796} height={22} />
-              <p className={styles.placeAddress}>Meerpur, Lakhimpur Kheri, 262701</p>
+              <p className={styles.placeAddress}><T>Meerpur, Lakhimpur Kheri, 262701</T></p>
               <RatingStars className={styles.placeRating} textClassName={styles.placeRatingText} />
             </div>
           </div>
 
-          <a
-            className={styles.map}
-            href={MAPS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open Maya Hospital, Meerpur, Lakhimpur Kheri in Google Maps"
-          >
-            <img src={ASSETS.map} alt="" width={1477} height={631} loading="lazy" />
-          </a>
+          <HospitalMap className={styles.map} />
         </div>
       </div>
     </section>
