@@ -12,6 +12,7 @@ import styles from "@/components/site/site.module.css";
 import { DEPARTMENT_COPY } from "@/data/departmentCopy";
 import { DEPARTMENTS, HOSPITAL_INFO, visitingHours } from "@/data/hospitalData";
 import { DEPARTMENTS_DESCRIPTION, breadcrumbNode, graph, hospitalNode, listNode, pageMetadata } from "@/lib/seo";
+import T from "@/i18n/T";
 
 export const metadata: Metadata = pageMetadata({
   title: `Hospital Departments in Lakhimpur Kheri | ${HOSPITAL_INFO.shortName}`,
@@ -38,10 +39,9 @@ export default function DepartmentsPage() {
         <div className={shared.container}>
           <Breadcrumbs trail={TRAIL} />
           <div style={{ marginTop: 44 }}>
-            <h1 className={styles.title}>Our departments</h1>
+            <h1 className={styles.title}><T>Our departments</T></h1>
             <p className={styles.lead}>
-              Five departments in Meerpur, Lakhimpur Kheri. Open one to see what it treats, who the doctor is and which
-              days they sit.
+              <T>Five departments in Meerpur, Lakhimpur Kheri. Open one to see what it treats, who the doctor is and which days they sit.</T>
             </p>
           </div>
         </div>
@@ -59,21 +59,21 @@ export default function DepartmentsPage() {
                   </span>
                   <div>
                     <h2 className={styles.departmentName}>
-                      <Link href={`/departments/${d.slug}`}>{DEPARTMENT_COPY[d.slug].heading}</Link>
+                      <Link href={`/departments/${d.slug}`}><T>{DEPARTMENT_COPY[d.slug].heading}</T></Link>
                     </h2>
-                    <p className={styles.departmentText}>{d.shortDesc}</p>
+                    <p className={styles.departmentText}><T>{d.shortDesc}</T></p>
                   </div>
                   <p className={styles.departmentTiming}>
-                    {visitingHours(d.timing)}
+                    <T>{visitingHours(d.timing)}</T>
                     <br />
-                    {d.timing.match(/\((.*)\)$/)?.[1]}
+                    <T>{d.timing.match(/\((.*)\)$/)?.[1] ?? ""}</T>
                   </p>
                   <BookButton
                     department={d.slug}
-                    label={`Book a visit: ${DEPARTMENT_COPY[d.slug].heading}`}
+                    about={DEPARTMENT_COPY[d.slug].heading}
                     className={`${shared.button} ${shared.navy} ${styles.departmentBook}`}
                   >
-                    Book a visit
+                    <T>Book a visit</T>
                   </BookButton>
                 </li>
               );

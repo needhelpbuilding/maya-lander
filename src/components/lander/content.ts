@@ -13,12 +13,17 @@ export const PHONE = {
 
 export const tel = (phone: string) => `tel:${phone.replace(/\s+/g, "")}`;
 
-export const MAPS_URL =
-  "https://www.google.com/maps/search/?api=1&query=Maya+Hospital+Meerpur+Lakhimpur+Kheri+262701";
+/** The hospital's own place on Google Maps, for links that open the app. */
+export const MAPS_URL = "https://www.google.com/maps?cid=10088865893109787588";
+
+/** The same place as a live map (Google Maps > Share > Embed a map). */
+export const MAP_EMBED =
+  "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14100.050083903603!2d80.8001152!3d27.9322614!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399f350fb65b566f%3A0x8c02da13a15cebc4!2sMAYA%20Hospital%20and%20Multi-speciality%20Centre!5e0!3m2!1sen!2sin!4v1797229321444!5m2!1sen!2sin";
 
 export const ASSETS = {
   emblem: `${A}/maya-emblem.webp`,
   emblemWhite: `${A}/maya-emblem-white.webp`,
+  emblemWhiteSmall: `${A}/maya-emblem-white-small.webp`,
   heroPhoto: `${A}/hero-surgery.webp`,
   chevron: `${A}/chevron-down.svg`,
   star: `${A}/star.svg`,
@@ -31,7 +36,6 @@ export const ASSETS = {
   appScreenMask: `${A}/app-screen-mask.svg`,
   monogramTile: `${A}/monogram-pattern-tile.webp`,
   facade: `${A}/hospital-facade.webp`,
-  map: `${A}/hospital-map.webp`,
   captionPin: `${A}/caption-pin.svg`,
   locationPin: `${A}/location-pin.svg`,
   emergencyPhone: `${A}/emergency-phone.svg`,
@@ -142,9 +146,9 @@ export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: "Explore",
     links: [
-      { label: "About Maya Hospital", href: "/#approach" },
+      { label: "About Maya Hospital", href: "/about" },
       { label: "Our doctors", href: "/doctors" },
-      { label: "Recognition", href: "/#recognition" },
+      { label: "Recognition", href: "/about#award" },
       { label: "Wellness blog", href: BLOG_ORIGIN },
       { label: "Careers", href: "/#contact" },
     ],
@@ -160,6 +164,7 @@ export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: "For patients",
     links: [
       { label: "Book an appointment", href: "#book", action: "book" as const },
+      { label: "Patient guide", href: "/patient-guide" },
       { label: "Preparing for your visit", href: "/consultancy" },
       { label: "Maya Hospital app", href: "/#app" },
       { label: "Contact & location", href: "/#contact" },

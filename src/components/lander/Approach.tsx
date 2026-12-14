@@ -1,8 +1,11 @@
+"use client";
 /* eslint-disable @next/next/no-img-element */
 import styles from "./Approach.module.css";
 import { ASSETS, PRINCIPLES } from "./content";
+import T, { useT } from "@/i18n/T";
 
 export default function Approach() {
+  const t = useT();
   return (
     <section id="approach" className={styles.section} aria-labelledby="approach-title">
       <div className={styles.field}>
@@ -12,14 +15,10 @@ export default function Approach() {
 
           <div className={styles.copy}>
             <h2 id="approach-title" className={styles.title}>
-              Care that sees{" "}
-              <br />
-              the person in you.
+              <T>{"Care that sees\nthe person in you."}</T>
             </h2>
             <p className={styles.lead}>
-              Good care starts with listening. Feel informed,{" "}
-              <br />
-              supported and involved at every step.
+              <T>{"Good care starts with listening. Feel informed,\nsupported and involved at every step."}</T>
             </p>
 
             <ol className={styles.principles}>
@@ -27,8 +26,8 @@ export default function Approach() {
                 <li key={p.n} className={styles.principle}>
                   <span className={styles.rule} aria-hidden="true" />
                   <span className={styles.number}>{p.n}</span>
-                  <h3 className={styles.principleTitle}>{p.title}</h3>
-                  <p className={styles.principleBody}>{p.body}</p>
+                  <h3 className={styles.principleTitle}><T>{p.title}</T></h3>
+                  <p className={styles.principleBody}><T>{p.body}</T></p>
                 </li>
               ))}
             </ol>
@@ -37,7 +36,7 @@ export default function Approach() {
           <img
             className={styles.doctor}
             src={ASSETS.approachDoctor}
-            alt="Smiling Maya Hospital doctor in a white coat with a stethoscope"
+            alt={t("Smiling Maya Hospital doctor in a white coat with a stethoscope")}
             width={418}
             height={523}
             loading="lazy"

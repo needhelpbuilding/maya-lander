@@ -1,0 +1,595 @@
+/* Patient guide. Values come from src/styles/maya-theme.css. */
+
+/* ---------- Page top ---------- */
+.hero {
+  padding-bottom: 56px;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  gap: 48px;
+  align-items: center;
+  margin-top: 32px;
+}
+
+.urgent {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 28px 30px 32px;
+  border-radius: var(--maya-radius-xl) var(--maya-radius-xl) 72px var(--maya-radius-xl);
+  background: var(--maya-gradient-navy-deep);
+  color: var(--maya-color-white);
+  font-family: var(--maya-font-sans);
+  text-decoration: none;
+}
+
+.urgent > span > span {
+  display: block;
+}
+
+.urgentIcon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--maya-radius-md);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.urgentTitle {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.urgentPhone {
+  margin: 4px 0 6px;
+  font-size: 30px;
+  font-weight: var(--maya-weight-medium);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.urgent:hover .urgentPhone {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.urgentNote {
+  color: var(--maya-color-mist-100);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ---------- Topics beside their list ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 64px;
+  align-items: start;
+  padding-top: 64px;
+  padding-bottom: 80px;
+}
+
+.nav {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 8px 16px;
+  border-radius: var(--maya-radius-md);
+  color: var(--maya-color-heading);
+  font-family: var(--maya-font-sans);
+  font-size: 16px;
+  font-weight: var(--maya-weight-medium);
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color var(--maya-duration-fast) ease;
+}
+
+.nav a svg {
+  flex: none;
+  color: var(--maya-color-blue-700);
+  transition: color var(--maya-duration-fast) ease;
+}
+
+.nav a:hover {
+  color: var(--maya-color-blue-700);
+}
+
+.nav a[aria-current],
+.nav a[aria-current] svg {
+  color: var(--maya-color-white);
+}
+
+.glide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--w, 100%);
+  height: var(--h, 52px);
+  border-radius: var(--maya-radius-md);
+  background: var(--maya-color-navy-800);
+  transform: translate(var(--x, 0), var(--y, 0));
+  transition:
+    transform var(--maya-duration-spring-snappy) var(--maya-ease-spring),
+    width var(--maya-duration-spring-snappy) var(--maya-ease-spring),
+    height var(--maya-duration-spring-snappy) var(--maya-ease-spring);
+}
+
+.topic {
+  scroll-margin-top: 24px;
+}
+
+.topic + .topic {
+  margin-top: 64px;
+}
+
+.topicHead {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.topicIcon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: var(--maya-radius-md);
+  background: var(--maya-color-surface-200);
+  color: var(--maya-color-blue-700);
+}
+
+.topicHead h2 {
+  margin: 0;
+  color: var(--maya-color-heading);
+  font-family: var(--maya-font-sans);
+  font-size: 30px;
+  font-weight: var(--maya-weight-medium);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.topicHead p {
+  margin: 2px 0 0;
+  color: var(--maya-color-text);
+  font-family: var(--maya-font-body);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* ---------- Questions ---------- */
+.questions {
+  margin-top: 22px;
+  padding: 4px 28px;
+  border-radius: var(--maya-radius-xl);
+  background: var(--maya-color-surface-100);
+  interpolate-size: allow-keywords;
+}
+
+.questions details + details {
+  border-top: 1px solid var(--maya-color-line-200);
+}
+
+.questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 64px;
+  padding: 12px 0;
+  color: var(--maya-color-heading);
+  font-family: var(--maya-font-sans);
+  font-size: 18px;
+  font-weight: var(--maya-weight-medium);
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Plus that turns into a minus. */
+.questions summary::after {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background:
+    linear-gradient(currentColor 0 0) center / 16px 2px no-repeat,
+    linear-gradient(currentColor 0 0) center / 2px 16px no-repeat;
+  color: var(--maya-color-blue-700);
+  transition: background-size var(--maya-duration-spring-snappy) var(--maya-ease-spring);
+}
+
+.questions details[open] summary::after {
+  background-size:
+    16px 2px,
+    2px 0;
+}
+
+.questions summary:hover {
+  color: var(--maya-color-blue-700);
+}
+
+/* Opens softly where the browser can; elsewhere it simply opens. */
+.questions details::details-content {
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    height var(--maya-duration-spring-snappy) var(--maya-ease-spring),
+    opacity var(--maya-duration-spring-snappy) var(--maya-ease-spring),
+    content-visibility var(--maya-duration-spring-snappy) allow-discrete;
+}
+
+.questions details[open]::details-content {
+  height: auto;
+  opacity: 1;
+}
+
+.answer {
+  max-width: 64ch;
+  padding: 0 36px 22px 0;
+  font-family: var(--maya-font-body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.answer p {
+  margin: 0;
+  color: var(--maya-color-text);
+}
+
+.answer p + a {
+  display: inline-block;
+  margin-top: 10px;
+}
+
+.answer p a,
+.more a {
+  color: var(--maya-color-blue-700);
+  font-weight: var(--maya-weight-medium);
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+/* ---------- What to bring ---------- */
+.bring {
+  margin-top: 22px;
+  padding: 24px 28px 14px;
+  border: 1px solid var(--maya-color-line-200);
+  border-radius: var(--maya-radius-xl);
+}
+
+.tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 380px;
+  padding: 4px;
+  border-radius: var(--maya-radius-md);
+  background: var(--maya-color-surface-200);
+}
+
+.tabs::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 9px;
+  background: var(--maya-color-white);
+  box-shadow: 0 2px 8px rgba(18, 49, 78, 0.14);
+  transition: transform var(--maya-duration-spring-snappy) var(--maya-ease-spring);
+}
+
+.tabs[data-tab="1"]::before {
+  transform: translateX(100%);
+}
+
+.tabs button {
+  position: relative;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--maya-color-text);
+  font-family: var(--maya-font-sans);
+  font-size: 16px;
+  font-weight: var(--maya-weight-medium);
+  cursor: pointer;
+  transition: color var(--maya-duration-fast) ease;
+}
+
+.tabs button[aria-pressed="true"] {
+  color: var(--maya-color-navy-800);
+}
+
+.progress {
+  overflow: hidden;
+  height: 6px;
+  margin-top: 22px;
+  border-radius: 3px;
+  background: var(--maya-color-surface-200);
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--maya-color-blue-600);
+  transform-origin: left;
+  transition: transform var(--maya-duration-spring-snappy) var(--maya-ease-spring);
+}
+
+.progressText {
+  margin: 8px 0 0;
+  color: var(--maya-color-text);
+  font-family: var(--maya-font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.things {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  animation: thingsIn var(--maya-duration-spring-snappy) var(--maya-ease-spring);
+}
+
+.things li + li {
+  border-top: 1px solid var(--maya-color-line-100);
+}
+
+.things label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 10px 0;
+  color: var(--maya-color-heading);
+  font-family: var(--maya-font-body);
+  font-size: 17px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.things input {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.box {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--maya-color-line-400);
+  border-radius: 8px;
+  background: var(--maya-color-white);
+  color: var(--maya-color-white);
+  transition:
+    background-color var(--maya-duration-fast) ease,
+    border-color var(--maya-duration-fast) ease;
+}
+
+.box svg {
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity var(--maya-duration-fast) ease,
+    transform var(--maya-duration-spring-snappy) var(--maya-ease-spring);
+}
+
+.things input:checked + .box {
+  border-color: var(--maya-color-blue-600);
+  background: var(--maya-color-blue-600);
+}
+
+.things input:checked + .box svg {
+  opacity: 1;
+  transform: none;
+}
+
+.things input:checked ~ span:last-child {
+  color: var(--maya-color-text);
+}
+
+.more {
+  margin: 48px 0 0;
+  color: var(--maya-color-text);
+  font-family: var(--maya-font-body);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.more strong {
+  color: var(--maya-color-heading);
+  font-weight: var(--maya-weight-medium);
+}
+
+.urgent:focus-visible,
+.layout a:focus-visible,
+.questions summary:focus-visible,
+.tabs button:focus-visible,
+.things input:focus-visible + .box {
+  outline: 2px solid var(--maya-color-blue-400);
+  outline-offset: 3px;
+}
+
+@keyframes thingsIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+/* The list of topics becomes a row that stays at the top. */
+@media (max-width: 900px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .layout {
+    display: block;
+    padding-top: 0;
+    padding-bottom: 56px;
+  }
+
+  .nav {
+    top: 0;
+    z-index: 20;
+    flex-direction: row;
+    gap: 6px;
+    margin: 0 calc(-1 * var(--maya-gutter-mobile));
+    padding: 10px var(--maya-gutter-mobile);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border-bottom: 1px solid var(--maya-color-line-200);
+    background: var(--maya-color-white);
+    scrollbar-width: none;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav a {
+    flex: none;
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 14px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .nav a svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .topics {
+    padding-top: 36px;
+  }
+
+  .topic {
+    scroll-margin-top: 88px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-bottom: 36px;
+  }
+
+  .heroGrid {
+    margin-top: 20px;
+  }
+
+  .urgent {
+    gap: 16px;
+    padding: 22px 20px 26px;
+  }
+
+  .urgentIcon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .urgentTitle {
+    font-size: 17px;
+  }
+
+  .urgentPhone {
+    font-size: clamp(20px, 6.9vw, 25px);
+  }
+
+  .topic + .topic {
+    margin-top: 48px;
+  }
+
+  .topicHead {
+    gap: 14px;
+  }
+
+  .topicIcon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .topicHead h2 {
+    font-size: 24px;
+  }
+
+  .topicHead p {
+    font-size: 16px;
+  }
+
+  .questions {
+    padding: 2px 18px;
+  }
+
+  .questions summary {
+    gap: 14px;
+    font-size: 17px;
+  }
+
+  .answer {
+    padding-right: 0;
+  }
+
+  .bring {
+    padding: 18px 18px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glide,
+  .questions summary::after,
+  .questions details::details-content,
+  .tabs::before,
+  .progress span,
+  .box svg {
+    transition: none;
+  }
+
+  .things {
+    animation: none;
+  }
+}

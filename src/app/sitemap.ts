@@ -13,11 +13,13 @@ const LAST_MODIFIED = process.env.BUILD_DATE ?? new Date().toISOString();
 export function sitemapPaths(): string[] {
   return [
     "/",
+    "/about",
     "/departments",
     ...getAllDepartmentSlugs().map((slug) => `/departments/${slug}`),
     "/doctors",
     ...getAllDoctorSlugs().map((slug) => `/doctors/${slug}`),
     "/consultancy",
+    "/patient-guide",
   ];
 }
 

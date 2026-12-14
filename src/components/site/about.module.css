@@ -1,0 +1,926 @@
+/* About us page. Values come from src/styles/maya-theme.css. */
+
+/* ---------- Page top ---------- */
+.hero {
+  padding-bottom: 56px;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  gap: 72px;
+  align-items: center;
+  margin-top: 32px;
+}
+
+.heroPhoto {
+  overflow: hidden;
+  aspect-ratio: 560 / 430;
+  border-radius: var(--maya-radius-3xl) var(--maya-radius-3xl) var(--maya-radius-swoop) var(--maya-radius-3xl);
+  background: var(--maya-color-blue-300);
+}
+
+.heroPhoto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 56px 0 0;
+  border-top: 1px solid var(--maya-color-line-400);
+}
+
+.facts > div {
+  padding: 22px 20px 0 0;
+}
+
+.facts dt {
+  color: var(--maya-color-text);
+  font-family: var(--maya-font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  color: var(--maya-color-navy-800);
+  font-family: var(--maya-font-sans);
+  font-size: 32px;
+  font-weight: var(--maya-weight-medium);
+  line-height: 1.3;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 80px 0;
+}
+
+.story {
+  padding-bottom: 16px;
+}
+
+.washed {
+  background: var(--maya-color-surface-50);
+}
+
+.heading {
+  max-width: 24ch;
+  margin: 0;
+  color: var(--maya-color-heading);
+  font-family: var(--maya-font-sans);
+  font-size: var(--maya-text-display-md);
+  font-weight: var(--maya-weight-medium);
+  line-height: var(--maya-leading-display-md);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.headingNote {
+  max-width: 62ch;
+  margin: 12px 0 0;
+  color: var(--maya-color-text);
+  font-family: var(--maya-font-body);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.subheading {
+  margin: 0;
+  color: var(--maya-color-heading);
+  font-family: var(--maya-font-sans);
+  font-size: 25px;
+  font-weight: var(--maya-weight-medium);
+  line-height: 1.35;
+}
+
+/* ---------- Founder ---------- */
+.founder {
+  display: grid;
+  grid-template-columns: 440px minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: var(--maya-radius-3xl) var(--maya-radius-3xl) var(--maya-radius-swoop-lg) var(--maya-radius-3xl);
+  background: var(--maya-gradient-navy-field);
+  color: var(--maya-color-white);
+}
+
+/* The photos have a white ground: multiplied, it takes the colour behind it. */
+.founderPhoto {
+  min-height: 520px;
+  background: linear-gradient(180deg, #d9ebfb, #f2f8fe);
+}
+
+.founderPhoto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  mix-blend-mode: multiply;
+}
+
+.founderText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 56px 64px 60px;
+}
+
+.founderTitle {
+  max-width: 20ch;
+  margin: 0 0 8px;
+  color: inherit;
+  font-family: var(--maya-font-sans);
+  font-size: 40px;
+  font-weight: var(--maya-weight-medium);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.founderText > p {
+  max-width: 62ch;
+  margin: 16px 0 0;
+  color: var(--maya-color-mist-100);
+  font-family: var(--maya-font-body);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.founderText > p a {
+  color: var(--maya-color-white);
+  text-underline-offset: 4px;
+}
+
+.founderName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.founderName p {
+  margin: 0;
+  color: var(--maya-color-mist-100);
+  font-family: var(--maya-font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.founderName p:first-child {
+  color: var(--maya-color-white);
+  font-size: 19px;
+  font-weight: var(--maya-weight-medium);
+}
+
+/* ---------- Departments that open up ---------- */
+.gallery {
+  display: flex;
+  gap: 14px;
+  height: 480px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--maya-radius-xl);
+  background: var(--maya-color-navy-800);
+  transition: flex-grow var(--maya-duration-spring) var(--maya-ease-spring);
+}
+
+.panel[data-active] {
+  flex-grow: 2.9;
+}
+
+.panel a {
+  position: absolute;
+  inset: 0;
+  background: #d9ebfb;
+  color: var(--maya-color-white);
+  text-decoration: none;
+}
+
+/* A fixed width, so the photo does not zoom while the panel opens. */
+.panelPhoto {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 560px;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  mix-blend-mode: multiply;
+  transform: translateX(-50%);
+}
+
+.panel a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 49, 78, 0) 30%, rgba(18, 49, 78, 0.92) 78%);
+}
+
+.panelText {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  padding: 22px;
+}
+
+.panelIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--maya-radius-sm);
+  background: var(--maya-color-white);
+}
+
+/* A fixed width, so the name does not wrap again while the panel opens. */
+.panelName {
+  display: block;
+  width: 152px;
+  min-height: 2.6em;
+  margin-top: 14px;
+  font-family: var(--maya-font-sans);
+  font-size: 20px;
+  font-weight: var(--maya-weight-medium);
+  line-height: 1.3;
+}
+
+.panelMore {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--maya-duration-spring) var(--maya-ease-spring),
+    opacity var(--maya-duration-spring-snappy) var(--maya-ease-spring);
+}
+
+.panel[data-active] .panelMore {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.panelMore > span {
+  display: block;
+  width: 380px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panelBlurb,
+.panelDoctor {
+  display: block;
+  font-family: var(--maya-font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.panelBlurb {
+  padding-top: 4px;
+}
+
+.panelDoctor {
+  margin-top: 14px;
+  font-family: var(--maya-font-sans);
+  font-weight: var(--maya-weight-medium);
+}
+
+.panelHours {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--maya-color-mist-100);
+  font-family: var(--maya-font-sans);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.panelHours svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+/* ---------- Smaller services ---------- */
+.more {
+  margin-top: 64px;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 32px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.services li {
+  position: relative;
+  padding: 26px 0;
+  border-top: 1px solid var(--maya-color-line-200);
+}
+
+.tileIcon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--maya-radius-md);
+  background: var(--maya-color-surface-200);
+  color: var(--maya-color-blue-700);
+}
+
+.services h4,
+.facility h3 {
+  margin: 16px 0 0;
+  color: var(--maya-color-heading);
+  font-family: var(--maya-font-sans);
+  font-size: 19px;
+  font-weight: var(--maya-weight-medium);
+  line-height: 1.35;
+}
+
+.services h4 a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--maya-color-blue-400);
+  text-underline-offset: 5px;
+}
+
+/* The whole tile opens the department. */
+.services h4 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.services h4 a:hover {
+  color: var(--maya-color-blue-700);
+}
+
+.services p,
+.facility p {
+  margin: 6px 0 0;
+  color: var(--maya-color-text);
+  font-family: var(--maya-font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.note {
+  margin: 12px 0 0;
+  color: var(--maya-color-text);
+  font-family: var(--maya-font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.note a {
+  color: var(--maya-color-blue-700);
+  white-space: nowrap;
+}
+
+/* ---------- Facilities ---------- */
+.bento {
+  display: grid;
+  grid-template-columns: 1.9fr 1fr 1fr;
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.emergency {
+  display: flex;
+  flex-direction: column;
+  grid-row: span 2;
+  justify-content: space-between;
+  gap: 48px;
+  min-height: 420px;
+  padding: 36px;
+  border-radius: var(--maya-radius-2xl) var(--maya-radius-2xl) var(--maya-radius-swoop) var(--maya-radius-2xl);
+  background: var(--maya-gradient-navy-deep);
+  color: var(--maya-color-white);
+}
+
+.emergencyIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: var(--maya-radius-lg);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.emergency h3 {
+  margin: 0;
+  color: inherit;
+  font-family: var(--maya-font-sans);
+  font-size: 34px;
+  font-weight: var(--maya-weight-medium);
+  line-height: 1.25;
+}
+
+.emergency p {
+  max-width: 46ch;
+  margin: 12px 0 28px;
+  color: var(--maya-color-mist-100);
+  font-family: var(--maya-font-body);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.facility {
+  padding: 28px 26px;
+  border: 1px solid var(--maya-color-line-200);
+  border-radius: var(--maya-radius-xl);
+  background: var(--maya-color-white);
+}
+
+/* ---------- Award ---------- */
+.award {
+  display: grid;
+  grid-template-columns: 420px minmax(0, 1fr);
+  gap: 72px;
+  align-items: center;
+}
+
+.awardPhoto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--maya-radius-2xl);
+}
+
+.award .heading + p {
+  margin-top: 18px;
+}
+
+.awardLink {
+  margin-top: 28px;
+}
+
+/* ---------- Location ---------- */
+.reach {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 48px;
+  margin-top: 36px;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  border: 0;
+  border-radius: var(--maya-radius-2xl);
+  background: var(--maya-color-surface-200);
+}
+
+.contacts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contacts li {
+  display: flex;
+  gap: 18px;
+  padding: 20px 0;
+}
+
+.contacts li:first-child {
+  padding-top: 4px;
+}
+
+.contacts li + li {
+  border-top: 1px solid var(--maya-color-line-200);
+}
+
+.contacts svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--maya-color-blue-700);
+}
+
+.contacts p {
+  margin: 0;
+  color: var(--maya-color-heading);
+  font-family: var(--maya-font-sans);
+  font-size: 18px;
+  font-weight: var(--maya-weight-medium);
+  line-height: 1.5;
+}
+
+.contacts p > span {
+  display: block;
+  color: var(--maya-color-text);
+  font-size: 15px;
+  font-weight: var(--maya-weight-regular);
+}
+
+.contacts a {
+  display: block;
+  width: fit-content;
+  color: inherit;
+  text-decoration: none;
+}
+
+.contacts a:hover {
+  color: var(--maya-color-blue-700);
+  text-decoration: underline;
+}
+
+/* ---------- Links onward ---------- */
+.next {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.next a {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: 100%;
+  padding: 24px 22px;
+  border: 1px solid var(--maya-color-line-200);
+  border-radius: var(--maya-radius-xl);
+  color: var(--maya-color-heading);
+  text-decoration: none;
+  transition:
+    background-color var(--maya-duration-fast) ease,
+    border-color var(--maya-duration-fast) ease;
+}
+
+.next a:hover {
+  border-color: var(--maya-color-line-400);
+  background: var(--maya-color-surface-100);
+}
+
+.nextLabel,
+.nextNote {
+  display: block;
+  font-family: var(--maya-font-sans);
+  line-height: 1.4;
+}
+
+.nextLabel {
+  font-size: 18px;
+  font-weight: var(--maya-weight-medium);
+}
+
+.nextNote {
+  margin-top: 4px;
+  color: var(--maya-color-text);
+  font-size: 15px;
+}
+
+.section a:focus-visible {
+  outline: 2px solid var(--maya-color-blue-600);
+  outline-offset: 3px;
+}
+
+.panel a:focus-visible {
+  border-radius: inherit;
+  outline: 3px solid var(--maya-color-blue-400);
+  outline-offset: -3px;
+}
+
+@media (max-width: 1300px) {
+  .panelText {
+    padding: 18px 14px;
+  }
+
+  .panelName {
+    width: 118px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .heroGrid {
+    gap: 40px;
+  }
+
+  .founder {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+
+  .founderText {
+    padding: 40px 36px 44px;
+  }
+
+  .founderTitle {
+    font-size: 32px;
+  }
+
+  .award {
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  .next {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .emergency {
+    grid-row: auto;
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+}
+
+/* No pointer to open a panel with: every department shows its text, two across. */
+@media (max-width: 1100px) {
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: auto;
+  }
+
+  .panel {
+    aspect-ratio: 4 / 5;
+  }
+
+  .panel:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 11;
+  }
+
+  .panelPhoto {
+    left: 0;
+    width: 100%;
+    transform: none;
+  }
+
+  .panelName {
+    width: auto;
+    min-height: 0;
+    font-size: 20px;
+  }
+
+  .panelMore {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .panelMore > span {
+    width: auto;
+  }
+
+  .services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .heroGrid,
+  .founder,
+  .award,
+  .reach {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 36px;
+  }
+
+  .facts dd {
+    font-size: 26px;
+  }
+
+  .founderPhoto {
+    height: 420px;
+    min-height: 0;
+  }
+
+  .awardPhoto img {
+    max-height: 460px;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .award,
+  .reach {
+    gap: 28px;
+  }
+
+  .map {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-bottom: 40px;
+  }
+
+  .heroGrid {
+    gap: 28px;
+    margin-top: 20px;
+  }
+
+  .section {
+    padding: 52px 0;
+  }
+
+  .heading {
+    font-size: 30px;
+  }
+
+  .headingNote {
+    font-size: 17px;
+  }
+
+  .founder {
+    border-radius: var(--maya-radius-2xl) var(--maya-radius-2xl) var(--maya-radius-swoop) var(--maya-radius-2xl);
+  }
+
+  .founderPhoto {
+    height: 340px;
+  }
+
+  .founderText {
+    padding: 30px 24px 44px;
+  }
+
+  .founderTitle {
+    font-size: 27px;
+  }
+
+  .founderText > p {
+    font-size: 17px;
+  }
+
+  .gallery {
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .panel,
+  .panel:first-child {
+    aspect-ratio: auto;
+    min-height: 320px;
+  }
+
+  /* The photo stays above the text, so no face is covered. */
+  .panel:not(:first-child) {
+    min-height: 372px;
+  }
+
+  .panel:not(:first-child) .panelPhoto {
+    height: 232px;
+  }
+
+  .panel:not(:first-child) a::after {
+    background: linear-gradient(180deg, rgba(18, 49, 78, 0) 34%, var(--maya-color-navy-900) 61%);
+  }
+
+  .panelText {
+    padding: 14px;
+  }
+
+  .panelIcon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .panelName {
+    margin-top: 10px;
+    font-size: 17px;
+  }
+
+  .panelBlurb,
+  .panelDoctor,
+  .panelHours {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .panelDoctor {
+    margin-top: 8px;
+  }
+
+  .panelHours svg {
+    display: none;
+  }
+
+  .more {
+    margin-top: 44px;
+  }
+
+  .services {
+    gap: 0 20px;
+  }
+
+  .services li {
+    padding: 20px 0;
+  }
+
+  .services h4,
+  .facility h3 {
+    margin-top: 12px;
+    font-size: 17px;
+  }
+
+  .services p,
+  .facility p {
+    font-size: 15px;
+  }
+
+  .bento,
+  .next {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .emergency {
+    gap: 28px;
+    padding: 26px 22px 34px;
+  }
+
+  .emergency h3 {
+    font-size: 27px;
+  }
+
+  .emergency p {
+    font-size: 17px;
+  }
+
+  .facility {
+    padding: 18px 16px 20px;
+  }
+
+  .awardLink {
+    width: 100%;
+  }
+
+  .next a {
+    gap: 12px;
+    padding: 18px 16px;
+  }
+
+  .next li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .nextLabel {
+    font-size: 17px;
+  }
+
+  .nextNote {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 350px) {
+  .panelName {
+    font-size: 15px;
+  }
+
+  .next a {
+    padding: 16px 12px;
+  }
+
+  .nextLabel {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panelMore {
+    transition: none;
+  }
+}

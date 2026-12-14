@@ -1,28 +1,29 @@
+"use client";
 /* eslint-disable @next/next/no-img-element */
 import shared from "./shared.module.css";
 import styles from "./AppPromo.module.css";
 import { APP_FEATURES, ASSETS } from "./content";
+import T, { useT } from "@/i18n/T";
 
 export default function AppPromo() {
+  const t = useT();
   return (
     <section id="app" className={styles.section} aria-labelledby="app-title">
       <div className={`${shared.container} ${styles.inner}`}>
         <div className={styles.copy}>
           <h2 id="app-title" className={styles.title}>
-            Download the Maya{" "}
-            <br />
-            Hospital app,
+            <T>{"Download the Maya\nHospital app,"}</T>
           </h2>
-          <p className={styles.soon}>Coming Soon on the Google PlayStore!</p>
+          <p className={styles.soon}><T>Coming Soon on the Google PlayStore!</T></p>
 
           <ul className={styles.features}>
             {APP_FEATURES.map((f) => (
-              <li key={f}>{f}</li>
+              <li key={f}><T>{f}</T></li>
             ))}
           </ul>
 
           <div className={styles.badges}>
-            <span className={styles.badge} role="img" aria-label="Coming soon to Google Play">
+            <span className={styles.badge} role="img" aria-label={t("Coming soon to Google Play")}>
               <img
                 className={styles.badgePlay}
                 src={ASSETS.storeBadges}
@@ -32,7 +33,7 @@ export default function AppPromo() {
                 loading="lazy"
               />
             </span>
-            <span className={`${styles.badge} ${styles.badgeAppStoreSlot}`} role="img" aria-label="Coming soon to the App Store">
+            <span className={`${styles.badge} ${styles.badgeAppStoreSlot}`} role="img" aria-label={t("Coming soon to the App Store")}>
               <img
                 className={styles.badgeAppStore}
                 src={ASSETS.storeBadges}
@@ -44,7 +45,7 @@ export default function AppPromo() {
             </span>
           </div>
 
-          <p className={styles.note}>App preview · Not available to download yet</p>
+          <p className={styles.note}><T>App preview · Not available to download yet</T></p>
         </div>
 
         <div className={styles.visual} aria-hidden="true">

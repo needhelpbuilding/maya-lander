@@ -1,0 +1,123 @@
+/* ---------- The two languages ---------- */
+
+/* Coloured like the language cards of the booking enquiry. */
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.options button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--maya-radius-md);
+  background: linear-gradient(144.29deg, var(--maya-gradient-surface-aqua-stops));
+  color: var(--maya-color-navy-900);
+  font-family: var(--maya-font-sans);
+  font-size: 17px;
+  font-weight: var(--maya-weight-medium);
+  line-height: 1.4;
+  cursor: pointer;
+  transition: box-shadow var(--maya-duration-fast) ease;
+}
+
+.options button[lang="hi"] {
+  padding-top: 4px;
+  background: linear-gradient(144.29deg, var(--maya-gradient-surface-strong-stops));
+  font-family: var(--maya-font-devanagari);
+  font-size: 20px;
+}
+
+.options button:hover {
+  box-shadow: inset 0 0 0 1.5px var(--maya-color-blue-400);
+}
+
+.options button[aria-pressed="true"] {
+  background: var(--maya-color-navy-800);
+  color: var(--maya-color-white);
+}
+
+.options button:focus-visible,
+.tip button:focus-visible {
+  outline: 2px solid var(--maya-color-blue-400);
+  outline-offset: 2px;
+}
+
+/* ---------- The tip after the first choice ---------- */
+
+/* Its right edge stays inside the page; the arrow stays under the control. */
+.tip {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: var(--tip-right, 0);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 330px;
+  max-width: calc(100vw - 40px);
+  padding: 14px 14px 14px 18px;
+  border-radius: var(--maya-radius-md);
+  background: var(--maya-color-navy-900);
+  box-shadow: 0 18px 40px rgba(18, 49, 78, 0.28);
+  color: var(--maya-color-white);
+  white-space: normal;
+  /* Comes after the dialog has closed. */
+  animation: tipIn 700ms var(--maya-ease-spring) 420ms both;
+}
+
+.arrow {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: calc(50% - 7px);
+  z-index: 30;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px 0 0;
+  background: var(--maya-color-navy-900);
+  rotate: 45deg;
+  animation: tipIn 700ms var(--maya-ease-spring) 420ms both;
+}
+
+.tip p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--maya-font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.tip button {
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--maya-color-white);
+  color: var(--maya-color-navy-900);
+  font-family: var(--maya-font-sans);
+  font-size: 15px;
+  font-weight: var(--maya-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+@keyframes tipIn {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tip,
+  .arrow {
+    animation-name: none;
+  }
+}

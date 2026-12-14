@@ -22,6 +22,7 @@ import {
   getDoctorsByDepartment,
 } from "@/data/hospitalData";
 import { breadcrumbNode, clip, departmentNode, graph, hospitalNode, pageMetadata } from "@/lib/seo";
+import T from "@/i18n/T";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -70,17 +71,17 @@ export default async function DepartmentPage({ params }: PageProps) {
           <Breadcrumbs trail={trail} />
           <div className={styles.heroGrid}>
             <div>
-              <h1 className={styles.title}>{copy.heading}</h1>
+              <h1 className={styles.title}><T>{copy.heading}</T></h1>
               <p className={styles.hindi} lang="hi">
                 {copy.hindi}
               </p>
-              <p className={styles.lead}>{department.fullDesc}</p>
+              <p className={styles.lead}><T>{department.fullDesc}</T></p>
               <div className={styles.actions}>
                 <BookButton department={department.slug} className={`${shared.button} ${shared.navy}`}>
-                  Book an appointment
+                  <T>Book an appointment</T>
                 </BookButton>
                 <a href={tel(HOSPITAL_INFO.bookingPhone)} className={`${shared.button} ${shared.outlineAction}`}>
-                  Call the booking desk
+                  <T>Call the booking desk</T>
                 </a>
               </div>
             </div>
@@ -92,11 +93,11 @@ export default async function DepartmentPage({ params }: PageProps) {
       <section className={styles.section} aria-labelledby="treats">
         <div className={`${shared.container} ${styles.split}`}>
           <h2 id="treats" className={styles.heading}>
-            What we treat
+            <T>What we treat</T>
           </h2>
           <ul className={styles.list}>
             {department.services.map((s) => (
-              <li key={s}>{s}</li>
+              <li key={s}><T>{s}</T></li>
             ))}
           </ul>
         </div>
@@ -105,7 +106,7 @@ export default async function DepartmentPage({ params }: PageProps) {
       <section className={styles.section} aria-labelledby="doctors">
         <div className={`${shared.container} ${styles.split}`}>
           <h2 id="doctors" className={styles.heading}>
-            {doctors.length > 1 ? "Your doctors" : "Your doctor"}
+            <T>{doctors.length > 1 ? "Your doctors" : "Your doctor"}</T>
           </h2>
           <div className={doctors.length > 1 ? styles.doctors : undefined}>
             {doctors.map((d) => (
@@ -118,32 +119,37 @@ export default async function DepartmentPage({ params }: PageProps) {
       <section className={styles.section} aria-labelledby="questions">
         <div className={`${shared.container} ${styles.split}`}>
           <h2 id="questions" className={styles.heading}>
-            Before you come
+            <T>Before you come</T>
           </h2>
           <div className={styles.faq}>
             <details open>
-              <summary>Which days can I see the doctor?</summary>
-              <p>{doctors.map((d) => `${d.name}: ${d.opdTimings}.`).join(" ")}</p>
+              <summary><T>Which days can I see the doctor?</T></summary>
+              {doctors.map((d) => (
+                <p key={d.id}>
+                  <T>{d.name}</T>: <T>{d.opdTimings}</T>
+                </p>
+              ))}
             </details>
             <details>
-              <summary>How do I get an appointment?</summary>
+              <summary><T>How do I get an appointment?</T></summary>
               <p>
-                Send an enquiry on this page or call {HOSPITAL_INFO.bookingPhone}. Reception confirms your doctor, day
-                and time. Please wait for that confirmation before you travel.
+                <T phone={HOSPITAL_INFO.bookingPhone}>
+                  {"Send an enquiry on this page or call {phone}. Reception confirms your doctor, day and time. Please wait for that confirmation before you travel."}
+                </T>
               </p>
             </details>
             <details>
-              <summary>What should I bring?</summary>
+              <summary><T>What should I bring?</T></summary>
               <p>
-                Old reports and prescriptions, a list of the medicines you take now, and a photo ID. Try to arrive 15
-                minutes early.
+                <T>Old reports and prescriptions, a list of the medicines you take now, and a photo ID. Try to arrive 15 minutes early.</T>
               </p>
             </details>
             <details>
-              <summary>What if it is an emergency?</summary>
+              <summary><T>What if it is an emergency?</T></summary>
               <p>
-                Do not wait for an appointment. Call {HOSPITAL_INFO.emergencyPhone} or come straight to the hospital.
-                Emergency care is open 24 hours.
+                <T phone={HOSPITAL_INFO.emergencyPhone}>
+                  {"Do not wait for an appointment. Call {phone} or come straight to the hospital. Emergency care is open 24 hours."}
+                </T>
               </p>
             </details>
           </div>
@@ -155,9 +161,9 @@ export default async function DepartmentPage({ params }: PageProps) {
           <div className={`${shared.container} ${styles.split}`}>
             <div>
               <h2 id="read" className={styles.heading}>
-                Read about it first
+                <T>Read about it first</T>
               </h2>
-              <p className={styles.headingNote}>Plain guides from Maya Wellness, our health blog.</p>
+              <p className={styles.headingNote}><T>Plain guides from Maya Wellness, our health blog.</T></p>
             </div>
             <ArticleLinks articles={articles} />
           </div>
@@ -167,13 +173,13 @@ export default async function DepartmentPage({ params }: PageProps) {
       <section className={styles.section} aria-labelledby="others">
         <div className={`${shared.container} ${styles.split}`}>
           <h2 id="others" className={styles.heading}>
-            Other departments
+            <T>Other departments</T>
           </h2>
           <ul className={styles.articles}>
             {others.map((d) => (
               <li key={d.slug}>
                 <Link href={`/departments/${d.slug}`}>
-                  {DEPARTMENT_COPY[d.slug].heading}
+                  <T>{DEPARTMENT_COPY[d.slug].heading}</T>
                 </Link>
               </li>
             ))}

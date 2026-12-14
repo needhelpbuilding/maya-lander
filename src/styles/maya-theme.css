@@ -174,3 +174,21 @@
   --maya-dropdown-shift: 6px;   /* closed menus sit this far below their open position */
 }
 
+/* Hindi: Montserrat has no Devanagari, so those letters come from Anek
+   Devanagari. The letters stand taller than Latin ones and are joined on top,
+   so tight line heights and letter spacing are undone. */
+html[lang="hi"] {
+  --maya-font-sans: var(--font-montserrat), var(--font-anek-devanagari), "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif;
+  --maya-font-body: var(--font-montserrat-alternates), var(--font-anek-devanagari), "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif;
+  --maya-leading-display-xl: 1.25;
+  --maya-leading-display-lg: 1.35;
+}
+
+html[lang="hi"] :is(h1, h2, h3) {
+  letter-spacing: 0 !important;
+}
+
+html[lang="hi"] h1 {
+  line-height: 1.28;
+}
+

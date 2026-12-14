@@ -1,0 +1,205 @@
+/* The opening: the logo on navy slides up, then a first visit asks for the language. */
+
+/* ---------- Cover ---------- */
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+  background: var(--maya-color-navy-900);
+  color: var(--maya-color-white);
+  /* Lifts by itself, so the page never depends on JavaScript. */
+  animation: coverLift 900ms var(--maya-ease-spring) 850ms both;
+}
+
+/* Hindi is chosen: the cover stays until the page has changed to it. */
+:global(html[data-intro="wait"]) .cover {
+  animation: none;
+}
+
+:global(html[data-intro="lift"]) .cover {
+  animation-delay: 0ms;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.emblem {
+  display: block;
+  width: 96px;
+  height: 110px;
+  animation: introRise 700ms var(--maya-ease-spring) both;
+}
+
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--maya-font-brand);
+  line-height: 1.4;
+  text-align: center;
+  animation: introRise 700ms var(--maya-ease-spring) 90ms both;
+}
+
+.name {
+  font-size: clamp(30px, 8.4vw, 42px);
+}
+
+.sub {
+  font-size: clamp(12px, 3.5vw, 17px);
+}
+
+/* ---------- Language question ---------- */
+.dialog {
+  width: calc(100% - 32px);
+  max-width: 540px;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 32px 28px 28px;
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--maya-radius-2xl);
+  background: var(--maya-color-white);
+  box-shadow: 0 30px 80px rgba(18, 49, 78, 0.32);
+  color: var(--maya-color-navy-900);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 420ms var(--maya-ease-spring),
+    transform 620ms var(--maya-ease-spring),
+    overlay 620ms allow-discrete,
+    display 620ms allow-discrete;
+}
+
+.dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+
+.dialog::backdrop {
+  background: rgba(18, 49, 78, 0.55);
+  opacity: 0;
+  transition:
+    opacity 620ms var(--maya-ease-spring),
+    overlay 620ms allow-discrete,
+    display 620ms allow-discrete;
+}
+
+.dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .dialog[open] {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  .dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* The page behind stands still; its scrollbar keeps its room, so nothing shifts. */
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  background: #7d8e9e; /* the dimmed page, seen in the empty scrollbar strip */
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 24px;
+  outline: none;
+  font-family: var(--maya-font-sans);
+  font-size: 18px;
+  font-weight: var(--maya-weight-medium);
+  line-height: 1.4;
+}
+
+.title [lang="hi"] {
+  font-family: var(--maya-font-devanagari);
+}
+
+.title [lang="hi"] {
+  font-size: 28px;
+}
+
+.title [lang="en"] {
+  color: var(--maya-color-text);
+}
+
+@keyframes introRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes coverLift {
+  to {
+    visibility: hidden;
+    transform: translateY(-100%);
+  }
+}
+
+@media (max-width: 480px) {
+  .dialog {
+    padding: 26px 16px 16px;
+  }
+
+  .title {
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 350px) {
+  .dialog {
+    width: calc(100% - 20px);
+    padding: 22px 12px 12px;
+  }
+}
+
+/* Phones held sideways. */
+@media (max-height: 420px) {
+  .dialog {
+    padding: 18px 20px 20px;
+  }
+
+  .title {
+    margin-bottom: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emblem,
+  .wordmark {
+    animation: none;
+  }
+
+  .cover {
+    animation-name: coverFade;
+  }
+
+  .dialog,
+  .dialog::backdrop {
+    transition: none;
+  }
+}
+
+@keyframes coverFade {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}

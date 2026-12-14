@@ -128,7 +128,7 @@ export function hospitalNode(full = false): Node {
       latitude: HOSPITAL_INFO.mapCoordinates.lat,
       longitude: HOSPITAL_INFO.mapCoordinates.lng,
     },
-    hasMap: `https://maps.google.com/maps?q=${HOSPITAL_INFO.mapCoordinates.lat},${HOSPITAL_INFO.mapCoordinates.lng}`,
+    hasMap: "https://www.google.com/maps?cid=10088865893109787588",
     areaServed: { "@type": "AdministrativeArea", name: "Lakhimpur Kheri, Uttar Pradesh" },
     openingHoursSpecification: [
       {
@@ -145,6 +145,17 @@ export function hospitalNode(full = false): Node {
     medicalSpecialty: [...new Set(DEPARTMENTS.flatMap((d) => specialtiesOf(d.slug)))],
     department: DEPARTMENTS.map((d) => ({ "@id": departmentId(d) })),
     sameAs: [HOSPITAL_INFO.social.facebook, HOSPITAL_INFO.social.instagram, HOSPITAL_INFO.justdialUrl],
+  };
+}
+
+export function aboutNode(): Node {
+  return {
+    "@type": "AboutPage",
+    "@id": `${canonicalUrl("/about")}#page`,
+    url: canonicalUrl("/about"),
+    name: `About ${HOSPITAL_INFO.shortName}`,
+    about: { "@id": HOSPITAL_ID },
+    isPartOf: { "@id": WEBSITE_ID },
   };
 }
 

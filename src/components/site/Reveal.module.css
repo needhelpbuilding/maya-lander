@@ -1,0 +1,21 @@
+.reveal[data-reveal="wait"] {
+  opacity: 0;
+}
+
+.reveal[data-reveal="in"] {
+  animation: reveal var(--maya-duration-reveal) var(--maya-ease-spring) both;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(var(--maya-reveal-distance));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal[data-reveal] {
+    opacity: 1;
+    animation: none;
+  }
+}

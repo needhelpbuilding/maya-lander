@@ -15,6 +15,7 @@ import styles from "@/components/site/site.module.css";
 import { articlesFor } from "@/data/blog";
 import { HOSPITAL_INFO, getAllDoctorSlugs, getDepartmentBySlug, getDoctorBySlug } from "@/data/hospitalData";
 import { breadcrumbNode, clip, doctorNode, graph, hospitalNode, pageMetadata } from "@/lib/seo";
+import T from "@/i18n/T";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -72,17 +73,17 @@ export default async function DoctorPage({ params }: PageProps) {
               preload
             />
             <div>
-              <h1 className={styles.title}>{doctor.name}</h1>
-              <p className={styles.role}>{doctor.designation}</p>
+              <h1 className={styles.title}><T>{doctor.name}</T></h1>
+              <p className={styles.role}><T>{doctor.designation}</T></p>
               <p className={styles.lead}>
-                {doctor.degrees}. {doctor.experience}.
+                {doctor.degrees}. <T>{doctor.experience}</T>.
               </p>
               <div className={styles.actions}>
                 <BookButton department={doctor.departmentSlug} className={`${shared.button} ${shared.navy}`}>
-                  Book an appointment
+                  <T>Book an appointment</T>
                 </BookButton>
                 <a href={tel(HOSPITAL_INFO.bookingPhone)} className={`${shared.button} ${shared.outlineAction}`}>
-                  Call the booking desk
+                  <T>Call the booking desk</T>
                 </a>
               </div>
               <VisitCard timing={doctor.opdTimings} />
@@ -94,9 +95,9 @@ export default async function DoctorPage({ params }: PageProps) {
       <section className={styles.section} aria-labelledby="about">
         <div className={`${shared.container} ${styles.split}`}>
           <h2 id="about" className={styles.heading}>
-            About the doctor
+            <T>About the doctor</T>
           </h2>
-          <p className={styles.prose}>{doctor.about}</p>
+          <p className={styles.prose}><T>{doctor.about}</T></p>
         </div>
       </section>
 
@@ -104,21 +105,25 @@ export default async function DoctorPage({ params }: PageProps) {
         <div className={`${shared.container} ${styles.split}`}>
           <div>
             <h2 id="treats" className={styles.heading}>
-              What they treat
+              <T>What they treat</T>
             </h2>
             {department && (
               <p className={styles.headingNote}>
-                Part of the{" "}
-                <Link href={`/departments/${department.slug}`} className={styles.textLink}>
-                  {department.name.replace(/ Department$/, "")}
-                </Link>{" "}
-                department.
+                <T
+                  department={
+                    <Link href={`/departments/${department.slug}`} className={styles.textLink}>
+                      <T>{department.name.replace(/ Department$/, "")}</T>
+                    </Link>
+                  }
+                >
+                  {"Part of the {department} department."}
+                </T>
               </p>
             )}
           </div>
           <ul className={styles.list}>
             {doctor.services.map((s) => (
-              <li key={s}>{s}</li>
+              <li key={s}><T>{s}</T></li>
             ))}
           </ul>
         </div>
@@ -129,9 +134,9 @@ export default async function DoctorPage({ params }: PageProps) {
           <div className={`${shared.container} ${styles.split}`}>
             <div>
               <h2 id="read" className={styles.heading}>
-                Read about it first
+                <T>Read about it first</T>
               </h2>
-              <p className={styles.headingNote}>Plain guides from Maya Wellness, our health blog.</p>
+              <p className={styles.headingNote}><T>Plain guides from Maya Wellness, our health blog.</T></p>
             </div>
             <ArticleLinks articles={articles.slice(0, 6)} />
           </div>

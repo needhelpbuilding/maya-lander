@@ -1,0 +1,158 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border: 0;
+  border-radius: var(--maya-radius-xl);
+  background: linear-gradient(144.29deg, var(--maya-gradient-surface-strong-stops));
+  color: var(--maya-color-heading);
+  font-family: var(--maya-font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: box-shadow var(--maya-duration-fast) ease;
+}
+
+.card + .card {
+  background: linear-gradient(144.29deg, var(--maya-gradient-surface-aqua-stops));
+}
+
+.card[lang="hi"] {
+  font-family: var(--maya-font-devanagari);
+}
+
+.card:hover {
+  box-shadow: 0 16px 36px rgba(18, 63, 122, 0.16);
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--maya-color-blue-400);
+  outline-offset: 2px;
+}
+
+.medallion {
+  display: block;
+  width: 104px;
+  height: 104px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--maya-color-white);
+}
+
+.medallion svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.letter {
+  font-family: var(--maya-font-devanagari);
+  font-size: 27px;
+  font-weight: var(--maya-weight-medium);
+}
+
+.name {
+  margin: 14px 0;
+  font-size: 26px;
+  font-weight: var(--maya-weight-medium);
+  line-height: 34px;
+}
+
+.action {
+  width: 100%;
+  height: 50px;
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+/* Devanagari sits higher in its line. */
+.card[lang="hi"] .name {
+  padding-top: 4px;
+  line-height: 30px;
+}
+
+.card[lang="hi"] .action {
+  padding-top: 3px;
+  font-size: 17px;
+}
+
+.card:hover .action {
+  background: var(--maya-color-navy-900);
+}
+
+@media (max-width: 480px) {
+  .cards {
+    gap: 12px;
+  }
+
+  .card {
+    padding: 14px;
+    border-radius: 22px;
+  }
+
+  .medallion {
+    width: 84px;
+    height: 84px;
+  }
+
+  .name {
+    margin: 12px 0;
+    font-size: 23px;
+  }
+
+  .action {
+    height: 48px;
+    padding: 0 4px;
+    font-size: 14px;
+  }
+
+  .card[lang="hi"] .action {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 350px) {
+  .cards {
+    gap: 8px;
+  }
+
+  .card {
+    padding: 12px 8px;
+  }
+
+  .action {
+    padding: 0;
+    font-size: 13.5px;
+  }
+}
+
+/* Phones held sideways: the picture stands beside the name. */
+@media (max-height: 420px) {
+  .card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px 14px;
+    align-items: center;
+    padding: 14px;
+  }
+
+  .medallion {
+    width: 60px;
+    height: 60px;
+  }
+
+  .name {
+    margin: 0;
+  }
+
+  .action {
+    grid-column: 1 / -1;
+    height: 44px;
+  }
+}

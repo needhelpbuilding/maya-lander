@@ -8,6 +8,7 @@ import SitePage from "@/components/site/SitePage";
 import styles from "@/components/site/site.module.css";
 import { DOCTORS, HOSPITAL_INFO } from "@/data/hospitalData";
 import { breadcrumbNode, clip, graph, hospitalNode, listNode, pageMetadata } from "@/lib/seo";
+import T from "@/i18n/T";
 
 export const metadata: Metadata = pageMetadata({
   title: `Doctors in Lakhimpur Kheri | ${HOSPITAL_INFO.shortName}, Meerpur`,
@@ -36,10 +37,9 @@ export default function DoctorsPage() {
         <div className={shared.container}>
           <Breadcrumbs trail={TRAIL} />
           <div style={{ marginTop: 44 }}>
-            <h1 className={styles.title}>Our doctors</h1>
+            <h1 className={styles.title}><T>Our doctors</T></h1>
             <p className={styles.lead}>
-              Some doctors sit every day, others visit on certain Sundays. Check the days below before you plan your
-              visit.
+              <T>Some doctors sit every day, others visit on certain Sundays. Check the days below before you plan your visit.</T>
             </p>
           </div>
         </div>

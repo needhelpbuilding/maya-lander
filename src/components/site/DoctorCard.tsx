@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Doctor } from "@/data/hospitalData";
 import styles from "./site.module.css";
+import T from "@/i18n/T";
 
 export default function DoctorCard({ doctor, level = 3 }: { doctor: Doctor; level?: 2 | 3 }) {
   const Name = `h${level}` as const;
@@ -16,12 +17,12 @@ export default function DoctorCard({ doctor, level = 3 }: { doctor: Doctor; leve
         sizes="(max-width: 640px) 120px, 220px"
       />
       <div className={styles.doctorText}>
-        <p className={styles.label}>{doctor.department}</p>
+        <p className={styles.label}><T>{doctor.department}</T></p>
         <Name className={styles.doctorName}>
-          <Link href={`/doctors/${doctor.slug}`}>{doctor.name}</Link>
+          <Link href={`/doctors/${doctor.slug}`}><T>{doctor.name}</T></Link>
         </Name>
         <p className={styles.doctorDegrees}>{doctor.shortDegrees || doctor.degrees}</p>
-        <p className={styles.doctorTiming}>{doctor.opdTimings}</p>
+        <p className={styles.doctorTiming}><T>{doctor.opdTimings}</T></p>
       </div>
     </article>
   );
