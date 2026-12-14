@@ -1,9 +1,7 @@
 /**
- * Maya Wellness, the health blog at /blog. It is a separate app (maya-blog);
- * next.config.ts forwards /blog to it when BLOG_ORIGIN is set, and every link
- * below stays hidden until then. Slugs match that app's content/ files.
+ * Articles of Maya Wellness, the health blog. It is a separate app (maya-blog)
+ * at BLOG_ORIGIN (src/config/site.ts). Slugs match that app's content/ files.
  */
-export const BLOG_ENABLED = process.env.BLOG_ENABLED === "1";
 
 export interface BlogArticle {
   slug: string;
@@ -35,8 +33,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   { slug: "stroke-signs-act-fast", title: "Stroke signs: act FAST", department: "neurosurgery" },
 ];
 
-export const articlesFor = (department: string) =>
-  BLOG_ENABLED ? BLOG_ARTICLES.filter((a) => a.department === department) : [];
+export const articlesFor = (department: string) => BLOG_ARTICLES.filter((a) => a.department === department);
 
 /** Shown on the home page. */
 export const HOME_ARTICLES = [

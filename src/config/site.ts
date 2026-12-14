@@ -30,3 +30,6 @@ export const CANONICAL_ORIGIN = resolveOrigin(CANONICAL_DOMAIN);
 export function canonicalUrl(path: string = "/"): string {
   return new URL(path, CANONICAL_ORIGIN).toString();
 }
+
+/** The health blog, a separate app (maya-blog). Link to it with a plain <a>. */
+export const BLOG_ORIGIN = "https://blog.mayahospital.care";
