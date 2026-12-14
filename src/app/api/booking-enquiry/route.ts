@@ -3,6 +3,9 @@
 // enquiries and queues the patient's WhatsApp message.
 // See reception/supabase/migrations/20261212000000_booking_enquiries.sql.
 
+import { BOOKING_DEPARTMENTS } from "@/components/booking/data";
+import { NotConnected, bookingCalendar, hospitalRpc } from "@/lib/hospitalDb";
+
 const GENDERS: Record<string, string> = { female: "Female", male: "Male", other: "Other" };
 const MAX_BODY = 8_000;
 
@@ -40,45 +43,43 @@ export async function POST(request: Request) {
     return fail("invalid", 400);
   }
 
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_ANON_KEY;
-  if (!url || !key) {
-    console.error("booking-enquiry: SUPABASE_URL and SUPABASE_ANON_KEY are not set");
-    return fail("unavailable", 503);
-  }
+  const asked = text(b.department, 60);
+  const department = asked !== "not-sure" && BOOKING_DEPARTMENTS.some((d) => d.key === asked) ? asked : null;
+  // Someone else may have got this time while the patient filled in the form.
+  // If the calendar cannot be read the enquiry still goes through: reception
+  // confirms the nearest free time.
+  const days = await bookingCalendar(department, date, date, 4_000);
+  if (days?.some((d) => d.date === date && d.full.includes(time))) return fail("slot_taken", 409);
 
-  const department = text(b.department, 60);
   try {
-    const res = await fetch(`${url}/rest/v1/rpc/submit_booking_enquiry`, {
-      method: "POST",
-      headers: { apikey: key, "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(10_000),
-      body: JSON.stringify({
-        p_name: name,
-        p_phone: phone,
-        p_age: age,
-        p_preferred_date: date,
-        p_preferred_time: time,
-        p_consent: true,
-        p_department: department && department !== "not-sure" ? department : null,
-        p_gender: GENDERS[text(b.gender, 10)] ?? null,
-        p_email: text(b.email, 254) || null,
-        p_booked_for: b.bookedFor === "other" ? "other" : "self",
-        p_concern: text(b.concern, 600) || null,
-        p_duration: text(b.duration, 40) || null,
-        p_severity: text(b.severity, 40) || null,
-        p_language: b.language === "hi" ? "hi" : "en",
-      }),
+    const { ok, status, body } = await hospitalRpc("submit_booking_enquiry", {
+      p_name: name,
+      p_phone: phone,
+      p_age: age,
+      p_preferred_date: date,
+      p_preferred_time: time,
+      p_consent: true,
+      p_department: department,
+      p_gender: GENDERS[text(b.gender, 10)] ?? null,
+      p_email: text(b.email, 254) || null,
+      p_booked_for: b.bookedFor === "other" ? "other" : "self",
+      p_concern: text(b.concern, 600) || null,
+      p_duration: text(b.duration, 40) || null,
+      p_severity: text(b.severity, 40) || null,
+      p_language: b.language === "hi" ? "hi" : "en",
     });
-    const body = await res.json();
-    if (res.ok && typeof body === "string") {
+    if (ok && typeof body === "string") {
       return Response.json({ reference: body, whatsapp: process.env.WHATSAPP_CONNECTED === "true" });
     }
     if (body?.message === "rate_limited") return fail("rate_limited", 429);
     // Codes only: never log what the patient wrote.
-    console.error("booking-enquiry: database refused", res.status, body?.code);
+    console.error("booking-enquiry: database refused", status, body?.code);
     return fail("failed", 502);
   } catch (e) {
+    if (e instanceof NotConnected) {
+      console.error(`booking-enquiry: ${e.message}`);
+      return fail("unavailable", 503);
+    }
     console.error("booking-enquiry: database unreachable", e instanceof Error ? e.name : "");
     return fail("failed", 502);
   }

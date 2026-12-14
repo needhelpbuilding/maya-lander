@@ -1,4 +1,4 @@
-import type { DepartmentKey, Duration, Gender, Lang, Severity } from "./data";
+import type { DepartmentKey, Duration, Gender, Lang, PartOfDay, Severity } from "./data";
 
 /**
  * Booking-flow copy. English follows the Figma screens, reworded for
@@ -16,7 +16,7 @@ const en = {
     "ENQUIRY SENT",
   ],
   exitLabel: "Exit booking",
-  back: "Back",
+  back: "Move back",
   progress: (n: number, total: number) => `Step ${n} of ${total}`,
   footerNote: "Maya Hospital · Your information stays part of your care journey.",
   footerPreview: "No online payment · Pay at the hospital",
@@ -65,10 +65,22 @@ const en = {
   // 04 — preferred date & time
   timeTitle: "When would you like to come?",
   timeLead: "In person · Maya Hospital · All times are Indian Standard Time (IST).",
-  preferredTimes: "PREFERRED TIME",
+  preferredTimes: "Preferred time",
+  datePrompt: "Choose a day",
   slotPrompt: "Choose a time",
+  calendarLabel: "Choose a day",
+  monthLabel: "Month",
+  previousMonth: "Previous month",
+  nextMonth: "Next month",
+  free: "Free",
+  full: "Full",
+  closed: "Not available",
+  partOfDay: "Part of the day",
+  parts: { morning: "Morning", afternoon: "Afternoon", evening: "Evening" } as Record<PartOfDay, string>,
+  loadingTimes: "Looking for free times…",
+  noFreeDays: "No free day is left in this month. Try the next month.",
   timeNote: "This is your preference. Reception confirms the nearest free slot with you.",
-  errTime: "Choose a time to continue.",
+  errTime: "Choose a day and a time to continue.",
 
   // 05 — patient details
   patientTitle: "Who is this appointment for?",
@@ -112,6 +124,8 @@ const en = {
   sending: "Sending…",
   errSend: "We could not send your enquiry. Please try again, or contact us directly:",
   errRate: "We already have several enquiries from this number. Please contact us directly:",
+  errTaken: "This time was just taken. Please choose another one.",
+  chooseAgain: "Choose another time",
   sendOnWhatsapp: "Send on WhatsApp",
   call: "Call",
   whatsappText: (name: string, dept: string, when: string) =>
@@ -147,7 +161,7 @@ const hi: BookingCopy = {
     "पूछताछ भेजी गई",
   ],
   exitLabel: "बुकिंग से बाहर निकलें",
-  back: "पीछे",
+  back: "पीछे बढ़ें",
   progress: (n, total) => `चरण ${n} / ${total}`,
   footerNote: "माया हॉस्पिटल · आपकी जानकारी आपकी देखभाल का हिस्सा रहती है।",
   footerPreview: "कोई ऑनलाइन भुगतान नहीं · अस्पताल में भुगतान करें",
@@ -193,9 +207,21 @@ const hi: BookingCopy = {
   timeTitle: "आप कब आना चाहेंगे?",
   timeLead: "अस्पताल में · माया हॉस्पिटल · सभी समय भारतीय मानक समय (IST) में हैं।",
   preferredTimes: "पसंद का समय",
+  datePrompt: "दिन चुनें",
   slotPrompt: "समय चुनें",
+  calendarLabel: "दिन चुनें",
+  monthLabel: "महीना",
+  previousMonth: "पिछला महीना",
+  nextMonth: "अगला महीना",
+  free: "खाली",
+  full: "भरा हुआ",
+  closed: "उपलब्ध नहीं",
+  partOfDay: "दिन का समय",
+  parts: { morning: "सुबह", afternoon: "दोपहर", evening: "शाम" },
+  loadingTimes: "खाली समय देखे जा रहे हैं…",
+  noFreeDays: "इस महीने कोई खाली दिन नहीं बचा। अगला महीना देखें।",
   timeNote: "यह आपकी पसंद है। रिसेप्शन आपसे बात करके सबसे नज़दीकी खाली समय पक्का करेगा।",
-  errTime: "आगे बढ़ने के लिए समय चुनें।",
+  errTime: "आगे बढ़ने के लिए दिन और समय चुनें।",
 
   patientTitle: "यह अपॉइंटमेंट किसके लिए है?",
   patientLead: "आपकी जानकारी से केयर टीम तैयारी कर पाती है और अपॉइंटमेंट से जुड़ी सूचना भेज पाती है।",
@@ -237,6 +263,8 @@ const hi: BookingCopy = {
   sending: "भेजा जा रहा है…",
   errSend: "आपकी पूछताछ नहीं भेजी जा सकी। दोबारा कोशिश करें या सीधे संपर्क करें:",
   errRate: "इस नंबर से हमें पहले ही कई पूछताछ मिल चुकी हैं। कृपया सीधे संपर्क करें:",
+  errTaken: "यह समय अभी भर गया है। कृपया दूसरा समय चुनें।",
+  chooseAgain: "दूसरा समय चुनें",
   sendOnWhatsapp: "WhatsApp पर भेजें",
   call: "कॉल करें",
   whatsappText: (name, dept, when) =>

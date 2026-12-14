@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test tests/sitemap.test.mts tests/seo.test.mts"
+    "test": "node --test tests/sitemap.test.mts tests/seo.test.mts tests/booking.test.mts"
   },
   "dependencies": {
     "lucide-react": "^1.56.0",

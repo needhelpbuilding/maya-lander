@@ -14,13 +14,14 @@
   inset: 0;
   z-index: 9000;
   overflow-x: hidden;
-  overflow-y: auto;
+  /* Always there, so short and long steps start at the same place. */
+  overflow-y: scroll;
   overscroll-behavior: contain;
   background: var(--maya-color-white);
   color: var(--maya-color-navy-900);
   font-family: var(--f-sans);
   -webkit-font-smoothing: antialiased;
-  animation: overlayIn 360ms var(--maya-ease-out) both;
+  animation: overlayIn 600ms var(--maya-ease-out) both;
 }
 
 .overlay[lang="hi"] {
@@ -29,7 +30,7 @@
 }
 
 .overlay[data-state="closing"] {
-  animation: overlayOut 260ms ease-in both;
+  animation: overlayOut 420ms var(--maya-ease-spring-snappy) both;
   pointer-events: none;
 }
 
@@ -58,17 +59,19 @@
 
 .barInner {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 0 var(--pad);
   max-width: var(--maya-frame-max);
   height: 124px;
   margin: 0 auto;
 }
 
 .brand {
-  position: absolute;
-  top: 34px;
-  left: var(--pad);
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 13px;
 }
 
@@ -83,7 +86,6 @@
 .wordmark {
   display: flex;
   flex-direction: column;
-  padding-top: 1px;
   color: var(--maya-color-navy-900);
   font-family: var(--maya-font-brand);
   font-weight: var(--maya-weight-regular);
@@ -102,35 +104,15 @@
   white-space: nowrap;
 }
 
-.crumb {
-  position: absolute;
-  top: 50px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: var(--maya-color-navy-800);
-  font-family: var(--f-sans);
-  font-size: 13px;
-  font-weight: var(--maya-weight-medium);
-  line-height: 1.45;
-  white-space: nowrap;
-}
-
-.crumbLabel {
-  display: inline-block;
-  animation: crumbIn var(--maya-duration-spring-snappy) var(--maya-ease-spring-snappy) both;
-}
-
 .exit {
-  position: absolute;
-  top: 35px;
-  /* The 24px cross sits on the page margin inside its 44px touch area. */
-  right: calc(clamp(var(--pad), 8vw, 115px) - 10px);
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 44px;
   height: 44px;
-  margin: 0;
+  /* The cross itself ends on the page margin, inside its 44px touch area. */
+  margin: 0 -9px 0 0;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -183,8 +165,8 @@
   min-height: 700px;
   --reveal-from: var(--maya-reveal-distance);
   transition:
-    opacity 180ms ease,
-    transform 200ms var(--maya-ease-out);
+    opacity 260ms ease,
+    transform 280ms var(--maya-ease-out);
 }
 
 .stage[data-step="1"] {
@@ -206,7 +188,7 @@
 .stage [data-reveal] {
   animation:
     revealMove var(--maya-duration-spring) var(--maya-ease-spring) backwards,
-    revealFade 440ms var(--maya-ease-out) backwards;
+    revealFade 800ms var(--maya-ease-out) backwards;
   animation-delay: calc(var(--i, 0) * var(--maya-reveal-stagger) + 40ms);
 }
 
@@ -338,7 +320,7 @@
   line-height: 1.4;
   animation:
     revealMove var(--maya-duration-spring-snappy) var(--maya-ease-spring-snappy) both,
-    revealFade 240ms ease both;
+    revealFade 420ms ease both;
   --reveal-from: -4px;
 }
 
@@ -615,7 +597,7 @@
 /* ---------- Back / continue ---------- */
 .nav {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   margin-top: auto;
@@ -623,8 +605,9 @@
 }
 
 .back {
+  min-height: 44px;
   margin: 0;
-  padding: 10px 0 0;
+  padding: 0;
   border: 0;
   background: none;
   color: var(--maya-color-slate-600);
@@ -693,60 +676,18 @@
   animation: spin 800ms linear infinite;
 }
 
+/* Hindi letters sit higher in their line than English ones; this centres them. */
+.overlay[lang="hi"] .primary,
+.overlay[lang="hi"] .chip,
+.overlay[lang="hi"] .whomOption {
+  padding-top: 4px;
+}
+
+.overlay[lang="hi"] .whomTick {
+  margin-top: -4px;
+}
+
 /* ---------- 04 · Date & time ---------- */
-.eyebrowTimes {
-  margin-top: 40px !important;
-}
-
-.dates {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 18.15px;
-}
-
-.dateCard {
-  display: flex;
-  flex-direction: column;
-  min-height: 90px;
-  padding: 12px 18px 10px;
-  border-radius: var(--maya-radius-card);
-  background-image: linear-gradient(127.61deg, var(--maya-gradient-surface-strong-stops));
-  font-family: var(--f-sans);
-  font-weight: var(--maya-weight-medium);
-  line-height: 1.45;
-}
-
-.dateDay {
-  color: var(--maya-color-slate-600);
-  font-size: 12px;
-}
-
-.dateNum {
-  margin-top: 6.6px;
-  font-size: 23px;
-  white-space: nowrap;
-}
-
-.times {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 18.15px;
-}
-
-.time {
-  display: flex;
-  align-items: center;
-  height: 54px;
-  padding: 0 20px;
-  border-radius: var(--maya-radius-md);
-  background-image: linear-gradient(122.44deg, var(--maya-gradient-surface-soft-stops));
-  font-family: var(--maya-font-sans);
-  font-size: 17px;
-  font-weight: var(--maya-weight-medium);
-  line-height: 1.45;
-}
 
 .slot {
   display: grid;
@@ -796,8 +737,9 @@
 }
 
 .whomTick {
-  display: inline-block;
-  width: 14px;
+  display: inline-flex;
+  align-items: center;
+  width: 16px;
   opacity: 0;
   transform: translateY(3px);
   transition:
@@ -961,6 +903,7 @@
 
 .consentTick {
   position: relative;
+  flex: none;
   clip-path: inset(0 100% 0 0);
   transition: clip-path var(--maya-duration-spring-snappy) var(--maya-ease-spring-snappy);
 }
@@ -1172,8 +1115,7 @@
 }
 
 .successTick {
-  display: inline-block;
-  animation: tickDraw 900ms var(--maya-ease-spring-snappy) 320ms both;
+  animation: tickDraw 1200ms var(--maya-ease-spring-snappy) 500ms both;
 }
 
 .confirmedTitle {
@@ -1245,7 +1187,7 @@
   flex: none;
   background: var(--maya-color-navy-900);
   color: var(--maya-color-white);
-  animation: revealFade 600ms var(--maya-ease-out) 200ms both;
+  animation: revealFade 900ms var(--maya-ease-out) 200ms both;
 }
 
 .footerInner {
@@ -1282,13 +1224,6 @@
   from {
     opacity: 0;
     transform: translate3d(0, -14px, 0);
-  }
-}
-
-@keyframes crumbIn {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 5px, 0);
   }
 }
 
@@ -1360,18 +1295,6 @@
     height: 92px;
   }
 
-  .brand {
-    top: 20px;
-  }
-
-  .crumb {
-    display: none;
-  }
-
-  .exit {
-    top: 24px;
-  }
-
   .track {
     top: 92px;
   }
@@ -1422,7 +1345,6 @@
   }
 
   .brand {
-    top: 16px;
     gap: 10px;
   }
 
@@ -1439,10 +1361,6 @@
     margin-top: 0;
     font-size: 8px;
     line-height: 12px;
-  }
-
-  .exit {
-    top: 16px;
   }
 
   .track {
@@ -1475,25 +1393,27 @@
     font-size: 16px;
   }
 
-  .langGrid,
-  .deptGrid,
-  .chips,
   .pair {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .langGrid {
-    gap: 14px;
+    gap: 12px;
   }
 
   .langCard {
-    min-height: 104px;
-    padding: 14px 22px;
+    min-height: 116px;
+    padding: 14px 16px;
     border-radius: 24px;
   }
 
   .langName {
     font-size: 23px;
+  }
+
+  .langGo {
+    font-size: 14px;
+    white-space: normal;
   }
 
   .deptGrid {
@@ -1502,14 +1422,28 @@
   }
 
   .dept {
-    gap: 14px;
-    min-height: 84px;
-    padding: 14px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 0;
+    padding: 14px;
   }
 
   .deptIcon {
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .deptText {
+    gap: 4px;
+  }
+
+  .deptName {
+    font-size: 16px;
+  }
+
+  .deptHelp {
+    font-size: 13px;
   }
 
   .urgent {
@@ -1519,7 +1453,16 @@
   }
 
   .chips {
-    gap: 10px;
+    gap: 8px;
+  }
+
+  .chip {
+    justify-content: center;
+    min-height: 56px;
+    padding: 0 8px;
+    font-size: 14px;
+    line-height: 1.3;
+    text-align: center;
   }
 
   .concern {
@@ -1532,25 +1475,6 @@
     grid-template-columns: auto auto 1fr;
     gap: 6px 16px;
     align-items: baseline;
-  }
-
-  .dates {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .dateCard {
-    min-height: 82px;
-    border-radius: 24px;
-  }
-
-  .dateNum {
-    font-size: 21px;
-  }
-
-  .times {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
   }
 
   .slot {
@@ -1598,7 +1522,7 @@
 
   .back {
     align-self: center;
-    padding: 6px 12px;
+    padding: 0 12px;
   }
 
   .primary,
@@ -1620,7 +1544,6 @@
   .overlay,
   .bar,
   .footer,
-  .crumbLabel,
   .stage [data-reveal],
   .error,
   .successTick {

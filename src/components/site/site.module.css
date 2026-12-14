@@ -26,9 +26,15 @@
   line-height: 24px;
 }
 
-.crumbs li + li::before {
-  content: "/";
-  margin: 0 10px;
+.crumbs li {
+  display: flex;
+  align-items: center;
+}
+
+.crumbs svg {
+  flex: none;
+  margin: 0 6px;
+  opacity: 0.6;
 }
 
 .crumbs a {
@@ -567,8 +573,14 @@
     gap: 28px;
   }
 
-  .doctors {
+  /* Still two across: the photo moves above the text. */
+  .doctor {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .doctorPhoto {
+    height: 280px;
   }
 
   .portraitGrid {
@@ -676,25 +688,26 @@
     justify-self: start;
   }
 
-  .doctor {
-    grid-template-columns: 116px minmax(0, 1fr);
+  .doctors {
+    gap: 12px;
   }
 
   .doctorPhoto {
-    min-height: 190px;
+    height: 170px;
+    min-height: 0;
   }
 
   .doctorText {
-    padding: 18px 16px;
+    padding: 14px 12px 16px;
   }
 
   .doctorName {
-    font-size: 18px;
+    font-size: 16px;
   }
 
   .doctorDegrees,
   .doctorTiming {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .articles {

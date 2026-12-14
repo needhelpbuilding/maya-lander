@@ -1,11 +1,12 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
+import { X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import styles from "./BookingFlow.module.css";
 import { BOOKING_COPY } from "./copy";
-import { STEP, STEP_COUNT, timesFor, upcomingDates, type DepartmentKey } from "./data";
+import { STEP, STEP_COUNT, type DepartmentKey } from "./data";
 import {
   StepDateTime,
   StepDepartment,
@@ -18,24 +19,10 @@ import {
   type StepProps,
 } from "./steps";
 
-const LEAVE_MS = 200;
-const CLOSE_MS = 280;
-
-/** Offer the department's next four days; keep a chosen day or time still on offer. */
-function withFreshDates(s: BookingState): BookingState {
-  const dates = upcomingDates(s.department);
-  return {
-    ...s,
-    dates,
-    date: s.date && dates.includes(s.date) ? s.date : dates[0],
-    time: s.time && timesFor(s.department).includes(s.time) ? s.time : null,
-  };
-}
+const LEAVE_MS = 280; // .stage transition
+const CLOSE_MS = 440; // overlayOut
 
 function initialState(department: DepartmentKey | null): BookingState {
-  // Dates are filled in when the patient reaches the time step (an event handler), so
-  // nothing reads the clock during prerender.
-  const dates: string[] = [];
   return {
     lang: "en",
     langChosen: false,
@@ -43,7 +30,6 @@ function initialState(department: DepartmentKey | null): BookingState {
     concern: "",
     duration: null,
     severity: null,
-    dates,
     date: null,
     time: null,
     forWhom: "self",
@@ -81,7 +67,7 @@ export default function BookingFlow({
   department?: DepartmentKey | null;
 }) {
   const [state, setState] = useState<BookingState>(() => initialState(department));
-  const [step, setStep] = useState(1); // target step: progress bar + crumb
+  const [step, setStep] = useState(1); // target step: progress bar
   const [view, setView] = useState(1); // step currently on screen
   const [leaving, setLeaving] = useState(false);
   const [dir, setDir] = useState<"fwd" | "back">("fwd");
@@ -113,7 +99,6 @@ export default function BookingFlow({
       const current = stepRef.current;
       if (next === current) return;
       stepRef.current = next;
-      if (next === STEP.time) setState(withFreshDates);
       setDir(next > current ? "fwd" : "back");
       setStep(next);
       setLeaving(true);
@@ -191,7 +176,6 @@ export default function BookingFlow({
 
   if (!open || typeof document === "undefined") return null;
 
-  const crumb = t.crumbs[step - 1];
   const stepProps: StepProps = { s: state, set, t, go, crumb: t.crumbs[view - 1] };
 
   return createPortal(
@@ -217,16 +201,8 @@ export default function BookingFlow({
               </p>
             </div>
 
-            <p className={styles.crumb}>
-              <span key={crumb} className={styles.crumbLabel}>
-                {crumb}
-              </span>
-            </p>
-
             <button type="button" className={`${styles.exit} square-keep`} onClick={requestClose} aria-label={t.exitLabel}>
-              <svg viewBox="0 0 24 24" width={24} height={24} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
-                <path d="M6 6l12 12M18 6L6 18" />
-              </svg>
+              <X size={26} aria-hidden="true" />
             </button>
           </div>
 

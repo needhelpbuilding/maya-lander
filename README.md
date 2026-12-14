@@ -47,6 +47,12 @@ Module per section; copy and asset paths in `content.ts`, images in
 - Booking is one enquiry form for the whole site (`src/components/booking/`). Open it with
   `useBooking()`, `<BookButton>` or any link ending in `#book`. It sends an enquiry;
   reception confirms the doctor and time. No online payment.
+- The booking calendar asks `/api/booking-calendar` for free and full times, from
+  `booking_calendar` in the hospital database. If that fails it offers the visiting hours in
+  `src/components/booking/data.ts` (keep them the same as `doctor_schedules`).
+- `PageViews` counts opened pages through `/api/page-view` for the founder's Analytics page;
+  the blog sends its pages there too. No cookie, no IP address, nothing about the person.
+  Only the live site is counted, and robots are left out.
 - The health blog is a separate app (`maya-blog`) at https://blog.mayahospital.care, set as
   `BLOG_ORIGIN` in `src/config/site.ts`. `/blog` links redirect there. When an article is
   added or renamed there, update `src/data/blog.ts`. Link to it with a plain `<a>`.

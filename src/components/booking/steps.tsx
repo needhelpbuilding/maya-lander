@@ -1,10 +1,13 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
+import { sendPageEvent } from "@/lib/pageEvents";
+import { Check } from "lucide-react";
 import { useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { HOSPITAL_INFO } from "@/data/hospitalData";
 import Select from "@/components/ui/Select";
 import styles from "./BookingFlow.module.css";
+import Calendar from "./Calendar";
 import type { BookingCopy } from "./copy";
 import {
   BOOKING_DEPARTMENTS,
@@ -18,8 +21,6 @@ import {
   isValidEmail,
   isValidMobile,
   maskMobile,
-  monthLabel,
-  timesFor,
   type DepartmentKey,
   type Duration,
   type Gender,
@@ -34,7 +35,6 @@ export interface BookingState {
   concern: string;
   duration: Duration | null;
   severity: Severity | null;
-  dates: string[];
   date: string | null;
   time: string | null;
   forWhom: "self" | "other";
@@ -403,72 +403,31 @@ export function StepDateTime({ s, set, t, go, crumb }: StepProps) {
         {t.timeLead}
       </p>
 
-      <p id="booking-month" className={styles.eyebrow} {...rv(2)}>
-        {monthLabel(s.dates, s.lang)}
-      </p>
-      <div className={styles.dates} role="radiogroup" aria-labelledby="booking-month">
-        {s.dates.map((iso, i) => {
-          const p = dateParts(iso, s.lang);
-          return (
-            <label key={iso} className={`${styles.choice} ${styles.dateCard}`} {...rv(3 + i)}>
-              <input
-                className={styles.srInput}
-                type="radio"
-                name="booking-date"
-                value={iso}
-                checked={s.date === iso}
-                aria-label={p.full}
-                onChange={() => set({ date: iso })}
-              />
-              <span className={styles.dateDay} aria-hidden="true">
-                {p.weekdayUpper}
-              </span>
-              <span className={styles.dateNum} aria-hidden="true">
-                {p.dayMonth}
-              </span>
-            </label>
-          );
-        })}
-      </div>
-
-      <p id="booking-times" className={`${styles.eyebrow} ${styles.eyebrowTimes}`} {...rv(7)}>
-        {t.preferredTimes}
-      </p>
-      <div
-        className={styles.times}
-        role="radiogroup"
-        aria-labelledby="booking-times"
-        aria-describedby={timeMissing ? "booking-time-error" : undefined}
-      >
-        {timesFor(s.department).map((slot, i) => (
-          <label key={slot} className={`${styles.choice} ${styles.time}`} {...rv(8 + i)}>
-            <input
-              className={styles.srInput}
-              type="radio"
-              name="booking-time"
-              value={slot}
-              checked={s.time === slot}
-              aria-invalid={timeMissing && i === 0 ? true : undefined}
-              onChange={() => set({ time: slot })}
-            />
-            {formatTime(slot)}
-          </label>
-        ))}
+      <div className={styles.raise} {...rv(2)}>
+        <Calendar
+          department={s.department ?? "not-sure"}
+          date={s.date}
+          time={s.time}
+          lang={s.lang}
+          t={t}
+          errorId={timeMissing ? "booking-time-error" : undefined}
+          onChange={set}
+        />
       </div>
       <FieldError id="booking-time-error" show={timeMissing}>
         {t.errTime}
       </FieldError>
 
-      <div className={styles.slot} aria-live="polite" {...rv(14)}>
-        <span>{chosen?.full}</span>
+      <div className={styles.slot} {...rv(4)}>
+        <span>{chosen?.full ?? t.datePrompt}</span>
         <span className={s.time ? undefined : styles.slotPrompt}>{s.time ? formatTime(s.time) : t.slotPrompt}</span>
       </div>
-      <p className={styles.noteSm} {...rv(15)}>
+      <p className={styles.noteSm} {...rv(5)}>
         {t.timeNote}
       </p>
 
-      <Nav t={t} onBack={() => go(STEP.symptoms)} i={16}>
-        <PrimaryButton width={232} onClick={next} i={17}>
+      <Nav t={t} onBack={() => go(STEP.symptoms)} i={6}>
+        <PrimaryButton width={232} onClick={next} i={7}>
           {t.continue}
         </PrimaryButton>
       </Nav>
@@ -521,7 +480,7 @@ export function StepPatient({ s, set, t, go, crumb }: StepProps) {
             />
             {v === "self" ? t.myself : t.someoneElse}
             <span className={styles.whomTick} aria-hidden="true">
-              ✓
+              <Check size={16} strokeWidth={2.5} />
             </span>
           </label>
         ))}
@@ -654,7 +613,7 @@ export function StepPatient({ s, set, t, go, crumb }: StepProps) {
           onChange={(e) => set({ consent: e.target.checked })}
         />
         <span className={styles.consentBox} aria-hidden="true">
-          <span className={styles.consentTick}>✓</span>
+          <Check size={18} strokeWidth={2.5} className={styles.consentTick} />
         </span>
         <span>{t.consent}</span>
       </label>
@@ -698,7 +657,7 @@ function whatsappLink(s: BookingState, t: BookingCopy) {
   return `https://wa.me/${HOSPITAL_INFO.whatsappPhone.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 }
 
-type SendError = "failed" | "rate_limited";
+type SendError = "failed" | "rate_limited" | "slot_taken";
 
 export function StepReview({ s, set, t, go, crumb }: StepProps) {
   const [busy, setBusy] = useState(false);
@@ -733,10 +692,11 @@ export function StepReview({ s, set, t, go, crumb }: StepProps) {
       const body = (await res.json().catch(() => ({}))) as { reference?: string; whatsapp?: boolean; error?: string };
       if (res.ok && body.reference) {
         set({ reference: body.reference, whatsapp: body.whatsapp === true });
+        sendPageEvent("enquiry_sent");
         go(STEP.sent);
         return;
       }
-      setError(body.error === "rate_limited" ? "rate_limited" : "failed");
+      setError(body.error === "rate_limited" || body.error === "slot_taken" ? body.error : "failed");
     } catch {
       setError("failed");
     }
@@ -793,7 +753,17 @@ export function StepReview({ s, set, t, go, crumb }: StepProps) {
         </div>
       </div>
 
-      {error && (
+      {error === "slot_taken" && (
+        <div className={styles.sendError} role="alert">
+          <p>{t.errTaken}</p>
+          <p className={styles.sendErrorLinks}>
+            <button type="button" className={`${styles.textLink} square-keep`} onClick={() => go(STEP.time)}>
+              {t.chooseAgain}
+            </button>
+          </p>
+        </div>
+      )}
+      {error && error !== "slot_taken" && (
         <div className={styles.sendError} role="alert">
           <p>{error === "rate_limited" ? t.errRate : t.errSend}</p>
           <p className={styles.sendErrorLinks}>
@@ -834,7 +804,7 @@ export function StepSent({ s, t, crumb, onFinish }: StepProps & { onFinish: () =
       <div className={styles.titleRow} {...rv(0)}>
         <StepIndex n={STEP.sent} crumb={crumb} />
         <div className={styles.success} aria-hidden="true">
-          <span className={styles.successTick}>✓</span>
+          <Check size={34} className={styles.successTick} />
         </div>
       </div>
       <h2 className={`${styles.title} ${styles.confirmedTitle}`} data-step-heading="" tabIndex={-1} {...rv(1)}>
