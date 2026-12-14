@@ -12,12 +12,13 @@ import {
 
 export const SITE_NAME = HOSPITAL_INFO.name;
 
-// Used when a page has no image of its own (home, listings, booking).
+// Used when a page has no image of its own (home, listings, booking): the favicon
+// on a wider navy ground. WhatsApp shows its middle square, which is the favicon.
 const DEFAULT_OG_IMAGE = {
-  url: "/og-hospital.jpg",
+  url: "/og-logo.png",
   width: 1200,
   height: 630,
-  alt: "Reception lobby at Maya Hospital, Meerpur",
+  alt: "Maya Hospital logo",
 };
 
 /** Shortens text to at most `max` characters, cutting at a word boundary. */
@@ -215,7 +216,8 @@ export function listNode(path: string, items: [name: string, path: string][]): N
 // Copy for pages whose own files are client components (no metadata export).
 // ---------------------------------------------------------------------------
 
-export const HOME_TITLE = `${SITE_NAME}, Meerpur, Lakhimpur Kheri`;
+// Google shows about the first 60 characters, link previews show more.
+export const HOME_TITLE = `${HOSPITAL_INFO.shortName}: Best Hospital in Lakhimpur, 24x7 Emergency, Free Ambulance Available`;
 const DEPARTMENT_NAMES = DEPARTMENTS.map((d) => d.name.replace(/ Department$/, ""));
 const DEPARTMENT_LIST = `${DEPARTMENT_NAMES.slice(0, -1).join(", ")} and ${DEPARTMENT_NAMES.at(-1)}`;
 
