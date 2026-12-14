@@ -15,7 +15,8 @@ export async function hospitalRpc(fn: string, args: Record<string, unknown>, tim
     signal: AbortSignal.timeout(timeoutMs),
     body: JSON.stringify(args),
   });
-  return { ok: res.ok, status: res.status, body: await res.json() };
+  // 204: a function that returns nothing, such as record_page_event.
+  return { ok: res.ok, status: res.status, body: res.status === 204 ? null : await res.json() };
 }
 
 /** One day a department sees patients. `full` times are booked or the doctor is away. */
