@@ -19,6 +19,7 @@ export default function AppointmentCta({ onBook }: { onBook: () => void }) {
             </h2>
             <p className={styles.lead}><T>Begin with a conversation. We’re here to help you move forward.</T></p>
           </div>
+          <img className={styles.bandArt} src={ASSETS.careBandArt} alt="" width={240} height={180} loading="lazy" />
           <div className={styles.bandAction}>
             <button
               type="button"

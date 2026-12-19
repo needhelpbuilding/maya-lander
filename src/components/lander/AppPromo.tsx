@@ -1,10 +1,13 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { Check } from "lucide-react";
+import { CalendarCheck, FolderHeart, Pill, Video, type LucideIcon } from "lucide-react";
 import shared from "./shared.module.css";
 import styles from "./AppPromo.module.css";
 import { APP_FEATURES, ASSETS } from "./content";
 import T, { useT } from "@/i18n/T";
+
+/** A drawing for each app feature, in the order of APP_FEATURES. */
+const FEATURE_ICONS: LucideIcon[] = [Pill, CalendarCheck, FolderHeart, Video];
 
 export default function AppPromo() {
   const t = useT();
@@ -19,14 +22,17 @@ export default function AppPromo() {
             <p className={styles.soon}><T>Coming Soon on the Google PlayStore!</T></p>
 
             <ul className={styles.features}>
-              {APP_FEATURES.map((f) => (
-                <li key={f}>
-                  <span className={styles.tick} aria-hidden="true">
-                    <Check size={16} strokeWidth={2.5} />
-                  </span>
-                  <T>{f}</T>
-                </li>
-              ))}
+              {APP_FEATURES.map((f, i) => {
+                const Icon = FEATURE_ICONS[i];
+                return (
+                  <li key={f}>
+                    <span className={styles.tick} aria-hidden="true">
+                      <Icon size={20} strokeWidth={1.8} />
+                    </span>
+                    <T>{f}</T>
+                  </li>
+                );
+              })}
             </ul>
 
             <div className={styles.badges}>

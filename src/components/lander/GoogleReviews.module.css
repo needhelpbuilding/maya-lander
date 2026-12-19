@@ -7,11 +7,12 @@
   background: var(--maya-gradient-wash);
 }
 
+/* The review panel runs the full width on top and the reviews fill the rows
+   under it, so together they make one clean block with no gap at the side. */
 .grid {
-  display: grid;
-  grid-template-columns: 400px minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   gap: 24px;
-  align-items: start;
   margin-top: 48px;
 }
 
@@ -45,10 +46,20 @@
 
 /* ---------- Review panel ---------- */
 .panel {
-  padding: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 380px) 220px;
+  gap: 32px;
+  align-items: center;
+  padding: 28px 32px;
   border-radius: var(--maya-radius-xl);
   background: var(--maya-gradient-card-cardiology);
   color: var(--maya-color-heading);
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .panelSource {
@@ -107,7 +118,6 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  margin-top: 22px;
   padding: 16px;
   border-radius: var(--maya-radius-lg);
   background: var(--maya-color-white);
@@ -138,7 +148,8 @@
 .panelActions {
   display: flex;
   gap: 10px;
-  margin-top: 18px;
+  max-width: 420px;
+  margin-top: 22px;
 }
 
 .panelButton {
@@ -149,9 +160,10 @@
 }
 
 /* ---------- Reviews ---------- */
+/* Six tracks: three reviews a row, and a short last row shares it evenly. */
 .list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 24px;
   margin: 0;
   padding: 0;
@@ -176,9 +188,20 @@
 .card[data-tone="general-medicine"] { background: var(--maya-gradient-card-general-medicine); }
 .card[data-tone="diagnostics"] { background: var(--maya-gradient-card-diagnostics); }
 
-/* An odd last review takes the full row. */
-.card:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
+@media (min-width: 1101px) {
+  .card {
+    grid-column: span 2;
+  }
+
+  .list[data-count="1"] .card {
+    grid-column: span 6;
+  }
+
+  .list[data-count="2"] .card,
+  .list[data-count="4"] .card,
+  .list[data-count="5"] .card:nth-child(n + 4) {
+    grid-column: span 3;
+  }
 }
 
 .cardHead {
@@ -275,12 +298,11 @@ a.author:hover {
 }
 
 .empty {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  min-height: 100%;
-  padding: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 32px;
+  align-items: center;
+  padding: 32px;
   box-sizing: border-box;
   border-radius: var(--maya-radius-xl);
   background: var(--maya-gradient-card-neurology);
@@ -304,17 +326,30 @@ a.author:hover {
   line-height: 1.5;
 }
 
+.emptyBody {
+  grid-column: 1;
+}
+
 .emptyButton {
-  margin-top: 28px;
+  grid-column: 2;
+  grid-row: 1 / span 2;
 }
 
 @media (max-width: 1100px) {
-  .grid {
-    grid-template-columns: 360px minmax(0, 1fr);
+  .panel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  }
+
+  .art {
+    display: none;
   }
 
   .list {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 
@@ -324,13 +359,28 @@ a.author:hover {
   }
 
   .grid {
-    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     margin-top: 32px;
   }
 
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
   .list {
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
+  }
+
+  .empty {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .emptyButton {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 20px;
   }
 
   .panel,

@@ -11,7 +11,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 360px;
   gap: 24px;
-  align-items: start;
+  align-items: stretch;
   margin-top: 48px;
 }
 
@@ -143,14 +143,69 @@
   background: var(--maya-gradient-card-cardiology);
 }
 
-.medallion {
+/* The card is as tall as the questions; the drawing takes the room left over. */
+.artFrame {
   display: grid;
+  flex: 1;
   place-items: center;
-  width: 88px;
-  height: 88px;
+  min-height: 150px;
+}
+
+.artFrame img {
+  display: block;
+  width: min(100%, 280px);
+  height: auto;
+}
+
+.askFacts {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.askFacts li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--maya-radius-md);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--maya-color-heading);
+  font-family: var(--maya-font-body);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.askFacts li > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.factIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: var(--maya-color-white);
   color: var(--maya-color-navy-800);
+}
+
+.factValue {
+  color: var(--maya-color-navy-800);
+  font-family: var(--maya-font-sans);
+  font-size: 16px;
+  font-weight: var(--maya-weight-medium);
+  text-decoration: none;
+}
+
+.factValue:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .askTitle {
@@ -235,8 +290,12 @@
     padding: 20px 16px;
   }
 
-  .medallion {
-    width: 72px;
-    height: 72px;
+  .artFrame {
+    min-height: 0;
+    padding: 8px 0;
+  }
+
+  .artFrame img {
+    width: min(100%, 220px);
   }
 }

@@ -59,8 +59,8 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   background: var(--maya-color-white);
   color: var(--maya-color-navy-800);

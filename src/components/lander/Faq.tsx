@@ -1,10 +1,11 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 import { Fragment } from "react";
 import Link from "next/link";
-import { PhoneCall } from "lucide-react";
+import { MapPin, Siren } from "lucide-react";
 import shared from "./shared.module.css";
 import styles from "./Faq.module.css";
-import { MAPS_URL, PHONE, tel } from "./content";
+import { ASSETS, MAPS_URL, PHONE, tel } from "./content";
 import { HOME_FAQ } from "@/data/homeFaq";
 import T from "@/i18n/T";
 
@@ -59,13 +60,31 @@ export default function Faq() {
           </div>
 
           <aside className={styles.askCard} aria-labelledby="faq-ask">
-            <span className={styles.medallion} aria-hidden="true">
-              <PhoneCall size={34} strokeWidth={1.6} />
+            <span className={styles.artFrame} aria-hidden="true">
+              <img src={ASSETS.helpArt} alt="" width={265} height={199} loading="lazy" />
             </span>
             <p id="faq-ask" className={styles.askTitle}><T>Still have a question?</T></p>
             <p className={styles.askBody}>
               <T>Reception will help you on the phone, in Hindi or English.</T>
             </p>
+            <ul className={styles.askFacts}>
+              <li>
+                <span className={styles.factIcon} aria-hidden="true"><Siren size={20} strokeWidth={1.8} /></span>
+                <span>
+                  <T>Emergency, 24 hours</T>
+                  <a className={styles.factValue} href={tel(PHONE.emergency)}>{PHONE.emergency}</a>
+                </span>
+              </li>
+              <li>
+                <span className={styles.factIcon} aria-hidden="true"><MapPin size={20} strokeWidth={1.8} /></span>
+                <span>
+                  <T>Open 24 hours. The ambulance is free.</T>
+                  <a className={styles.factValue} href={MAPS_URL} target="_blank" rel="noopener noreferrer">
+                    <T>Meerpur, Lakhimpur Kheri, 262701</T>
+                  </a>
+                </span>
+              </li>
+            </ul>
             <div className={styles.askActions}>
               <a className={`${shared.button} ${shared.navy} ${styles.askButton}`} href={tel(PHONE.booking)}>
                 <T phone={PHONE.booking}>{"Call {phone}"}</T>

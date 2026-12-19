@@ -101,26 +101,47 @@ export default function GoogleReviews({ google }: { google: GoogleRating | null 
 
         <div className={styles.grid}>
           <aside className={styles.panel} aria-label={t("Review Maya Hospital on Google")}>
-            <p className={styles.panelSource}>
-              <span className={styles.gMark} aria-hidden="true">G</span>
-              <T>Google reviews</T>
-            </p>
-
-            {google ? (
-              <div className={styles.score}>
-                <p className={styles.scoreNumber}>{google.rating.toFixed(1)}</p>
-                <div>
-                  <Stars value={google.rating} size={20} />
-                  <p className={styles.scoreCount}>
-                    <T n={String(google.count)}>{"Based on {n} reviews"}</T>
-                  </p>
-                </div>
-              </div>
-            ) : (
-              <p className={styles.panelLead}>
-                <T>Been to Maya Hospital? Tell other families how it went.</T>
+            <div className={styles.summary}>
+              <p className={styles.panelSource}>
+                <span className={styles.gMark} aria-hidden="true">G</span>
+                <T>Google reviews</T>
               </p>
-            )}
+
+              {google ? (
+                <div className={styles.score}>
+                  <p className={styles.scoreNumber}>{google.rating.toFixed(1)}</p>
+                  <div>
+                    <Stars value={google.rating} size={20} />
+                    <p className={styles.scoreCount}>
+                      <T n={String(google.count)}>{"Based on {n} reviews"}</T>
+                    </p>
+                  </div>
+                </div>
+              ) : (
+                <p className={styles.panelLead}>
+                  <T>Been to Maya Hospital? Tell other families how it went.</T>
+                </p>
+              )}
+
+              <div className={styles.panelActions}>
+                <a
+                  className={`${shared.button} ${shared.navy} ${styles.panelButton}`}
+                  href={GOOGLE_WRITE_REVIEW_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <T>Write a review</T>
+                </a>
+                <a
+                  className={`${shared.button} ${shared.white} ${styles.panelButton}`}
+                  href={GOOGLE_REVIEWS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <T>Read all reviews</T>
+                </a>
+              </div>
+            </div>
 
             <div className={styles.qrCard}>
               <img
@@ -139,29 +160,12 @@ export default function GoogleReviews({ google }: { google: GoogleRating | null 
               </div>
             </div>
 
-            <div className={styles.panelActions}>
-              <a
-                className={`${shared.button} ${shared.navy} ${styles.panelButton}`}
-                href={GOOGLE_WRITE_REVIEW_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <T>Write a review</T>
-              </a>
-              <a
-                className={`${shared.button} ${shared.white} ${styles.panelButton}`}
-                href={GOOGLE_REVIEWS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <T>Read all reviews</T>
-              </a>
-            </div>
+            <img className={styles.art} src={ASSETS.reviewsArt} alt="" width={265} height={199} loading="lazy" />
           </aside>
 
           {reviews.length > 0 ? (
             <div>
-              <ul className={styles.list}>
+              <ul className={styles.list} data-count={reviews.length}>
                 {reviews.map((r, i) => (
                   <ReviewCard key={`${r.author}-${r.published ?? r.when}`} review={r} tone={TONES[i % TONES.length]} />
                 ))}
