@@ -51,7 +51,6 @@ export const ASSETS = {
   /** QR code of GOOGLE_WRITE_REVIEW_URL (made with the qrcode npm package, error level M). */
   reviewQr: `${A}/google-review-qr.svg`,
   /* Illustrations in the department-card style, on a 264.96×198.72 board. */
-  awardArt: `${A}/award-art.svg`,
   reviewsArt: `${A}/reviews-art.svg`,
   helpArt: `${A}/help-art.svg`,
   /** White line drawing for the navy contact band. */
@@ -165,6 +164,8 @@ export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "About Maya Hospital", href: "/about" },
       { label: "Our doctors", href: "/doctors" },
+      { label: "All services", href: "/services" },
+      { label: "Reviews and trust", href: "/review" },
       { label: "Recognition", href: "/about#award" },
       { label: "Wellness blog", href: BLOG_ORIGIN },
       { label: "Careers", href: "/#contact" },

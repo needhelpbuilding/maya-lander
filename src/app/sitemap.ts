@@ -20,6 +20,8 @@ export function sitemapPaths(): string[] {
     ...getAllDoctorSlugs().map((slug) => `/doctors/${slug}`),
     "/consultancy",
     "/patient-guide",
+    "/services",
+    "/review",
   ];
 }
 
