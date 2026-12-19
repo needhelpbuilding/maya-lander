@@ -8,6 +8,7 @@ import BookingProvider from "@/components/booking/BookingProvider";
 import Intro from "@/components/site/Intro";
 import MobileBar from "@/components/site/MobileBar";
 import PageViews from "@/components/site/PageViews";
+import ScrollTop from "@/components/site/ScrollTop";
 import { introScript } from "@/components/site/introScript";
 import { brandFontVariables } from "@/theme/fonts";
 import { CANONICAL_ORIGIN } from "@/config/site";
@@ -42,6 +43,7 @@ export default function RootLayout({
         <BookingProvider>
           {children}
           <MobileBar />
+          <ScrollTop />
         </BookingProvider>
         <PageViews />
       </body>
