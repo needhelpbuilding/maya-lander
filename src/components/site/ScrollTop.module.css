@@ -1,0 +1,48 @@
+/* Floating back-to-top button. Appears and disappears without animation;
+   only the page scroll itself is animated (see ScrollTop.tsx). */
+.button {
+  position: fixed;
+  right: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid var(--maya-color-white);
+  border-radius: var(--maya-radius-pill);
+  background: var(--maya-color-navy-800);
+  color: var(--maya-color-white);
+  box-shadow: 0 12px 28px rgba(18, 49, 78, 0.28);
+  cursor: pointer;
+}
+
+.button[data-shown="false"] {
+  visibility: hidden;
+}
+
+.button:hover {
+  background: var(--maya-color-navy-900);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--maya-color-blue-600);
+  outline-offset: 3px;
+}
+
+/* Phones: sit above the fixed Call / WhatsApp / Book bar (68px tall). */
+@media (max-width: 640px) {
+  .button {
+    right: 16px;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media print {
+  .button {
+    display: none;
+  }
+}

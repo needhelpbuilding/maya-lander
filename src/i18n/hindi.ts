@@ -31,6 +31,7 @@ export const HINDI: Record<string, string> = {
   Language: "भाषा",
   "Got it": "ठीक है",
   "Contact Maya Hospital": "माया हॉस्पिटल से संपर्क करें",
+  "Back to top": "ऊपर जाएँ",
   Call: "कॉल करें",
   Book: "बुक करें",
 
