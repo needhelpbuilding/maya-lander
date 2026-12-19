@@ -238,3 +238,23 @@ export const HOME_DESCRIPTION = clip(
 export const DEPARTMENTS_DESCRIPTION = clip(
   `${DEPARTMENT_LIST} departments at ${HOSPITAL_INFO.shortName}, Meerpur: services, specialist doctors and OPD timings.`,
 );
+
+/** The home page questions as a FAQPage, with the phone numbers written in. */
+export function faqNode(questions: { q: string; a: string }[]): Node {
+  const fill = (text: string) =>
+    text
+      .replace(/\{emergency\}/g, HOSPITAL_INFO.emergencyPhone)
+      .replace(/\{booking\}/g, HOSPITAL_INFO.bookingPhone);
+  return {
+    "@type": "FAQPage",
+    "@id": `${CANONICAL_ORIGIN}/#faq`,
+    url: canonicalUrl("/"),
+    inLanguage: "en-IN",
+    about: { "@id": HOSPITAL_ID },
+    mainEntity: questions.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: fill(a) },
+    })),
+  };
+}

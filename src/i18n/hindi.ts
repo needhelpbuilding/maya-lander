@@ -325,4 +325,51 @@ export const HINDI: Record<string, string> = {
   "Constipation relief: foods and habits": "कब्ज से राहत: खानपान और आदतें",
   "Back pain or slipped disc?": "कमर दर्द या स्लिप डिस्क?",
   "Stroke signs: act FAST": "लकवे (स्ट्रोक) के लक्षण: तुरंत कदम उठाएँ",
+  // ---------- Home: Google reviews ----------
+  "PATIENT REVIEWS": "मरीज़ों की राय",
+  "What our patients say on Google": "गूगल पर हमारे मरीज़ क्या कहते हैं",
+  "Real words from families we have cared for. Your review helps the next family in Lakhimpur Kheri choose with confidence.":
+    "जिन परिवारों का हमने इलाज किया, उनके अपने शब्द। आपकी राय लखीमपुर खीरी के अगले परिवार को भरोसे से चुनने में मदद करती है।",
+  "Review Maya Hospital on Google": "गूगल पर माया हॉस्पिटल को रिव्यू दें",
+  "Google reviews": "गूगल रिव्यू",
+  "Based on {n} reviews": "{n} रिव्यू के आधार पर",
+  "Been to Maya Hospital? Tell other families how it went.": "माया हॉस्पिटल आए थे? दूसरे परिवारों को बताइए कैसा रहा।",
+  "QR code to review Maya Hospital on Google": "गूगल पर माया हॉस्पिटल को रिव्यू देने का QR कोड",
+  "Scan to review us": "स्कैन करके रिव्यू दें",
+  "Point your phone camera at the code. Google opens with the stars ready to tap.":
+    "फ़ोन का कैमरा कोड पर रखें। गूगल खुलेगा, बस स्टार चुनें।",
+  "Write a review": "रिव्यू लिखें",
+  "Read all reviews": "सभी रिव्यू पढ़ें",
+  "{n} out of 5 stars": "5 में से {n} स्टार",
+  "Read on Google": "गूगल पर पढ़ें",
+  "Shown as written on Google, chosen by Google. Updated every day.": "गूगल पर जैसे लिखे गए, वैसे ही। गूगल चुनता है, हर दिन अपडेट।",
+  "Read what patients wrote about us": "पढ़िए मरीज़ों ने हमारे बारे में क्या लिखा",
+  "Every review is on our Google page, in the patients’ own words.": "हर रिव्यू हमारे गूगल पेज पर है, मरीज़ों के अपने शब्दों में।",
+  "Open Google reviews": "गूगल रिव्यू खोलें",
+
+  // ---------- Home: questions ----------
+  FAQ: "आम सवाल",
+  "Questions patients ask us": "मरीज़ हमसे क्या पूछते हैं",
+  "Quick answers about emergency care, the ambulance, treatments and payment at Maya Hospital, Lakhimpur Kheri.":
+    "माया हॉस्पिटल, लखीमपुर खीरी में इमरजेंसी, एम्बुलेंस, इलाज और भुगतान के बारे में छोटे जवाब।",
+  "Still have a question?": "कोई और सवाल है?",
+  "Reception will help you on the phone, in Hindi or English.": "रिसेप्शन फ़ोन पर हिंदी या अंग्रेज़ी में आपकी मदद करेगा।",
+  "Read the patient guide": "मरीज़ गाइड पढ़ें",
+  "Is Maya Hospital open 24 hours in Lakhimpur?": "क्या लखीमपुर में माया हॉस्पिटल 24 घंटे खुला है?",
+  "Yes. Maya Hospital in Meerpur, Lakhimpur Kheri is open 24 hours a day, 7 days a week, with emergency care at any hour. In an emergency, call {emergency} or come straight to the hospital. You do not need an appointment.":
+    "हाँ। मीरपुर, लखीमपुर खीरी का माया हॉस्पिटल हफ़्ते के सातों दिन, 24 घंटे खुला है, और इमरजेंसी इलाज किसी भी समय मिलता है। इमरजेंसी में {emergency} पर कॉल करें या सीधे अस्पताल आएँ। अपॉइंटमेंट की ज़रूरत नहीं।",
+  "Is there a free ambulance?": "क्या फ्री एम्बुलेंस है?",
+  "Which treatments are available at Maya Hospital?": "माया हॉस्पिटल में कौन-कौन से इलाज होते हैं?",
+  "General and keyhole surgery, women’s health and deliveries, urology, brain and spine surgery (neurosurgery), and laser treatment for piles, fissure and fistula. We also treat children, with an NICU for newborns, bones and joints, ear, nose and throat problems, fevers and long-term illness.":
+    "जनरल और दूरबीन सर्जरी, महिला रोग और प्रसव, यूरोलॉजी, दिमाग और रीढ़ की सर्जरी (न्यूरो सर्जरी), और बवासीर, फिशर व भगन्दर का लेज़र इलाज। हम बच्चों का इलाज भी करते हैं, नवजात शिशुओं के लिए NICU के साथ, और हड्डी व जोड़, कान-नाक-गला, बुखार और लंबी बीमारियों का भी।",
+  "Is there an ICU?": "क्या आईसीयू है?",
+  "Where is Maya Hospital in Lakhimpur Kheri?": "लखीमपुर खीरी में माया हॉस्पिटल कहाँ है?",
+  "On Aira Road in Meerpur, near Children’s Academy School, Lakhimpur Kheri 262701. Reception can guide you on the phone.":
+    "मीरपुर में ऐरा रोड पर, चिल्ड्रन्स एकेडमी स्कूल के पास, लखीमपुर खीरी 262701। रिसेप्शन फ़ोन पर रास्ता बता देगा।",
+  "Are tests and medicines available in the hospital?": "क्या जाँच और दवाइयाँ अस्पताल में ही मिलती हैं?",
+  "Yes. The hospital has its own pathology for tests and a pharmacy for medicines, both inside the building.":
+    "हाँ। अस्पताल में ही जाँच के लिए पैथोलॉजी और दवाइयों के लिए फ़ार्मेसी है।",
+  "How can I review Maya Hospital on Google?": "गूगल पर माया हॉस्पिटल को रिव्यू कैसे दें?",
+  "Scan the QR code in the reviews section with your phone camera, or tap “Write a review”. It opens our Google page, where you can give stars and write about your visit.":
+    "रिव्यू वाले हिस्से में दिया QR कोड फ़ोन के कैमरे से स्कैन करें, या “रिव्यू लिखें” दबाएँ। हमारा गूगल पेज खुलेगा, जहाँ आप स्टार दे सकते हैं और अपने अनुभव के बारे में लिख सकते हैं।",
 };

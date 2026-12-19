@@ -16,6 +16,15 @@ export const tel = (phone: string) => `tel:${phone.replace(/\s+/g, "")}`;
 /** The hospital's own place on Google Maps, for links that open the app. */
 export const MAPS_URL = "https://www.google.com/maps?cid=10088865893109787588";
 
+/** The hospital's Google place (same place as MAPS_URL), for reviews. */
+export const GOOGLE_PLACE_ID = "ChIJb1Zbtg81nzkRxOtcoRPaAow";
+
+/** Opens Google's "write a review" box for the hospital. The QR code holds this address. */
+export const GOOGLE_WRITE_REVIEW_URL = `https://search.google.com/local/writereview?placeid=${GOOGLE_PLACE_ID}`;
+
+/** Every Google review of the hospital. */
+export const GOOGLE_REVIEWS_URL = `https://search.google.com/local/reviews?placeid=${GOOGLE_PLACE_ID}`;
+
 /** The same place as a live map (Google Maps > Share > Embed a map). */
 export const MAP_EMBED =
   "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14100.050083903603!2d80.8001152!3d27.9322614!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399f350fb65b566f%3A0x8c02da13a15cebc4!2sMAYA%20Hospital%20and%20Multi-speciality%20Centre!5e0!3m2!1sen!2sin!4v1797229321444!5m2!1sen!2sin";
@@ -39,6 +48,8 @@ export const ASSETS = {
   captionPin: `${A}/caption-pin.svg`,
   locationPin: `${A}/location-pin.svg`,
   emergencyPhone: `${A}/emergency-phone.svg`,
+  /** QR code of GOOGLE_WRITE_REVIEW_URL (made with the qrcode npm package, error level M). */
+  reviewQr: `${A}/google-review-qr.svg`,
 };
 
 /** One positioned SVG layer of a department illustration (px within a 264.96×198.72 artboard). */

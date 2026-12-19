@@ -1,39 +1,17 @@
-"use client";
-
-import { useBooking } from "@/components/booking/BookingProvider";
 import SchemaMarkup from "@/components/SchemaMarkup";
-import LanderHeader from "@/components/lander/LanderHeader";
-import Hero from "@/components/lander/Hero";
-import Departments from "@/components/lander/Departments";
-import Approach from "@/components/lander/Approach";
-import Recognition from "@/components/lander/Recognition";
-import Wellness from "@/components/lander/Wellness";
-import AppPromo from "@/components/lander/AppPromo";
-import AppointmentCta from "@/components/lander/AppointmentCta";
-import LanderFooter from "@/components/lander/LanderFooter";
+import HomeLander from "@/components/lander/HomeLander";
+import { getGoogleRating } from "@/lib/googleReviews";
 
-/** Home page lander — implements Figma "Maya Hospital" node 100:558. */
-export default function Home() {
-  const openBooking = useBooking();
-  const openAppointment = () => openBooking();
+// Built ahead of time, and rebuilt at most once a day so the Google rating and
+// reviews stay current. Must match ONE_DAY in lib/googleReviews.ts.
+export const revalidate = 86400;
 
+export default async function Home() {
+  const google = await getGoogleRating();
   return (
     <>
       <SchemaMarkup />
-
-      <LanderHeader />
-
-      <main>
-        <Hero onBook={openAppointment} />
-        <Departments />
-        <Approach />
-        <Recognition onBook={openAppointment} />
-        <Wellness />
-        <AppPromo />
-        <AppointmentCta onBook={openAppointment} />
-      </main>
-
-      <LanderFooter />
+      <HomeLander google={google} />
     </>
   );
 }
