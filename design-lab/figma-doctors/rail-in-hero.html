@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design lab · Quick-action tabs on the hero</title>
+<!-- Context preview only: a screenshot of the current hero with the tabs where its empty edge tab sits today. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&family=Montserrat+Alternates:wght@400&display=swap">
+<link rel="stylesheet" href="maya-theme.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .stage { position: relative; max-width: 1440px; margin: 0 auto; }
+  .stage > img { width: 100%; height: auto; }
+  .stage .rail { position: absolute; right: 0; top: 30%; }
+  /* hide the hero's old empty edge tab in the screenshot */
+</style>
+</head>
+<body>
+<div class="stage">
+  <img src="assets/context/lander-hero.webp" alt="Current lander hero" width="1440" height="651">
+  <ul class="rail" aria-label="Quick actions">
+    <li><a class="tab" data-tone="whatsapp" href="https://wa.me/919161103325"><img src="assets/icons/whatsapp-chat.svg" alt=""><span class="tabLabel">WhatsApp<small>+91 9161103325</small></span></a></li>
+    <li><a class="tab" data-tone="book" href="#book"><img src="assets/icons/calendar.svg" alt=""><span class="tabLabel">Book<small>OPD appointment</small></span></a></li>
+    <li><a class="tab" data-tone="call" href="tel:+919161103325"><img src="assets/icons/phone.svg" alt=""><span class="tabLabel">Call<small>Reception</small></span></a></li>
+    <li><a class="tab" data-tone="emergency" href="tel:+919839752108"><img src="assets/icons/emergency-siren.svg" alt=""><span class="tabLabel">Emergency<small>24 hours</small></span></a></li>
+  </ul>
+</div>
+</body>
+</html>

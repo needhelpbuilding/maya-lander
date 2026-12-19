@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design lab · Doctors and quick-action tabs (from Figma)</title>
+<!--
+  Standalone design lab. Not linked to the lander: nothing in src/ imports it,
+  and Next.js does not serve this folder. Open this file directly in a browser.
+  Source: Figma file xxpNLb5Mylivb0Nx4Cq4cG, nodes 100:861, 112:2701, 116:2737,
+  116:2718, 116:2740, 116:2736. Doctor names and details are Figma placeholders.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Montserrat+Alternates:wght@400;500&display=swap">
+<link rel="stylesheet" href="maya-theme.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- 1. Team lineup -->
+<section class="team" aria-labelledby="team-title">
+  <div class="inner">
+    <h2 id="team-title" class="sectionTitle">Meet our doctors</h2>
+    <p class="sectionSubtitle">The doctors who look after you at Maya Hospital, Meerpur. Book with the one you need, or call reception and we will guide you.</p>
+    <div class="lineup">
+      <img src="assets/photos/doctor-1.webp" alt="" width="736" height="924">
+      <img src="assets/photos/doctor-2.webp" alt="" width="736" height="924">
+      <img class="lead" src="assets/photos/doctor-4.webp" alt="" width="736" height="806">
+      <img src="assets/photos/doctor-3.webp" alt="" width="736" height="920">
+    </div>
+    <div class="teamActions">
+      <a class="button navy" href="#book">Book an appointment</a>
+      <a class="button whiteOutlined" href="#doctors">See all doctors</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Doctor cards -->
+<section id="doctors" class="doctors" aria-labelledby="doctors-title">
+  <div class="inner">
+    <h2 id="doctors-title" class="sectionTitle">Our specialists</h2>
+    <p class="sectionSubtitle">Each card shows the doctor's department, qualification and OPD days. Names below are placeholders from the Figma file.</p>
+    <ul class="doctorGrid">
+      <li class="doctor">
+        <span class="doctorField" aria-hidden="true"></span>
+        <img class="doctorPhoto" src="assets/photos/doctor-1.webp" alt="" width="736" height="924">
+        <h3 class="doctorName"><span class="placeholder">Doctor name</span></h3>
+        <p class="doctorDept"><span class="placeholder">Department</span></p>
+        <ul class="doctorFacts">
+          <li><span>Qualification:</span> <span class="placeholder">MBBS, MD</span></li>
+          <li><span>Experience:</span> <span class="placeholder">Years, college</span></li>
+        </ul>
+        <div class="doctorActions">
+          <a class="button white" href="#book">Book appointment</a>
+          <a class="button outlineWhite" href="#profile">View profile</a>
+        </div>
+      </li>
+      <li class="doctor">
+        <span class="doctorField" aria-hidden="true"></span>
+        <img class="doctorPhoto" src="assets/photos/doctor-2.webp" alt="" width="736" height="924">
+        <h3 class="doctorName"><span class="placeholder">Doctor name</span></h3>
+        <p class="doctorDept"><span class="placeholder">Department</span></p>
+        <ul class="doctorFacts">
+          <li><span>Qualification:</span> <span class="placeholder">MBBS, MS</span></li>
+          <li><span>Experience:</span> <span class="placeholder">Years, college</span></li>
+        </ul>
+        <div class="doctorActions">
+          <a class="button white" href="#book">Book appointment</a>
+          <a class="button outlineWhite" href="#profile">View profile</a>
+        </div>
+      </li>
+      <li class="doctor">
+        <span class="doctorField" aria-hidden="true"></span>
+        <img class="doctorPhoto" src="assets/photos/doctor-3.webp" alt="" width="736" height="920">
+        <h3 class="doctorName"><span class="placeholder">Doctor name</span></h3>
+        <p class="doctorDept"><span class="placeholder">Department</span></p>
+        <ul class="doctorFacts">
+          <li><span>Qualification:</span> <span class="placeholder">MBBS, DGO</span></li>
+          <li><span>Experience:</span> <span class="placeholder">Years, college</span></li>
+        </ul>
+        <div class="doctorActions">
+          <a class="button white" href="#book">Book appointment</a>
+          <a class="button outlineWhite" href="#profile">View profile</a>
+        </div>
+      </li>
+      <li class="doctor">
+        <span class="doctorField" aria-hidden="true"></span>
+        <img class="doctorPhoto" src="assets/photos/doctor-4.webp" alt="" width="736" height="806">
+        <h3 class="doctorName"><span class="placeholder">Doctor name</span></h3>
+        <p class="doctorDept"><span class="placeholder">Department</span></p>
+        <ul class="doctorFacts">
+          <li><span>Qualification:</span> <span class="placeholder">MBBS, MD</span></li>
+          <li><span>Experience:</span> <span class="placeholder">Years, college</span></li>
+        </ul>
+        <div class="doctorActions">
+          <a class="button white" href="#book">Book appointment</a>
+          <a class="button outlineWhite" href="#profile">View profile</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. Quick-action tabs, fixed to the right edge (desktop only) -->
+<ul class="rail" data-fixed aria-label="Quick actions">
+  <li><a class="tab" data-tone="whatsapp" href="https://wa.me/919161103325" target="_blank" rel="noopener noreferrer"><img src="assets/icons/whatsapp-chat.svg" alt=""><span class="tabLabel">WhatsApp<small>+91 9161103325</small></span></a></li>
+  <li><a class="tab" data-tone="book" href="#book"><img src="assets/icons/calendar.svg" alt=""><span class="tabLabel">Book<small>OPD appointment</small></span></a></li>
+  <li><a class="tab" data-tone="call" href="tel:+919161103325"><img src="assets/icons/phone.svg" alt=""><span class="tabLabel">Call<small>Reception</small></span></a></li>
+  <li><a class="tab" data-tone="emergency" href="tel:+919839752108"><img src="assets/icons/emergency-siren.svg" alt=""><span class="tabLabel">Emergency<small>24 hours</small></span></a></li>
+</ul>
+
+</body>
+</html>

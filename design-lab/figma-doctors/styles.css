@@ -1,0 +1,464 @@
+/*
+ * Design lab: Figma "Doctors" frame and the quick-action tabs, restyled to the Maya theme.
+ * Standalone. Nothing in src/ imports this file. Tokens come from ./maya-theme.css,
+ * a copy of src/styles/maya-theme.css.
+ */
+
+:root {
+  /* next/font sets these on <html> in the app; here the Google Fonts names stand in. */
+  --font-montserrat: "Montserrat";
+  --font-montserrat-alternates: "Montserrat Alternates";
+  --font-anek-devanagari: "Anek Devanagari";
+  --font-cinzel: "Cinzel";
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--maya-color-white);
+  color: var(--maya-color-heading);
+  font-family: var(--maya-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.inner {
+  max-width: var(--maya-frame-max);
+  margin: 0 auto;
+  padding: 0 var(--maya-gutter);
+}
+
+/* Shared with the lander: centred title + subtitle, no eyebrow. */
+.sectionTitle {
+  margin: 0;
+  color: var(--maya-color-heading);
+  font-family: var(--maya-font-sans);
+  font-size: var(--maya-text-display-md);
+  font-weight: var(--maya-weight-medium);
+  line-height: var(--maya-leading-display-md);
+  text-align: center;
+}
+
+.sectionSubtitle {
+  max-width: 760px;
+  margin: 10px auto 0;
+  color: var(--maya-color-text);
+  font-size: var(--maya-text-lead);
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Buttons, as in shared.module.css */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: var(--maya-radius-sm);
+  font-family: var(--maya-font-sans);
+  font-size: var(--maya-text-button);
+  font-weight: var(--maya-weight-medium);
+  line-height: 24px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 160ms var(--maya-ease-out, ease), box-shadow 160ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(18, 49, 78, 0.16);
+}
+
+.button:focus-visible,
+.tab:focus-visible {
+  outline: 3px solid var(--maya-color-blue-400);
+  outline-offset: 3px;
+}
+
+.navy {
+  background: var(--maya-color-navy-800);
+  color: var(--maya-color-white);
+}
+
+.white {
+  background: var(--maya-color-white);
+  color: var(--maya-color-heading);
+}
+
+.whiteOutlined {
+  background: var(--maya-color-white);
+  color: var(--maya-color-heading);
+  box-shadow: inset 0 0 0 1px var(--maya-color-heading);
+}
+
+.outlineWhite {
+  background: transparent;
+  color: var(--maya-color-white);
+  box-shadow: inset 0 0 0 1px var(--maya-color-grey-300);
+}
+
+/* =====================================================================
+ * 1. Team lineup  (Figma: the five cut-outs at the foot of "Doctors")
+ * ===================================================================== */
+.team {
+  padding: 72px 0 40px;
+  background: var(--maya-gradient-wash);
+}
+
+.lineup {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-top: 36px;
+  padding: 0 24px;
+  overflow: hidden;
+  border-radius: var(--maya-radius-3xl);
+  background: var(--maya-gradient-card-cardiology);
+  isolation: isolate;
+}
+
+/* Soft circles, the same motif as the approach band. */
+.lineup::before,
+.lineup::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.lineup::before {
+  width: 420px;
+  height: 420px;
+  top: -140px;
+  left: 8%;
+}
+
+.lineup::after {
+  width: 360px;
+  height: 360px;
+  right: 6%;
+  bottom: -160px;
+}
+
+.lineup img {
+  width: 25%;
+  max-width: 300px;
+  height: auto;
+  margin: 48px -28px 0;
+}
+
+.lineup img.lead {
+  z-index: 2;
+  max-width: 360px;
+  width: 30%;
+}
+
+.lineup img:nth-child(2),
+.lineup img:nth-child(4) {
+  z-index: 1;
+}
+
+.teamActions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.teamActions .button {
+  min-width: 240px;
+}
+
+/* =====================================================================
+ * 2. Doctor cards  (Figma: "Maya approach · Textured blue field" + cut-out)
+ * ===================================================================== */
+.doctors {
+  padding: 72px 0;
+  background: var(--maya-color-white);
+}
+
+.doctorGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 96px 24px;
+  margin: 120px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doctor {
+  position: relative;
+  min-height: 300px;
+  padding: 32px 28px 30px 284px;
+  overflow: visible;
+  border-radius: var(--maya-radius-3xl);
+  background: var(--maya-gradient-navy-field);
+  color: var(--maya-color-white);
+  isolation: isolate;
+}
+
+/* The approach band's ellipse, clipped to the card. */
+.doctorField {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.doctorField::after {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -110px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: var(--maya-color-blue-700);
+  opacity: 0.4;
+}
+
+.doctorPhoto {
+  position: absolute;
+  bottom: 0;
+  left: 8px;
+  width: 264px;
+  max-width: none;
+  /* Head rises 44px above the card, as in the Figma frame. */
+  height: calc(100% + 44px);
+  object-fit: contain;
+  object-position: 50% 100%;
+  pointer-events: none;
+}
+
+.doctorName {
+  margin: 0;
+  font-family: var(--maya-font-sans);
+  font-size: var(--maya-text-heading-lg);
+  font-weight: var(--maya-weight-medium);
+  line-height: 1.25;
+}
+
+.doctorDept {
+  margin: 6px 0 0;
+  color: var(--maya-color-mist-100);
+  font-size: var(--maya-text-body-md);
+  line-height: 24px;
+}
+
+.doctorFacts {
+  display: grid;
+  gap: 4px;
+  margin: 18px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid rgba(217, 237, 255, 0.28);
+  list-style: none;
+  font-size: var(--maya-text-body-sm);
+  line-height: 22px;
+}
+
+.doctorFacts span {
+  color: var(--maya-color-mist-100);
+}
+
+.doctorActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.doctorActions .button {
+  min-height: 48px;
+  padding: 0 16px;
+  font-size: var(--maya-text-body-sm);
+}
+
+/* Placeholder text from Figma, shown so it is not mistaken for real data. */
+.placeholder {
+  border-bottom: 1px dashed currentColor;
+}
+
+/* =====================================================================
+ * 3. Quick-action tabs  (Figma: Group 10 + four icons)
+ *    Grows out of the hero's existing edge tab, right edge of the screen.
+ * ===================================================================== */
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 88px;
+  height: 84px;
+  padding-left: 24px;
+  overflow: hidden;
+  border-radius: var(--maya-radius-tab) 0 0 var(--maya-radius-tab);
+  color: var(--maya-color-white);
+  font-family: var(--maya-font-sans);
+  font-size: var(--maya-text-body-md);
+  font-weight: var(--maya-weight-medium);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: width 220ms var(--maya-ease-out, ease);
+}
+
+.tab img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
+.tab:hover,
+.tab:focus-visible {
+  width: 216px;
+}
+
+.tab[data-tone="whatsapp"] { background: var(--maya-color-navy-800); }
+.tab[data-tone="book"] { background: var(--maya-color-navy-900); }
+.tab[data-tone="call"] { background: var(--maya-color-navy-800); }
+.tab[data-tone="emergency"] { background: var(--maya-color-blue-700); }
+
+.tabLabel small {
+  display: block;
+  color: var(--maya-color-mist-100);
+  font-family: var(--maya-font-body);
+  font-size: var(--maya-text-caption);
+  font-weight: var(--maya-weight-regular);
+}
+
+/* On the live page it would be fixed to the right edge on desktop. */
+.rail[data-fixed] {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  z-index: 40;
+  transform: translateY(-50%);
+}
+
+/* =====================================================================
+ * Responsive
+ * ===================================================================== */
+@media (max-width: 1180px) {
+  .doctorGrid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 680px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 860px) {
+  .inner {
+    padding: 0 var(--maya-gutter-mobile);
+  }
+
+  .sectionTitle {
+    font-size: 32px;
+  }
+
+  .sectionSubtitle {
+    font-size: 17px;
+  }
+
+  .team,
+  .doctors {
+    padding: 48px 0;
+  }
+
+  .lineup {
+    padding: 0 8px;
+    border-radius: var(--maya-radius-xl);
+  }
+
+  .lineup {
+    justify-content: center;
+  }
+
+  .lineup img {
+    flex: none;
+    width: 36%;
+    margin: 28px -20px 0;
+  }
+
+  .lineup img.lead {
+    width: 42%;
+  }
+
+  .teamActions {
+    flex-direction: column;
+  }
+
+  .doctorGrid {
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  .doctor {
+    min-height: 0;
+    padding: 0 20px 24px;
+    text-align: left;
+  }
+
+  .doctorPhoto {
+    position: relative;
+    left: auto;
+    width: 210px;
+    height: auto;
+    object-fit: initial;
+    margin: -8px auto 0;
+  }
+
+  .doctorField::after {
+    top: -60px;
+    right: -80px;
+    width: 220px;
+    height: 220px;
+  }
+
+  .doctor {
+    margin-top: 0;
+    padding-top: 24px;
+  }
+
+  .doctorName {
+    margin-top: 20px;
+    font-size: 24px;
+  }
+
+  .doctorActions {
+    flex-direction: column;
+  }
+
+  /* Phones already have the Call / WhatsApp / Book bar at the bottom. */
+  .rail[data-fixed] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .tab {
+    transition: none;
+  }
+}
