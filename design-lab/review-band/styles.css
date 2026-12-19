@@ -1,0 +1,237 @@
+/*
+ * Design lab: "Review us on Google" band with the doctor cut-outs.
+ * Standalone, not linked to the lander. Tokens from ./maya-theme.css (a copy).
+ */
+:root {
+  --font-montserrat: "Montserrat";
+  --font-montserrat-alternates: "Montserrat Alternates";
+  --font-anek-devanagari: "Anek Devanagari";
+  --font-cinzel: "Cinzel";
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--maya-color-white);
+  color: var(--maya-color-heading);
+  font-family: var(--maya-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+
+.section {
+  padding: 96px 0 72px;
+  background: var(--maya-gradient-wash);
+}
+
+.inner {
+  max-width: var(--maya-frame-max);
+  margin: 0 auto;
+  padding: 0 var(--maya-gutter);
+}
+
+/* ---------- The band ---------- */
+.band {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
+  min-height: 440px;
+  border-radius: var(--maya-radius-3xl);
+  isolation: isolate;
+}
+
+/* Background and circles live in their own clipped layer, so heads can rise above the band. */
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--maya-gradient-card-cardiology);
+}
+
+.field::before,
+.field::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.field::before { width: 460px; height: 460px; right: 60px; top: -170px; }
+.field::after { width: 380px; height: 380px; right: -120px; bottom: -200px; }
+
+.copy {
+  padding: 48px 0 48px 48px;
+}
+
+.source {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-family: var(--maya-font-sans);
+  font-size: 18px;
+  font-weight: var(--maya-weight-medium);
+}
+
+.g {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--maya-color-white);
+  font-weight: var(--maya-weight-bold);
+}
+
+.title {
+  max-width: 17ch;
+  margin: 20px 0 0;
+  font-family: var(--maya-font-sans);
+  font-size: 42px;
+  font-weight: var(--maya-weight-medium);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.text {
+  max-width: 46ch;
+  margin: 14px 0 0;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 220px;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: var(--maya-radius-sm);
+  font-family: var(--maya-font-sans);
+  font-size: 16px;
+  font-weight: var(--maya-weight-medium);
+  text-decoration: none;
+}
+
+.navy { background: var(--maya-color-navy-800); color: var(--maya-color-white); }
+.white { background: var(--maya-color-white); color: var(--maya-color-heading); }
+.outlineWhite { background: transparent; color: var(--maya-color-white); box-shadow: inset 0 0 0 1px var(--maya-color-grey-300); }
+
+.qr {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px 12px 12px;
+  border-radius: var(--maya-radius-lg);
+  background: var(--maya-color-white);
+}
+
+.qr img { width: 116px; height: 116px; }
+
+.qrTitle {
+  margin: 0;
+  color: var(--maya-color-heading);
+  font-family: var(--maya-font-sans);
+  font-size: 16px;
+  font-weight: var(--maya-weight-medium);
+}
+
+.qrText {
+  max-width: 17ch;
+  margin: 4px 0 0;
+  color: var(--maya-color-text);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* ---------- Doctors ---------- */
+.team {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-right: 8px;
+  margin-top: -72px;   /* heads rise above the band */
+}
+
+.team img {
+  flex: none;
+  width: auto;
+  height: 320px;
+}
+
+/* The senior doctor stands in front, overlapping the other two. */
+.team img.lead { height: 430px; margin: 0 -96px; z-index: 2; }
+
+/* Speech bubble with stars: decoration only, not a rating. */
+.bubble {
+  position: absolute;
+  top: 24px;
+  left: 40px;
+  z-index: 3;
+  padding: 10px 16px;
+  border-radius: 18px 18px 18px 4px;
+  background: var(--maya-color-white);
+  box-shadow: 0 12px 28px rgba(18, 49, 78, 0.16);
+  color: var(--maya-color-star);
+  font-size: 22px;
+  letter-spacing: 3px;
+  line-height: 1;
+}
+
+/* ---------- Option B: navy field ---------- */
+.band[data-variant="navy"] { color: var(--maya-color-white); }
+.band[data-variant="navy"] .field { background: var(--maya-gradient-navy-field); }
+.band[data-variant="navy"] .field::before { background: var(--maya-color-blue-700); opacity: 0.4; }
+.band[data-variant="navy"] .field::after { background: var(--maya-color-blue-700); opacity: 0.3; }
+.band[data-variant="navy"] .g { color: var(--maya-color-heading); }
+.band[data-variant="navy"] .text { color: var(--maya-color-mist-100); }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1320px) {
+  .team img { height: 240px; }
+  .team img.lead { height: 330px; margin: 0 -100px; }
+}
+
+@media (max-width: 1100px) {
+  .band { grid-template-columns: minmax(0, 1fr); }
+  .copy { padding: 0 32px 40px; order: 2; }
+  .team { order: 1; margin-top: -48px; }
+  .team { justify-content: center; padding-right: 0; }
+  .team img { height: 300px; }
+  .team img.lead { height: 370px; margin: 0 -70px; }
+}
+
+@media (max-width: 640px) {
+  .section { padding: 72px 0 48px; }
+  .inner { padding: 0 var(--maya-gutter-mobile); }
+  .copy { padding: 0 20px 28px; }
+  .title { font-size: 30px; }
+  .text { font-size: 16px; }
+  .team { margin-top: -36px; overflow: hidden; border-radius: 0; }
+  .team img { height: 190px; }
+  .team img.lead { height: 236px; margin: 0 -48px; }
+  .bubble { top: 12px; left: 12px; padding: 7px 10px; font-size: 15px; letter-spacing: 2px; }
+  .row { gap: 16px; }
+  .actions, .qr { width: 100%; }
+  .button { width: 100%; }
+}
