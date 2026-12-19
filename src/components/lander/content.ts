@@ -51,7 +51,6 @@ export const ASSETS = {
   /** QR code of GOOGLE_WRITE_REVIEW_URL (made with the qrcode npm package, error level M). */
   reviewQr: `${A}/google-review-qr.svg`,
   /* Illustrations in the department-card style, on a 264.96×198.72 board. */
-  awardArt: `${A}/award-art.svg`,
   reviewsArt: `${A}/reviews-art.svg`,
   helpArt: `${A}/help-art.svg`,
   /** White line drawing for the navy contact band. */
