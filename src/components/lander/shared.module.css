@@ -91,6 +91,33 @@
   background: rgba(0, 112, 215, 0.08);
 }
 
+/* ---------- Section heading ----------
+   The centred title and subtitle of "What do you need help with?", for every
+   home section below it. No eyebrow above it. */
+.sectionTitle {
+  margin: 0;
+  color: var(--maya-color-heading);
+  font-family: var(--maya-font-sans);
+  font-size: var(--maya-text-display-md);
+  font-weight: var(--maya-weight-medium) !important;
+  line-height: var(--maya-leading-display-md);
+  letter-spacing: normal !important;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.sectionSubtitle {
+  max-width: 760px;
+  margin: 10px auto 0;
+  color: var(--maya-color-text);
+  font-family: var(--maya-font-body);
+  font-size: var(--maya-text-lead);
+  font-weight: var(--maya-weight-regular);
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+
 /* ---------- Rating ---------- */
 .rating {
   display: flex;
@@ -142,5 +169,13 @@
 @media (max-width: 640px) {
   .container {
     padding: 0 var(--maya-gutter-mobile);
+  }
+
+  .sectionTitle {
+    font-size: 32px;
+  }
+
+  .sectionSubtitle {
+    font-size: 17px;
   }
 }

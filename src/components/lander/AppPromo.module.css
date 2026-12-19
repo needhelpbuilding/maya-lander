@@ -1,14 +1,19 @@
 .section {
-  overflow: hidden;
-  background: var(--maya-gradient-wash-app);
+  padding: 40px 0;
+  background: var(--maya-gradient-wash);
 }
 
+/* One big department-style card holding the copy and the phone. */
 .inner {
+  position: relative;
   min-height: 470px;
+  overflow: hidden;
+  border-radius: var(--maya-radius-xl);
+  background: var(--maya-gradient-card-neurology);
 }
 
 .copy {
-  padding: 31.5px 0 42px;
+  padding: 40px 40px 42px;
 }
 
 .title {
@@ -22,26 +27,43 @@
 }
 
 .soon {
-  margin: 54px 0 0;
-  color: var(--maya-color-blue-600);
-  font-family: var(--maya-font-sans);
+  margin: 14px 0 0;
+  color: var(--maya-color-heading);
+  font-family: var(--maya-font-body);
   font-size: var(--maya-text-lead);
-  font-weight: var(--maya-weight-medium);
-  line-height: 32px;
+  font-weight: var(--maya-weight-regular);
+  line-height: 1.4;
 }
 
 .features {
   display: grid;
   grid-template-columns: repeat(2, 330px);
   gap: 16px 20px;
-  margin: 16.5px 0 0;
+  margin: 36px 0 0;
   padding: 0;
   list-style: none;
-  color: var(--maya-color-navy-800);
+  color: var(--maya-color-heading);
   font-family: var(--maya-font-sans);
   font-size: var(--maya-text-lead);
   font-weight: var(--maya-weight-medium);
   line-height: 28px;
+}
+
+.features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tick {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--maya-color-white);
+  color: var(--maya-color-navy-800);
 }
 
 .badges {
@@ -107,7 +129,7 @@
   width: 136px;
   height: 136px;
   border-radius: 21.6px;
-  background: var(--maya-color-blue-600);
+  background: var(--maya-color-navy-800);
 }
 
 .appIcon img {
@@ -160,6 +182,10 @@
   .copy {
     padding-bottom: 32px;
   }
+
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 760px) {
@@ -183,8 +209,16 @@
     font-size: 18px;
   }
 
+  .section {
+    padding: 24px 0;
+  }
+
+  .inner {
+    border-radius: 22px;
+  }
+
   .copy {
-    padding-top: 40px;
+    padding: 28px 16px 24px;
   }
 
   .visual {

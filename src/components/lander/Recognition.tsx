@@ -45,10 +45,6 @@ export default function Recognition({ onBook }: { onBook: () => void }) {
         </div>
 
         <div ref={panelRef} className={styles.panel} data-inview={inView}>
-          <p className={styles.eyebrow}>
-            <span className={styles.eyebrowRule} aria-hidden="true" />
-            <T>RECOGNITION</T>
-          </p>
           <h2 id="recognition-title" className={`${styles.title} ${styles.animate}`}>
             <T>Maya Hospital has been awarded as the Best Hospital in Lakhimpur City</T>
           </h2>
@@ -58,14 +54,14 @@ export default function Recognition({ onBook }: { onBook: () => void }) {
           <div className={styles.actions}>
             <button
               type="button"
-              className={`${shared.button} ${shared.action} ${styles.primary} ${styles.animate} square-keep`}
+              className={`${shared.button} ${shared.navy} ${styles.primary} ${styles.animate} square-keep`}
               onClick={onBook}
             >
               <T>Book an appointment</T>
             </button>
             <Link
               href="/about"
-              className={`${shared.button} ${shared.outlineAction} ${styles.secondary} ${styles.animate}`}
+              className={`${shared.button} ${shared.white} ${styles.secondary} ${styles.animate}`}
             >
               <T>Learn more</T>
             </Link>

@@ -4,46 +4,13 @@ import shared from "./shared.module.css";
 import styles from "./AppointmentCta.module.css";
 import RatingStars from "./RatingStars";
 import HospitalMap from "./HospitalMap";
-import { ASSETS } from "./content";
+import { ASSETS, PHONE, tel } from "./content";
 import T, { useT } from "@/i18n/T";
-
-/** Staggered monogram wallpaper behind the CTA (86.77×99.5 tiles, alternate columns offset by half). */
-function MonogramPattern() {
-  return (
-    <svg className={styles.pattern} aria-hidden="true" focusable="false">
-      <defs>
-        <pattern
-          id="maya-monogram-pattern"
-          x="-13.4"
-          y="8.2"
-          width="172"
-          height="99.5"
-          patternUnits="userSpaceOnUse"
-        >
-          <image href={ASSETS.monogramTile} x="0" y="0" width="86.77" height="99.5" />
-          <image href={ASSETS.monogramTile} x="86" y="49.75" width="86.77" height="99.5" />
-          <image href={ASSETS.monogramTile} x="86" y="-49.75" width="86.77" height="99.5" />
-        </pattern>
-        <mask id="maya-monogram-mask">
-          <rect width="100%" height="100%" fill="url(#maya-monogram-pattern)" />
-        </mask>
-      </defs>
-      <rect
-        width="100%"
-        height="100%"
-        fill="var(--maya-color-pattern-monogram)"
-        mask="url(#maya-monogram-mask)"
-      />
-    </svg>
-  );
-}
 
 export default function AppointmentCta({ onBook }: { onBook: () => void }) {
   const t = useT();
   return (
     <section id="contact" className={styles.section} aria-labelledby="cta-title">
-      <MonogramPattern />
-
       <div className={`${shared.container} ${styles.inner}`}>
         <div id="patient-guide" className={styles.band}>
           <div className={styles.bandCopy}>
@@ -55,11 +22,14 @@ export default function AppointmentCta({ onBook }: { onBook: () => void }) {
           <div className={styles.bandAction}>
             <button
               type="button"
-              className={`${shared.button} ${styles.bookButton} square-keep`}
+              className={`${shared.button} ${shared.white} ${styles.bandButton} square-keep`}
               onClick={onBook}
             >
               <T>Book an appointment</T>
             </button>
+            <a className={`${shared.button} ${shared.outlineWhite} ${styles.bandButton}`} href={tel(PHONE.booking)}>
+              <T phone={PHONE.booking}>{"Call {phone}"}</T>
+            </a>
             <p className={styles.bandNote}><T>For you. For your family. For better health.</T></p>
           </div>
         </div>

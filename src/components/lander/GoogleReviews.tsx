@@ -25,11 +25,14 @@ function Stars({ value, size = 16 }: { value: number; size?: number }) {
   );
 }
 
-function ReviewCard({ review }: { review: GoogleReview }) {
+/** Review cards take the department cards' gradients in turn. */
+const TONES = ["neurology", "orthopaedics", "paediatrics", "general-medicine", "diagnostics"] as const;
+
+function ReviewCard({ review, tone }: { review: GoogleReview; tone: (typeof TONES)[number] }) {
   const t = useT();
   const initial = review.author.trim().charAt(0).toUpperCase();
   return (
-    <li className={styles.card}>
+    <li className={styles.card} data-tone={tone}>
       <div className={styles.cardHead}>
         {review.photo ? (
           <img
@@ -88,19 +91,13 @@ export default function GoogleReviews({ google }: { google: GoogleRating | null 
 
   return (
     <section id="reviews" className={styles.section} aria-labelledby="reviews-title">
-      <div className={`${shared.container} ${styles.inner}`}>
-        <header className={styles.header}>
-          <p className={styles.eyebrow}>
-            <span className={styles.eyebrowRule} aria-hidden="true" />
-            <T>PATIENT REVIEWS</T>
-          </p>
-          <h2 id="reviews-title" className={styles.title}>
-            <T>What our patients say on Google</T>
-          </h2>
-          <p className={styles.lead}>
-            <T>Real words from families we have cared for. Your review helps the next family in Lakhimpur Kheri choose with confidence.</T>
-          </p>
-        </header>
+      <div className={shared.container}>
+        <h2 id="reviews-title" className={shared.sectionTitle}>
+          <T>What our patients say on Google</T>
+        </h2>
+        <p className={shared.sectionSubtitle}>
+          <T>Real words from families we have cared for. Your review helps the next family in Lakhimpur Kheri choose with confidence.</T>
+        </p>
 
         <div className={styles.grid}>
           <aside className={styles.panel} aria-label={t("Review Maya Hospital on Google")}>
@@ -134,7 +131,7 @@ export default function GoogleReviews({ google }: { google: GoogleRating | null 
                 height={148}
                 loading="lazy"
               />
-              <div className={styles.qrCopy}>
+              <div>
                 <p className={styles.qrTitle}><T>Scan to review us</T></p>
                 <p className={styles.qrNote}>
                   <T>Point your phone camera at the code. Google opens with the stars ready to tap.</T>
@@ -144,7 +141,7 @@ export default function GoogleReviews({ google }: { google: GoogleRating | null 
 
             <div className={styles.panelActions}>
               <a
-                className={`${shared.button} ${shared.white} ${styles.panelButton}`}
+                className={`${shared.button} ${shared.navy} ${styles.panelButton}`}
                 href={GOOGLE_WRITE_REVIEW_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -152,7 +149,7 @@ export default function GoogleReviews({ google }: { google: GoogleRating | null 
                 <T>Write a review</T>
               </a>
               <a
-                className={`${shared.button} ${shared.outlineWhite} ${styles.panelButton}`}
+                className={`${shared.button} ${shared.white} ${styles.panelButton}`}
                 href={GOOGLE_REVIEWS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -163,10 +160,10 @@ export default function GoogleReviews({ google }: { google: GoogleRating | null 
           </aside>
 
           {reviews.length > 0 ? (
-            <div className={styles.reviews}>
+            <div>
               <ul className={styles.list}>
-                {reviews.map((r) => (
-                  <ReviewCard key={`${r.author}-${r.published ?? r.when}`} review={r} />
+                {reviews.map((r, i) => (
+                  <ReviewCard key={`${r.author}-${r.published ?? r.when}`} review={r} tone={TONES[i % TONES.length]} />
                 ))}
               </ul>
               <p className={styles.attribution}>
@@ -180,7 +177,7 @@ export default function GoogleReviews({ google }: { google: GoogleRating | null 
                 <T>Every review is on our Google page, in the patients’ own words.</T>
               </p>
               <a
-                className={`${shared.button} ${shared.action} ${styles.emptyButton}`}
+                className={`${shared.button} ${shared.navy} ${styles.emptyButton}`}
                 href={GOOGLE_REVIEWS_URL}
                 target="_blank"
                 rel="noopener noreferrer"

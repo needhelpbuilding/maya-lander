@@ -40,34 +40,17 @@
   margin-left: -1.75px;
   padding: 49px 48px 48px;
   box-sizing: border-box;
-  border-radius: 0 var(--maya-radius-2xl) var(--maya-radius-2xl) 0;
-  background: var(--maya-color-surface-150);
-}
-
-.eyebrow {
   display: flex;
-  align-items: center;
-  gap: 20px;
-  margin: 0;
-  color: var(--maya-color-blue-600);
-  font-family: var(--maya-font-sans);
-  font-size: var(--maya-text-label);
-  font-weight: var(--maya-weight-medium);
-  line-height: normal;
-  letter-spacing: 0.96px;
-}
-
-.eyebrowRule {
-  display: block;
-  width: 36px;
-  height: 2px;
-  background: rgba(0, 112, 215, 0.55);
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 0 var(--maya-radius-2xl) var(--maya-radius-2xl) 0;
+  background: var(--maya-gradient-card-cardiology);
 }
 
 .title {
   max-width: 640px;
-  margin: 32px 0 0;
-  color: var(--maya-color-navy-750);
+  margin: 0;
+  color: var(--maya-color-heading);
   font-family: var(--maya-font-sans);
   font-size: var(--maya-text-display-sm);
   font-weight: var(--maya-weight-medium) !important;
@@ -78,7 +61,7 @@
 .body {
   max-width: 650px;
   margin: 24px 0 0;
-  color: var(--maya-color-text);
+  color: var(--maya-color-heading);
   font-family: var(--maya-font-body);
   font-size: var(--maya-text-body);
   font-weight: var(--maya-weight-regular);
@@ -89,7 +72,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  margin-top: 76px;
+  margin-top: 48px;
 }
 
 .primary {
@@ -196,7 +179,6 @@
   }
 
   .title {
-    margin-top: 20px;
     font-size: 28px;
     line-height: 36px;
   }

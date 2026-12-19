@@ -1,0 +1,147 @@
+/* Health blog links, drawn like the department cards: each article in its
+   department's gradient with its illustration in a white medallion. */
+
+.section {
+  padding: 40px 0 72px;
+  background: var(--maya-gradient-wash);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 24px;
+  border-radius: var(--maya-radius-xl);
+  color: var(--maya-color-heading);
+  text-decoration: none;
+  transition: box-shadow var(--maya-duration-fast) ease;
+}
+
+.card:hover {
+  box-shadow: 0 16px 36px rgba(18, 63, 122, 0.12);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--maya-color-navy-800);
+  outline-offset: 3px;
+}
+
+.card[data-tone="cardiology"] { background: var(--maya-gradient-card-cardiology); }
+.card[data-tone="neurology"] { background: var(--maya-gradient-card-neurology); }
+.card[data-tone="orthopaedics"] { background: var(--maya-gradient-card-orthopaedics); }
+.card[data-tone="paediatrics"] { background: var(--maya-gradient-card-paediatrics); }
+.card[data-tone="general-medicine"] { background: var(--maya-gradient-card-general-medicine); }
+.card[data-tone="diagnostics"] { background: var(--maya-gradient-card-diagnostics); }
+
+.title {
+  font-family: var(--maya-font-sans);
+  font-size: 20px;
+  font-weight: var(--maya-weight-medium);
+  line-height: 1.35;
+}
+
+.card:hover .title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Same illustrations as the department cards, shown at 33%. */
+.medallion {
+  position: relative;
+  flex: none;
+  width: 80px;
+  height: 80px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--maya-color-white);
+}
+
+.art {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 264.96px;
+  height: 198.72px;
+  transform: translate(-50%, -50%) scale(0.36);
+}
+
+.art img {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.action {
+  width: 240px;
+}
+
+/* White on the white wash needs an edge: the navy line of the buttons above. */
+.action + .action {
+  border: 1px solid var(--maya-color-navy-800);
+  color: var(--maya-color-navy-800);
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 24px 0 48px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 22px;
+  }
+
+  .title {
+    font-size: 17px;
+  }
+
+  .medallion {
+    width: 64px;
+    height: 64px;
+  }
+
+  .art {
+    transform: translate(-50%, -50%) scale(0.29);
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .action {
+    width: 100%;
+  }
+}
