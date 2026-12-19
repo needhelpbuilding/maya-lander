@@ -164,6 +164,8 @@ export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "About Maya Hospital", href: "/about" },
       { label: "Our doctors", href: "/doctors" },
+      { label: "All services", href: "/services" },
+      { label: "Reviews and trust", href: "/review" },
       { label: "Recognition", href: "/about#award" },
       { label: "Wellness blog", href: BLOG_ORIGIN },
       { label: "Careers", href: "/#contact" },

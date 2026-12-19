@@ -45,6 +45,7 @@ test("every text in the data files has its Hindi", async () => {
   const { FACILITIES, MORE_SERVICES } = await import("@/data/hospitalServices");
   const { BRING, GUIDE_TOPICS } = await import("@/data/patientGuide");
   const { HOME_FAQ } = await import("@/data/homeFaq");
+  const { DEPARTMENT_TREATS, PAYMENT_METHODS, REVIEW_STEPS, TRUST_POINTS } = await import("@/data/servicesPage");
   assert.deepEqual(
     missing([
       ...DEPARTMENTS.map((d) => visitingHours(d.timing)),
@@ -53,6 +54,9 @@ test("every text in the data files has its Hindi", async () => {
       ...GUIDE_TOPICS.flatMap((x) => [x.title, x.intro, ...x.questions.flatMap((q) => [q.q, q.a, ...(q.link ? [q.link.label] : [])])]),
       ...BRING.flatMap((x) => [x.title, ...x.items]),
       ...HOME_FAQ.flatMap((x) => [x.q, x.a, ...(x.link ? [x.link.label] : [])]),
+      ...Object.values(DEPARTMENT_TREATS).flat(),
+      ...PAYMENT_METHODS,
+      ...[...REVIEW_STEPS, ...TRUST_POINTS].flatMap((x) => [x.title, x.text]),
     ]),
     [],
   );

@@ -32,7 +32,7 @@ const { default: robots } = await import("@/app/robots");
 const urls = sitemap().map((entry) => entry.url);
 
 test("sitemap includes the homepage and listing pages", () => {
-  for (const p of ["/", "/about", "/departments", "/doctors", "/consultancy", "/patient-guide"]) {
+  for (const p of ["/", "/about", "/departments", "/doctors", "/consultancy", "/patient-guide", "/services", "/review"]) {
     assert.ok(urls.includes(new URL(p, CANONICAL_ORIGIN).toString()), `missing ${p}`);
   }
 });
